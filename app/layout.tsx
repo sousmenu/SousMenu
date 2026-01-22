@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import "./globals.css";
+import { Providers } from "./providers";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -9,7 +10,8 @@ const montserrat = Montserrat({
 
 export const metadata: Metadata = {
   title: "Tablely",
-  description: "Gestisci i menu dei tuoi ristoranti in modo semplice ed efficiente.",
+  description:
+    "Gestisci i menu dei tuoi ristoranti in modo semplice ed efficiente.",
 };
 
 export default function RootLayout({
@@ -19,7 +21,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="it">
-      <body className={`${montserrat.variable} antialiased`}>{children}</body>
+      <body className={`${montserrat.variable} antialiased`}>
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }

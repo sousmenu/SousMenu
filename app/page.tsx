@@ -1,5 +1,5 @@
-import Image from "next/image";
+import { Button } from "@heroui/button";
 
 export default function Home() {
-  return <div className="">Test</div>;
+  return <div className=""><Button>Test</Button></div>;
 }
