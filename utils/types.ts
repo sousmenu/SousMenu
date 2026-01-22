@@ -13,3 +13,10 @@ export type Dish = {
   price: number;
   status: "available" | "unavailable";
 };
+
+export type Menu = {
+  id: string;
+  name: string;
+  dishes: Dish[];
+  status: "available" | "unavailable";
+};
