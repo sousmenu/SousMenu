@@ -1,30 +1,15 @@
 "use client";
 
-import { BookOpen, Home, Leaf, Utensils } from "lucide-react";
+import { ROUTES } from "@/utils/constants";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-const routes = [
-  {
-    label: "Generale",
-    items: [{ label: "Home", href: "/", icon: Home }],
-  },
-  {
-    label: "Gestione",
-    items: [
-      { label: "Menu", href: "/menus", icon: BookOpen },
-      { label: "Piatti", href: "/dishes", icon: Utensils },
-      { label: "Ingredienti", href: "/ingredients", icon: Leaf },
-    ],
-  },
-];
 
 export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="min-w-80 max-w-80 bg-background border-r border-default">
+    <aside className="hidden lg:block min-w-80 max-w-80 bg-background border-r border-default">
       <div className="mx-4 py-4 border-b border-default flex items-center gap-2">
         <Image
           src="/logo.png"
@@ -39,7 +24,7 @@ export default function Sidebar() {
         </div>
       </div>
       <nav className="p-4 flex flex-col gap-6">
-        {routes.map((group) => (
+        {ROUTES.map((group) => (
           <div key={group.label} className="flex flex-col gap-2">
             <p className="text-xs font-semibold text-foreground uppercase">
               {group.label}

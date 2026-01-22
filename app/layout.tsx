@@ -3,6 +3,7 @@ import { Montserrat } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
 import Sidebar from "@/components/navigation/Sidebar";
+import Navbar from "@/components/navigation/Navbar";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -24,8 +25,9 @@ export default function RootLayout({
     <html lang="it">
       <body className={`${montserrat.variable} antialiased`}>
         <Providers>
-          <div className="flex max-h-screen min-h-screen">
+          <div className="flex flex-col lg:flex-row max-h-screen min-h-screen">
             <Sidebar />
+            <Navbar />
             <div className="flex-1 p-4">{children}</div>
           </div>
         </Providers>
