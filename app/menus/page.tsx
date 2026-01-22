@@ -89,10 +89,7 @@ const DUMMY_MENUS: Menu[] = [
   {
     id: "1",
     name: "Pizze Classiche",
-    dishes: [
-      DUMMY_DISHES[0],
-      DUMMY_DISHES[1],
-    ],
+    dishes: [DUMMY_DISHES[0], DUMMY_DISHES[1]],
     status: "available",
   },
   {
@@ -122,14 +119,10 @@ export default function Menus() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex justify-between">
+      <div className="flex justify-between gap-2">
         <Searchbar handleSearch={handleSearch} placeholder="Cerca menu" />
-        <Button
-          startContent={<Plus />}
-          color="primary"
-          className="font-semibold"
-        >
-          Nuovo
+        <Button isIconOnly color="primary" className="font-semibold">
+          <Plus />
         </Button>
       </div>
       <MenusTable menus={filteredMenus} />

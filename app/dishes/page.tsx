@@ -86,14 +86,10 @@ export default function Dishes() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex justify-between">
-        <Searchbar handleSearch={handleSearch} placeholder="Cerca piatti"/>
-        <Button
-          startContent={<Plus />}
-          color="primary"
-          className="font-semibold"
-        >
-          Nuovo
+      <div className="flex justify-between gap-2">
+        <Searchbar handleSearch={handleSearch} placeholder="Cerca piatti" />
+        <Button isIconOnly color="primary" className="font-semibold">
+          <Plus />
         </Button>
       </div>
       <DishesTable dishes={filteredDishes} />
