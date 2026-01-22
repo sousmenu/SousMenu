@@ -24,27 +24,31 @@ export default function IngredientsTable({
     <Table aria-label="Ingredients table">
       <TableHeader>
         <TableColumn>Nome</TableColumn>
-        <TableColumn>Categoria</TableColumn>
-        <TableColumn>Allergeni</TableColumn>
-        <TableColumn>Stato</TableColumn>
+        <TableColumn className="hidden lg:table-cell">Categoria</TableColumn>
+        <TableColumn className="hidden md:table-cell">Allergeni</TableColumn>
+        <TableColumn className="hidden md:table-cell">Stato</TableColumn>
         <TableColumn align="end">Azioni</TableColumn>
       </TableHeader>
       <TableBody emptyContent="Nessun ingrediente trovato">
         {ingredients.map((ingredient) => (
           <TableRow key={ingredient.id}>
             <TableCell>{ingredient.name}</TableCell>
-            <TableCell>{ingredient.category}</TableCell>
-            <TableCell>{ingredient.allergens}</TableCell>
-            <TableCell>
+            <TableCell className="hidden lg:table-cell">
+              {ingredient.category}
+            </TableCell>
+            <TableCell className="hidden md:table-cell">
+              {ingredient.allergens}
+            </TableCell>
+            <TableCell className="hidden md:table-cell">
               <IngredientStatusChip status={ingredient.status} />
             </TableCell>
             <TableCell>
               <div className="flex gap-2 justify-end">
-                <Button size="sm" isIconOnly aria-label="Edit" >
+                <Button size="sm" isIconOnly aria-label="Edit">
                   <Edit2 size={14} />
                 </Button>
                 <Button size="sm" isIconOnly aria-label="Delete" color="danger">
-                  <Trash2 size={14} color="#FFFFFF"/>
+                  <Trash2 size={14} color="#FFFFFF" />
                 </Button>
               </div>
             </TableCell>

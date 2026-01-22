@@ -22,18 +22,18 @@ export default function MenusTable({ menus }: MenusTableProps) {
     <Table aria-label="Menus table">
       <TableHeader>
         <TableColumn>Nome</TableColumn>
-        <TableColumn>Piatti</TableColumn>
-        <TableColumn>Stato</TableColumn>
+        <TableColumn className="hidden md:table-cell">Piatti</TableColumn>
+        <TableColumn className="hidden md:table-cell">Stato</TableColumn>
         <TableColumn align="end">Azioni</TableColumn>
       </TableHeader>
       <TableBody emptyContent="Nessun menu trovato">
         {menus.map((menu) => (
           <TableRow key={menu.id}>
             <TableCell>{menu.name}</TableCell>
-            <TableCell>
+            <TableCell className="hidden md:table-cell">
               {menu.dishes.map((dish) => dish.name).join(", ")}
             </TableCell>
-            <TableCell>
+            <TableCell className="hidden md:table-cell">
               <DishesStatusChip status={menu.status} />
             </TableCell>
             <TableCell>

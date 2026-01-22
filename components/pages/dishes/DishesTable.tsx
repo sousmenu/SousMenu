@@ -22,22 +22,26 @@ export default function DishesTable({ dishes }: DishesTableProps) {
     <Table aria-label="Dishes table">
       <TableHeader>
         <TableColumn>Nome</TableColumn>
-        <TableColumn>Ingredienti</TableColumn>
-        <TableColumn>Stato</TableColumn>
-        <TableColumn align="end">Prezzo</TableColumn>
+        <TableColumn className="hidden md:table-cell">Ingredienti</TableColumn>
+        <TableColumn className="hidden md:table-cell">Stato</TableColumn>
+        <TableColumn className="hidden md:table-cell" align="end">
+          Prezzo
+        </TableColumn>
         <TableColumn align="end">Azioni</TableColumn>
       </TableHeader>
       <TableBody emptyContent="Nessun piatto trovato">
         {dishes.map((dish) => (
           <TableRow key={dish.id}>
             <TableCell>{dish.name}</TableCell>
-            <TableCell>
+            <TableCell className="hidden md:table-cell">
               {dish.ingredients.map((ingredient) => ingredient.name).join(", ")}
             </TableCell>
-            <TableCell>
+            <TableCell className="hidden md:table-cell">
               <DishesStatusChip status={dish.status} />
             </TableCell>
-            <TableCell className="text-right">{dish.price} €</TableCell>
+            <TableCell className="hidden md:table-cell text-right">
+              {dish.price} €
+            </TableCell>
             <TableCell>
               <div className="flex gap-2 justify-end">
                 <Button size="sm" isIconOnly aria-label="Edit">
