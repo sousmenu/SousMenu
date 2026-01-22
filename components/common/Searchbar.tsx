@@ -3,9 +3,13 @@ import { Search } from "lucide-react";
 
 interface SearchbarProps {
   handleSearch: (query: string) => void;
+  placeholder?: string;
 }
 
-export default function Searchbar({ handleSearch }: SearchbarProps) {
+export default function Searchbar({
+  handleSearch,
+  placeholder,
+}: SearchbarProps) {
   return (
     <Input
       classNames={{
@@ -13,7 +17,7 @@ export default function Searchbar({ handleSearch }: SearchbarProps) {
         inputWrapper: ["bg-background"],
         base: ["w-80"],
       }}
-      placeholder="Cerca ingredienti"
+      placeholder={placeholder || "Cerca"}
       startContent={<Search />}
       onChange={(e) => handleSearch(e.target.value)}
     />

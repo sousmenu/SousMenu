@@ -1,0 +1,56 @@
+"use client";
+
+import DishesStatusChip from "@/components/UI/chips/DishesStatusChip";
+import { Dish } from "@/utils/types";
+import { Button } from "@heroui/button";
+import {
+  Table,
+  TableHeader,
+  TableColumn,
+  TableBody,
+  TableRow,
+  TableCell,
+} from "@heroui/table";
+import { Edit2, Trash2 } from "lucide-react";
+
+interface DishesTableProps {
+  dishes: Dish[];
+}
+
+export default function DishesTable({ dishes }: DishesTableProps) {
+  return (
+    <Table aria-label="Dishes table">
+      <TableHeader>
+        <TableColumn>Nome</TableColumn>
+        <TableColumn>Ingredienti</TableColumn>
+        <TableColumn>Stato</TableColumn>
+        <TableColumn align="end">Prezzo</TableColumn>
+        <TableColumn align="end">Azioni</TableColumn>
+      </TableHeader>
+      <TableBody emptyContent="Nessun piatto trovato">
+        {dishes.map((dish) => (
+          <TableRow key={dish.id}>
+            <TableCell>{dish.name}</TableCell>
+            <TableCell>
+              {dish.ingredients.map((ingredient) => ingredient.name).join(", ")}
+            </TableCell>
+            <TableCell>
+              <DishesStatusChip status={dish.status} />
+            </TableCell>
+            <TableCell className="text-right">{dish.price} €</TableCell>
+            <TableCell>
+              <div className="flex gap-2 justify-end">
+                <Button size="sm" isIconOnly aria-label="Edit">
+                  <Edit2 size={14} />
+                </Button>
+                <Button size="sm" isIconOnly aria-label="Delete" color="danger">
+                  <Trash2 size={14} color="#FFFFFF" />
+                </Button>
+              </div>
+            </TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  );
+}

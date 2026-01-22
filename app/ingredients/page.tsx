@@ -59,7 +59,7 @@ export default function Ingredients() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex justify-between">
-        <Searchbar handleSearch={handleSearch} />
+        <Searchbar handleSearch={handleSearch} placeholder="Cerca ingredienti"/>
         <Button
           startContent={<Plus />}
           color="primary"
