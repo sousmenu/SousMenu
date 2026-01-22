@@ -1,6 +1,8 @@
 "use client";
 
 import IngredientStatusChip from "@/components/UI/chips/IngredientStatusChip";
+import { Ingredient } from "@/utils/types";
+import { Button } from "@heroui/button";
 import {
   Table,
   TableHeader,
@@ -9,8 +11,15 @@ import {
   TableRow,
   TableCell,
 } from "@heroui/table";
+import { Edit2, Trash2 } from "lucide-react";
 
-export default function IngredientsTable() {
+interface IngredientsTableProps {
+  ingredients: Ingredient[];
+}
+
+export default function IngredientsTable({
+  ingredients,
+}: IngredientsTableProps) {
   return (
     <Table aria-label="Ingredients table">
       <TableHeader>
@@ -18,27 +27,29 @@ export default function IngredientsTable() {
         <TableColumn>Categoria</TableColumn>
         <TableColumn>Allergeni</TableColumn>
         <TableColumn>Stato</TableColumn>
-        <TableColumn>Azioni</TableColumn>
+        <TableColumn align="end">Azioni</TableColumn>
       </TableHeader>
-      <TableBody>
-        <TableRow key="1">
-          <TableCell>Pomodoro</TableCell>
-          <TableCell>Verdura</TableCell>
-          <TableCell>-</TableCell>
-          <TableCell>
-            <IngredientStatusChip status="available" />
-          </TableCell>
-          <TableCell>-</TableCell>
-        </TableRow>
-        <TableRow key="2">
-          <TableCell>Mozzarella</TableCell>
-          <TableCell>Formaggi</TableCell>
-          <TableCell>Latte</TableCell>
-          <TableCell>
-            <IngredientStatusChip status="unavailable" />
-          </TableCell>
-          <TableCell>-</TableCell>
-        </TableRow>
+      <TableBody emptyContent="Nessun ingrediente trovato">
+        {ingredients.map((ingredient) => (
+          <TableRow key={ingredient.id}>
+            <TableCell>{ingredient.name}</TableCell>
+            <TableCell>{ingredient.category}</TableCell>
+            <TableCell>{ingredient.allergens}</TableCell>
+            <TableCell>
+              <IngredientStatusChip status={ingredient.status} />
+            </TableCell>
+            <TableCell>
+              <div className="flex gap-2 justify-end">
+                <Button size="sm" isIconOnly aria-label="Edit" >
+                  <Edit2 size={14} />
+                </Button>
+                <Button size="sm" isIconOnly aria-label="Delete" color="danger">
+                  <Trash2 size={14} color="#FFFFFF"/>
+                </Button>
+              </div>
+            </TableCell>
+          </TableRow>
+        ))}
       </TableBody>
     </Table>
   );
