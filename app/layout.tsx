@@ -11,7 +11,7 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Tablely",
+  title: "Sous",
   description:
     "Gestisci i menu dei tuoi ristoranti in modo semplice ed efficiente.",
 };
