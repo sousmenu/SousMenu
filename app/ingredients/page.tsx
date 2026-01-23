@@ -5,6 +5,7 @@ import IngredientsTable from "@/components/pages/ingredients/IngredientsTable";
 import { Ingredient } from "@/utils/types";
 import { Button } from "@heroui/button";
 import { Plus } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 
 const DUMMY_INGREDIENTS: Ingredient[] = [
@@ -66,7 +67,7 @@ export default function Ingredients() {
           handleSearch={handleSearch}
           placeholder="Cerca ingredienti"
         />
-        <Button isIconOnly color="primary" className="font-semibold">
+        <Button as={Link} href="/ingredients/create" isIconOnly color="primary" className="font-semibold">
           <Plus />
         </Button>
       </div>

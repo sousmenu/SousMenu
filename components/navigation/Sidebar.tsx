@@ -31,7 +31,9 @@ export default function Sidebar() {
             </p>
             <div className="flex flex-col gap-2">
               {group.items.map((item) => {
-                const isActive = pathname === item.href;
+                const isActive =
+                  pathname === item.href ||
+                  pathname.startsWith(item.href + "/");
 
                 return (
                   <div key={item.href}>
