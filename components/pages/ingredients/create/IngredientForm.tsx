@@ -5,59 +5,106 @@ import { Button } from "@heroui/button";
 import { Input } from "@heroui/input";
 import { Select, SelectItem } from "@heroui/select";
 import { AllergensSelector } from "./AllergensSelector";
-import { Allergen } from "@/utils/types";
 import { CATEGORIES } from "@/utils/constants";
 
 type FormValues = {
   name: string;
-  allergens: Allergen;
+  category: string;
+  allergens: string[];
 };
 
 export function IngredientForm() {
-  const { control, register, handleSubmit } = useForm<FormValues>();
+  const { control, handleSubmit } = useForm<FormValues>();
 
   const onSubmit = (data: FormValues) => {
-    console.log(data);
+    alert(data);
   };
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4 bg-background p-4 rounded-xl border border-default">
-      <Input
-        classNames={{
-          mainWrapper: ["border", "border-default", "rounded-xl"],
-          inputWrapper: ["bg-content2"],
-          base: ["w-full", "lg:w-80"],
-        }}
-        label="Nome"
-        labelPlacement="outside-top"
-        placeholder="Inserisci il nome dell'ingrediente"
-        {...register("name", { required: true })}
+    <form
+      onSubmit={handleSubmit(onSubmit)}
+      className="flex flex-col gap-4 bg-background p-4 rounded-xl border border-default"
+    >
+      <Controller
+        control={control}
+        name="name"
+        render={({
+          field: { name, value, onChange, onBlur, ref },
+          fieldState: { invalid, error },
+        }) => (
+          <Input
+            ref={ref}
+            isRequired
+            errorMessage={error?.message}
+            validationBehavior="aria" // Let React Hook Form handle validation instead of the browser.
+            isInvalid={invalid}
+            label="Nome"
+            name={name}
+            value={value}
+            onBlur={onBlur}
+            onChange={onChange}
+            classNames={{
+              inputWrapper: [
+                "bg-content2",
+                "border",
+                "border-default",
+                "rounded-xl",
+              ],
+              base: ["w-full", "lg:w-80"],
+            }}
+            labelPlacement="outside-top"
+            placeholder="Inserisci il nome dell'ingrediente"
+          />
+        )}
+        rules={{ required: "Il nome è obbligatorio" }}
       />
-      <Select
-        items={CATEGORIES.map((category) => ({
-          key: category.code,
-          label: category.label,
-        }))}
-        classNames={{
-          mainWrapper: ["border", "border-default", "rounded-xl"],
-          base: ["w-full", "lg:w-80"],
-          trigger: ["bg-content2"]
-        }}
-        label="Categoria"
-        labelPlacement="outside-top"
-        placeholder="Seleziona una categoria"
-      >
-        {(category) => <SelectItem>{category.label}</SelectItem>}
-      </Select>
+      <Controller
+        control={control}
+        name="category"
+        render={({
+          field: { name, value, onChange, onBlur, ref },
+          fieldState: { invalid, error },
+        }) => (
+          <Select
+            ref={ref}
+            isRequired
+            errorMessage={error?.message}
+            validationBehavior="aria" // Let React Hook Form handle validation instead of the browser.
+            isInvalid={invalid}
+            name={name}
+            value={value}
+            onBlur={onBlur}
+            onChange={onChange}
+            items={CATEGORIES.map((category) => ({
+              key: category.code,
+              label: category.label,
+            }))}
+            classNames={{
+              base: ["w-full", "lg:w-80"],
+              trigger: ["border", "border-default", "rounded-xl"],
+            }}
+            label="Categoria"
+            labelPlacement="outside-top"
+            placeholder="Seleziona una categoria"
+          >
+            {(category) => <SelectItem>{category.label}</SelectItem>}
+          </Select>
+        )}
+        rules={{ required: "La categoria è obbligatoria." }}
+      />
       <Controller
         name="allergens"
         control={control}
-        rules={{ required: true }}
+        defaultValue={[]}
         render={({ field }) => (
           <AllergensSelector value={field.value} onChange={field.onChange} />
         )}
       />
-      <Button type="submit" color="primary" className="w-full md:w-min self-end">
+      <Button
+        type="submit"
+        color="primary"
+        className="w-full md:w-min self-end"
+      >
         Crea ingrediente
       </Button>
     </form>
