@@ -1,6 +1,7 @@
 "use client";
 
 import DishesStatusChip from "@/components/UI/chips/DishesStatusChip";
+import { DISH_CATEGORIES } from "@/utils/constants";
 import { Dish } from "@/utils/types";
 import { Button } from "@heroui/button";
 import {
@@ -22,6 +23,7 @@ export default function DishesTable({ dishes }: DishesTableProps) {
     <Table aria-label="Dishes table">
       <TableHeader>
         <TableColumn>Nome</TableColumn>
+        <TableColumn>Categoria</TableColumn>
         <TableColumn className="hidden md:table-cell">Ingredienti</TableColumn>
         <TableColumn className="hidden md:table-cell">Stato</TableColumn>
         <TableColumn className="hidden md:table-cell" align="end">
@@ -33,6 +35,9 @@ export default function DishesTable({ dishes }: DishesTableProps) {
         {dishes.map((dish) => (
           <TableRow key={dish.id}>
             <TableCell>{dish.name}</TableCell>
+            <TableCell>
+              {DISH_CATEGORIES.find((cat) => cat.code === dish.category)?.label}
+            </TableCell>
             <TableCell className="hidden md:table-cell">
               {dish.ingredients.map((ingredient) => ingredient.name).join(", ")}
             </TableCell>
@@ -44,7 +49,12 @@ export default function DishesTable({ dishes }: DishesTableProps) {
             </TableCell>
             <TableCell>
               <div className="flex gap-2 justify-end">
-                <Button size="sm" className="bg-content2 border border-default" isIconOnly aria-label="Edit">
+                <Button
+                  size="sm"
+                  className="bg-content2 border border-default"
+                  isIconOnly
+                  aria-label="Edit"
+                >
                   <Edit2 size={14} />
                 </Button>
                 <Button size="sm" isIconOnly aria-label="Delete" color="danger">

@@ -11,6 +11,7 @@ export type Dish = {
   name: string;
   ingredients: Ingredient[];
   price: number;
+  category: string;
   status: "available" | "unavailable";
 };
 

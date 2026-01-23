@@ -5,7 +5,7 @@ import { Button } from "@heroui/button";
 import { Input } from "@heroui/input";
 import { Select, SelectItem } from "@heroui/select";
 import { AllergensSelector } from "./AllergensSelector";
-import { CATEGORIES } from "@/utils/constants";
+import { INGREDIENT_CATEGORIES } from "@/utils/constants";
 
 type FormValues = {
   name: string;
@@ -17,7 +17,7 @@ export function IngredientForm() {
   const { control, handleSubmit } = useForm<FormValues>();
 
   const onSubmit = (data: FormValues) => {
-    alert(data);
+    console.log(data);
   };
 
   return (
@@ -75,7 +75,7 @@ export function IngredientForm() {
             value={value}
             onBlur={onBlur}
             onChange={onChange}
-            items={CATEGORIES.map((category) => ({
+            items={INGREDIENT_CATEGORIES.map((category) => ({
               key: category.code,
               label: category.label,
             }))}

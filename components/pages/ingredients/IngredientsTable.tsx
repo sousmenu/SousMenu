@@ -1,6 +1,7 @@
 "use client";
 
 import IngredientStatusChip from "@/components/UI/chips/IngredientStatusChip";
+import { ALLERGENS, INGREDIENT_CATEGORIES } from "@/utils/constants";
 import { Ingredient } from "@/utils/types";
 import { Button } from "@heroui/button";
 import {
@@ -34,17 +35,27 @@ export default function IngredientsTable({
           <TableRow key={ingredient.id}>
             <TableCell>{ingredient.name}</TableCell>
             <TableCell className="hidden lg:table-cell">
-              {ingredient.category}
+              {
+                INGREDIENT_CATEGORIES.find(
+                  (cat) => cat.code === ingredient.category,
+                )?.label
+              }
             </TableCell>
             <TableCell className="hidden md:table-cell">
-              {ingredient.allergens}
+              {ALLERGENS.find((all) => all.code === ingredient.allergens)
+                ?.label || "-"}
             </TableCell>
             <TableCell className="hidden md:table-cell">
               <IngredientStatusChip status={ingredient.status} />
             </TableCell>
             <TableCell>
               <div className="flex gap-2 justify-end">
-                <Button size="sm" className="bg-content2 border border-default" isIconOnly aria-label="Edit">
+                <Button
+                  size="sm"
+                  className="bg-content2 border border-default"
+                  isIconOnly
+                  aria-label="Edit"
+                >
                   <Edit2 size={14} />
                 </Button>
                 <Button size="sm" isIconOnly aria-label="Delete" color="danger">
