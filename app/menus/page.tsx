@@ -5,6 +5,7 @@ import MenusTable from "@/components/pages/menus/MenusTable";
 import { DUMMY_MENUS } from "@/utils/constants";
 import { Button } from "@heroui/button";
 import { Plus } from "lucide-react";
+import Link from "next/link";
 import { useState } from "react";
 
 export default function Menus() {
@@ -23,7 +24,7 @@ export default function Menus() {
       <p className="text-foreground font-bold text-lg md:text-xl">Menu</p>
       <div className="flex justify-between gap-2">
         <Searchbar handleSearch={handleSearch} placeholder="Cerca menu" />
-        <Button isIconOnly color="primary" className="font-semibold">
+        <Button as={Link} href="/menus/create" isIconOnly color="primary" className="font-semibold">
           <Plus />
         </Button>
       </div>
