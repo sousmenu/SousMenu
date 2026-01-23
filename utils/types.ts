@@ -20,3 +20,13 @@ export type Menu = {
   dishes: Dish[];
   status: "available" | "unavailable";
 };
+
+export type Category = {
+  code: string;
+  label: string;
+};
+
+export type Allergen = {
+  code: string;
+  label: string;
+};

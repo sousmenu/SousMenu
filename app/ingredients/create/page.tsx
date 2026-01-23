@@ -1,3 +1,12 @@
+import { IngredientForm } from "@/components/pages/ingredients/create/IngredientForm";
+
 export default function IngredientsCreate() {
-  return <div>IngredientsCreate</div>;
+  return (
+    <div className="flex flex-col gap-4">
+      <p className="text-foreground font-bold text-lg md:text-xl">
+        Nuovo ingrediente
+      </p>
+      <IngredientForm />
+    </div>
+  );
 }

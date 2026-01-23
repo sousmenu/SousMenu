@@ -44,7 +44,7 @@ export default function DishesTable({ dishes }: DishesTableProps) {
             </TableCell>
             <TableCell>
               <div className="flex gap-2 justify-end">
-                <Button size="sm" isIconOnly aria-label="Edit">
+                <Button size="sm" className="bg-content2 border border-default" isIconOnly aria-label="Edit">
                   <Edit2 size={14} />
                 </Button>
                 <Button size="sm" isIconOnly aria-label="Delete" color="danger">

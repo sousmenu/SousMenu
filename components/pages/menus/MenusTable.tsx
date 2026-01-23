@@ -38,7 +38,12 @@ export default function MenusTable({ menus }: MenusTableProps) {
             </TableCell>
             <TableCell>
               <div className="flex gap-2 justify-end">
-                <Button size="sm" isIconOnly aria-label="Edit">
+                <Button
+                  className="bg-content2 border border-default"
+                  size="sm"
+                  isIconOnly
+                  aria-label="Edit"
+                >
                   <Edit2 size={14} />
                 </Button>
                 <Button size="sm" isIconOnly aria-label="Delete" color="danger">
