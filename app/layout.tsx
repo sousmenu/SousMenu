@@ -24,13 +24,7 @@ export default function RootLayout({
   return (
     <html lang="it">
       <body className={`${montserrat.variable} antialiased`}>
-        <Providers>
-          <div className="flex flex-col lg:flex-row max-h-screen min-h-screen">
-            <Sidebar />
-            <Navbar />
-            <div className="flex-1 p-4 overflow-y-auto">{children}</div>
-          </div>
-        </Providers>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
