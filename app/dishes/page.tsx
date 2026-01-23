@@ -86,6 +86,9 @@ export default function Dishes() {
 
   return (
     <div className="flex flex-col gap-4">
+      <p className="text-foreground font-bold text-lg md:text-xl">
+        Piatti
+      </p>
       <div className="flex justify-between gap-2">
         <Searchbar handleSearch={handleSearch} placeholder="Cerca piatti" />
         <Button isIconOnly color="primary" className="font-semibold">

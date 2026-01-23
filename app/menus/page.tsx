@@ -119,6 +119,9 @@ export default function Menus() {
 
   return (
     <div className="flex flex-col gap-4">
+      <p className="text-foreground font-bold text-lg md:text-xl">
+        Menu
+      </p>
       <div className="flex justify-between gap-2">
         <Searchbar handleSearch={handleSearch} placeholder="Cerca menu" />
         <Button isIconOnly color="primary" className="font-semibold">
