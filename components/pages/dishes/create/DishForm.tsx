@@ -95,14 +95,6 @@ export function DishForm() {
         rules={{ required: "La categoria è obbligatoria." }}
       />
       <Controller
-        name="ingredients"
-        control={control}
-        defaultValue={[]}
-        render={({ field }) => (
-          <IngredientsSelector value={field.value} onChange={field.onChange} />
-        )}
-      />
-      <Controller
         control={control}
         name="price"
         render={({
@@ -140,6 +132,14 @@ export function DishForm() {
           />
         )}
         rules={{ required: "Il prezzo è obbligatorio" }}
+      />
+      <Controller
+        name="ingredients"
+        control={control}
+        defaultValue={[]}
+        render={({ field }) => (
+          <IngredientsSelector value={field.value} onChange={field.onChange} />
+        )}
       />
       <Button
         type="submit"
