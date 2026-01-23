@@ -22,16 +22,10 @@ export default function Navbar() {
       <div className="p-4 border-b border-default bg-background flex justify-between items-center">
         <div className="flex gap-2 items-center">
           <div>
-            <Image
-              src="/logo.png"
-              alt="Logo"
-              width={45}
-              height={45}
-              className="rounded-xl border border-default"
-            />
+            <Image src="/logo.png" alt="Logo" width={60} height={60} />
           </div>
           <div>
-            <p className="font-semibold text-foreground">Tablely</p>
+            <p className="font-semibold text-foreground">Sous</p>
             <p className=" text-xs text-foreground/70">Admin</p>
           </div>
         </div>
@@ -51,7 +45,8 @@ export default function Navbar() {
                   {group.items.map((item) => {
                     const isActive =
                       pathname === item.href ||
-                      pathname.startsWith(item.href + "/");
+                      (item.href !== "/dashboard" &&
+                        pathname.startsWith(item.href + "/"));
 
                     return (
                       <div key={item.href}>

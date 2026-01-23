@@ -26,7 +26,7 @@ export default function Dishes() {
         <Searchbar handleSearch={handleSearch} placeholder="Cerca piatti" />
         <Button
           as={Link}
-          href="/dishes/create"
+          href="/dashboard/dishes/create"
           isIconOnly
           color="primary"
           className="font-semibold"

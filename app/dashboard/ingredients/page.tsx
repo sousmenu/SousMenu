@@ -31,7 +31,7 @@ export default function Ingredients() {
         />
         <Button
           as={Link}
-          href="/ingredients/create"
+          href="/dashboard/ingredients/create"
           isIconOnly
           color="primary"
           className="font-semibold"

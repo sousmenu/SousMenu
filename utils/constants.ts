@@ -4,14 +4,14 @@ import { Dish, Ingredient, Menu } from "./types";
 export const ROUTES = [
   {
     label: "Generale",
-    items: [{ label: "Home", href: "/", icon: Home }],
+    items: [{ label: "Home", href: "/dashboard", icon: Home }],
   },
   {
     label: "Gestione",
     items: [
-      { label: "Menu", href: "/menus", icon: BookOpen },
-      { label: "Piatti", href: "/dishes", icon: Utensils },
-      { label: "Ingredienti", href: "/ingredients", icon: Leaf },
+      { label: "Menu", href: "/dashboard/menus", icon: BookOpen },
+      { label: "Piatti", href: "/dashboard/dishes", icon: Utensils },
+      { label: "Ingredienti", href: "/dashboard/ingredients", icon: Leaf },
     ],
   },
 ];

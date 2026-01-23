@@ -11,15 +11,9 @@ export default function Sidebar() {
   return (
     <aside className="hidden lg:block min-w-80 max-w-80 bg-background border-r border-default">
       <div className="mx-4 py-4 border-b border-default flex items-center gap-2">
-        <Image
-          src="/logo.png"
-          alt="Logo"
-          width={50}
-          height={50}
-          className="rounded-xl border border-default"
-        />
+        <Image src="/logo.png" alt="Logo" width={60} height={60} />
         <div>
-          <p className="font-semibold text-lg text-foreground">Tablely</p>
+          <p className="font-semibold text-lg text-foreground">Sous</p>
           <p className=" text-sm text-foreground/70">Admin</p>
         </div>
       </div>
@@ -33,7 +27,8 @@ export default function Sidebar() {
               {group.items.map((item) => {
                 const isActive =
                   pathname === item.href ||
-                  pathname.startsWith(item.href + "/");
+                  (item.href !== "/dashboard" &&
+                    pathname.startsWith(item.href + "/"));
 
                 return (
                   <div key={item.href}>

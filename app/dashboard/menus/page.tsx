@@ -24,7 +24,7 @@ export default function Menus() {
       <p className="text-foreground font-bold text-lg md:text-xl">Menu</p>
       <div className="flex justify-between gap-2">
         <Searchbar handleSearch={handleSearch} placeholder="Cerca menu" />
-        <Button as={Link} href="/menus/create" isIconOnly color="primary" className="font-semibold">
+        <Button as={Link} href="/dashboard/menus/create" isIconOnly color="primary" className="font-semibold">
           <Plus />
         </Button>
       </div>
