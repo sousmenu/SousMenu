@@ -3,10 +3,6 @@
 import { useForm, Controller } from "react-hook-form";
 import { Button } from "@heroui/button";
 import { Input } from "@heroui/input";
-import { Select, SelectItem } from "@heroui/select";
-import { DISH_CATEGORIES } from "@/utils/constants";
-import { NumberInput } from "@heroui/react";
-import { IngredientsSelector } from "../../dishes/create/IngredientsSelector";
 import { DishesSelector } from "./DishesSelector";
 
 type FormValues = {
