@@ -21,17 +21,23 @@ export default function Navbar() {
     <div className="lg:hidden relative">
       <div className="p-4 border-b border-default bg-background flex justify-between items-center">
         <div className="flex gap-2 items-center">
-          <div>
-            <Image src="/logo.png" alt="Logo" width={60} height={60} />
+          <div className="w-10 h-10 relative">
+            <Image
+              src="/logo.png"
+              alt="Logo"
+              objectFit="contain"
+              fill
+              className="w-full h-full"
+            />
           </div>
           <div>
-            <p className="font-semibold text-foreground">Sous</p>
+            <p className="font-bold text-foreground">Sous</p>
             <p className=" text-xs text-foreground/70">Admin</p>
           </div>
         </div>
-        <Button onPress={toggleIsOpen} isIconOnly variant="faded">
-          {isOpen ? <X size={25} /> : <Menu size={25} />}
-        </Button>
+        <div onClick={toggleIsOpen}>
+          {isOpen ? <X size={22} /> : <Menu size={22} />}
+        </div>
       </div>
       {isOpen && (
         <div className="p-4 bg-background absolute w-full h-[calc(100vh-73px)] z-50 overflow-y-auto">

@@ -11,10 +11,18 @@ export default function Sidebar() {
   return (
     <aside className="hidden lg:block min-w-80 max-w-80 bg-background border-r border-default">
       <div className="mx-4 py-4 border-b border-default flex items-center gap-2">
-        <Image src="/logo.png" alt="Logo" width={60} height={60} />
+        <div className="w-12 h-12 relative">
+          <Image
+            src="/logo.png"
+            alt="Logo"
+            objectFit="contain"
+            fill
+            className="w-full h-full"
+          />
+        </div>
         <div>
-          <p className="font-semibold text-lg text-foreground">Sous</p>
-          <p className=" text-sm text-foreground/70">Admin</p>
+          <p className="font-bold text-lg text-foreground">Sous</p>
+          <p className="text-sm text-foreground">Admin</p>
         </div>
       </div>
       <nav className="p-4 flex flex-col gap-6">
@@ -31,10 +39,10 @@ export default function Sidebar() {
                     pathname.startsWith(item.href + "/"));
 
                 return (
-                  <div key={item.href}>
-                    <Link
-                      href={item.href}
-                      className={`
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`
                         flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors font-semibold
                         ${
                           isActive
@@ -42,11 +50,10 @@ export default function Sidebar() {
                             : "text-foreground/80 hover:bg-content2"
                         }
                       `}
-                    >
-                      <item.icon className="h-5 w-5" />
-                      {item.label}
-                    </Link>
-                  </div>
+                  >
+                    <item.icon className="h-5 w-5" />
+                    {item.label}
+                  </Link>
                 );
               })}
             </div>
