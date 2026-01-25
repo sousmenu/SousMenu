@@ -14,6 +14,35 @@ export async function createIngredient(ingredient: Omit<Ingredient, "_id">) {
   return { success: true };
 }
 
+export async function updateIngredient(
+  id: string,
+  ingredient: Omit<Ingredient, "_id">,
+) {
+  try {
+    const db = await getDatabase();
+
+    await db.collection("ingredients").updateOne(
+      { _id: new ObjectId(id) },
+      {
+        $set: {
+          name: ingredient.name,
+          category: ingredient.category,
+          status: ingredient.status,
+          allergens: ingredient.allergens,
+          updatedAt: new Date(),
+        },
+      },
+    );
+
+    revalidatePath("/dashboard/ingredients");
+
+    return { success: true };
+  } catch (error) {
+    console.error("Errore durante l'update:", error);
+    return { success: false, error: "Errore durante l'aggiornamento" };
+  }
+}
+
 export async function deleteIngredient(id: string) {
   try {
     const db = await getDatabase();

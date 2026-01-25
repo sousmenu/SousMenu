@@ -16,6 +16,7 @@ import { Edit2, Trash2 } from "lucide-react";
 import DeleteIngredientModal from "./DeleteIngredientModal";
 import { useDisclosure } from "@heroui/react";
 import { useState } from "react";
+import Link from "next/link";
 
 interface IngredientsTableProps {
   ingredients: Ingredient[];
@@ -75,6 +76,8 @@ export default function IngredientsTable({
               <TableCell>
                 <div className="flex gap-2 justify-end">
                   <Button
+                    as={Link}
+                    href={`/dashboard/ingredients/edit/${ingredient._id}`}
                     size="sm"
                     className="bg-content2 border border-default"
                     isIconOnly

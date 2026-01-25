@@ -4,11 +4,10 @@ import { useForm, Controller } from "react-hook-form";
 import { Button } from "@heroui/button";
 import { Input } from "@heroui/input";
 import { Select, SelectItem } from "@heroui/select";
-import { AllergensSelector } from "./AllergensSelector";
-import { INGREDIENT_CATEGORIES } from "@/utils/constants";
+import { AllergensSelector } from "../AllergensSelector";
 import { createIngredient } from "@/actions/ingredients";
 import { useRouter } from "next/navigation";
-import { Allergen } from "@/utils/types";
+import { Allergen, Ingredient, IngredientCategory } from "@/utils/types";
 import { Switch } from "@heroui/switch";
 import { Check, X } from "lucide-react";
 
@@ -19,11 +18,15 @@ type FormValues = {
   allergens: string[];
 };
 
-interface IngredientFormProps {
+interface CreateIngredientFormProps {
+  ingredientCategories: IngredientCategory[];
   allergens: Allergen[];
 }
 
-export function IngredientForm({ allergens }: IngredientFormProps) {
+export function CreateIngredientForm({
+  ingredientCategories,
+  allergens,
+}: CreateIngredientFormProps) {
   const router = useRouter();
   const { control, handleSubmit } = useForm<FormValues>({
     defaultValues: { name: "", category: "", status: true, allergens: [] },
@@ -92,11 +95,11 @@ export function IngredientForm({ allergens }: IngredientFormProps) {
             validationBehavior="aria" // Let React Hook Form handle validation instead of the browser.
             isInvalid={invalid}
             name={name}
-            value={value}
+            selectedKeys={[value]}
             onBlur={onBlur}
             onChange={onChange}
-            items={INGREDIENT_CATEGORIES.map((category) => ({
-              key: category.code,
+            items={ingredientCategories.map((category) => ({
+              key: category._id,
               label: category.label,
             }))}
             classNames={{

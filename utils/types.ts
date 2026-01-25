@@ -22,8 +22,8 @@ export type Menu = {
   status: "available" | "unavailable";
 };
 
-export type Category = {
-  code: string;
+export type IngredientCategory = {
+  _id: string;
   label: string;
 };
 
