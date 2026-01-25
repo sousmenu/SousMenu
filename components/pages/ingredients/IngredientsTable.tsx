@@ -1,8 +1,8 @@
 "use client";
 
 import IngredientStatusChip from "@/components/UI/chips/IngredientStatusChip";
-import { ALLERGENS, INGREDIENT_CATEGORIES } from "@/utils/constants";
-import { Ingredient } from "@/utils/types";
+import { INGREDIENT_CATEGORIES } from "@/utils/constants";
+import { Allergen, Ingredient } from "@/utils/types";
 import { Button } from "@heroui/button";
 import {
   Table,
@@ -16,10 +16,12 @@ import { Edit2, Trash2 } from "lucide-react";
 
 interface IngredientsTableProps {
   ingredients: Ingredient[];
+  allergens: Allergen[];
 }
 
 export default function IngredientsTable({
   ingredients,
+  allergens,
 }: IngredientsTableProps) {
   return (
     <Table aria-label="Ingredients table">
@@ -42,8 +44,10 @@ export default function IngredientsTable({
               }
             </TableCell>
             <TableCell className="hidden md:table-cell">
-              {ALLERGENS.find((all) => all.code === ingredient.allergens)
-                ?.label || "-"}
+              {ingredient.allergens &&
+                ingredient.allergens
+                  .map((id) => allergens.find((a) => a._id == id)?.label)
+                  .join(", ")}
             </TableCell>
             <TableCell className="hidden md:table-cell">
               <IngredientStatusChip status={ingredient.status} />

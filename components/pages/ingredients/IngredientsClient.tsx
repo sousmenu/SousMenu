@@ -6,14 +6,16 @@ import { Plus } from "lucide-react";
 import Link from "next/link";
 import IngredientsTable from "./IngredientsTable";
 import { useState } from "react";
-import { Ingredient } from "@/utils/types";
+import { Allergen, Ingredient } from "@/utils/types";
 
 interface IngredientsClientProps {
   ingredients: Ingredient[];
+  allergens: Allergen[];
 }
 
 export default function IngredientsClient({
   ingredients,
+  allergens,
 }: IngredientsClientProps) {
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -42,7 +44,10 @@ export default function IngredientsClient({
           <Plus />
         </Button>
       </div>
-      <IngredientsTable ingredients={filteredIngredients} />
+      <IngredientsTable
+        ingredients={filteredIngredients}
+        allergens={allergens}
+      />
     </>
   );
 }

@@ -28,6 +28,6 @@ export type Category = {
 };
 
 export type Allergen = {
-  code: string;
+  _id: string;
   label: string;
 };
