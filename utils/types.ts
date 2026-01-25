@@ -1,8 +1,8 @@
 export type Ingredient = {
-  id: string;
+  _id: string;
   name: string;
   category: string;
-  allergens: string;
+  allergens: string[];
   status: "available" | "unavailable";
 };
 

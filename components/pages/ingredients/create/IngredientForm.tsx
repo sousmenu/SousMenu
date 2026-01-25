@@ -6,6 +6,8 @@ import { Input } from "@heroui/input";
 import { Select, SelectItem } from "@heroui/select";
 import { AllergensSelector } from "./AllergensSelector";
 import { INGREDIENT_CATEGORIES } from "@/utils/constants";
+import { createIngredient } from "@/actions/ingredients";
+import { useRouter } from "next/navigation";
 
 type FormValues = {
   name: string;
@@ -14,11 +16,19 @@ type FormValues = {
 };
 
 export function IngredientForm() {
+  const router = useRouter();
   const { control, handleSubmit } = useForm<FormValues>();
 
-  const onSubmit = (data: FormValues) => {
-    console.log(data);
-  };
+  async function onSubmit(data: FormValues) {
+    try {
+      const result = await createIngredient({ ...data, status: "available" });
+      if (result.success) {
+        router.back();
+      }
+    } catch (error) {
+      console.error("Errore durante il salvataggio", error);
+    }
+  }
 
   return (
     <form

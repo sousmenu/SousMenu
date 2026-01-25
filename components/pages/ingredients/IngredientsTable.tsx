@@ -32,7 +32,7 @@ export default function IngredientsTable({
       </TableHeader>
       <TableBody emptyContent="Nessun ingrediente trovato">
         {ingredients.map((ingredient) => (
-          <TableRow key={ingredient.id}>
+          <TableRow key={ingredient._id}>
             <TableCell>{ingredient.name}</TableCell>
             <TableCell className="hidden lg:table-cell">
               {
