@@ -49,8 +49,10 @@ export default function IngredientsTable({
           {ingredients.map((ingredient) => (
             <TableRow key={ingredient._id}>
               <TableCell>
-                <StatusCircle status={ingredient.status} />
-                <div className="flex items-center gap-2">{ingredient.name}</div>
+                <div className="flex items-center gap-2">
+                  <StatusCircle status={ingredient.status} />
+                  {ingredient.name}
+                </div>
               </TableCell>
               <TableCell className="hidden lg:table-cell">
                 {INGREDIENT_CATEGORIES.get(ingredient.category)}

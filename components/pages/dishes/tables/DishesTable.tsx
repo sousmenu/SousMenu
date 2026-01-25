@@ -50,8 +50,10 @@ export default function DishesTable({ dishes }: DishesTableProps) {
           {dishes.map((dish) => (
             <TableRow key={dish._id}>
               <TableCell>
-                <StatusCircle status={dish.status} />
-                <div className="flex items-center gap-2">{dish.name}</div>
+                <div className="flex items-center gap-2">
+                  <StatusCircle status={dish.status} />
+                  {dish.name}
+                </div>
               </TableCell>
               <TableCell>?</TableCell>
               <TableCell className="hidden md:table-cell">

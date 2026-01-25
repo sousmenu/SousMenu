@@ -18,7 +18,7 @@ export default function Hero() {
           href="/login"
           className="bg-primary/30 border border-primary rounded-xl px-4 py-2 text-primary font-semibold md:text-lg hover:bg-primary/10 transition-colors"
         >
-          Area riservata
+          Provalo gratis
         </Link>
         <Link
           href="/login"
