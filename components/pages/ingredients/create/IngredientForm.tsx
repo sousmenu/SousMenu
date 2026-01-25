@@ -8,6 +8,7 @@ import { AllergensSelector } from "./AllergensSelector";
 import { INGREDIENT_CATEGORIES } from "@/utils/constants";
 import { createIngredient } from "@/actions/ingredients";
 import { useRouter } from "next/navigation";
+import { Allergen } from "@/utils/types";
 
 type FormValues = {
   name: string;
@@ -15,7 +16,11 @@ type FormValues = {
   allergens: string[];
 };
 
-export function IngredientForm() {
+interface IngredientFormProps {
+  allergens: Allergen[];
+}
+
+export function IngredientForm({ allergens }: IngredientFormProps) {
   const router = useRouter();
   const { control, handleSubmit } = useForm<FormValues>();
 
@@ -107,7 +112,11 @@ export function IngredientForm() {
         control={control}
         defaultValue={[]}
         render={({ field }) => (
-          <AllergensSelector value={field.value} onChange={field.onChange} />
+          <AllergensSelector
+            value={field.value}
+            onChange={field.onChange}
+            allergens={allergens}
+          />
         )}
       />
       <Button
