@@ -1,16 +1,13 @@
 import { Chip } from "@heroui/chip";
 
-function getStatusColor(status: string) {
-  switch (status) {
-    case "available":
-      return "success";
-    case "unavailable":
-      return "danger";
-  }
+function getStatusColor(status: boolean) {
+  if (status) return "success";
+
+  return "danger";
 }
 
 interface IngredientStatusChipProps {
-  status: string;
+  status: boolean;
 }
 
 export default function IngredientStatusChip({
@@ -20,11 +17,7 @@ export default function IngredientStatusChip({
 
   return (
     <Chip color={color} variant="flat">
-      {status === "available"
-        ? "Disponibile"
-        : status === "unavailable"
-          ? "Non Disponibile"
-          : "Disponibilità Limitata"}
+      {status ? "Disponibile" : "Non disponibile"}
     </Chip>
   );
 }

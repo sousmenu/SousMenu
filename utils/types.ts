@@ -3,7 +3,7 @@ export type Ingredient = {
   name: string;
   category: string;
   allergens: string[];
-  status: "available" | "unavailable";
+  status: boolean;
 };
 
 export type Dish = {

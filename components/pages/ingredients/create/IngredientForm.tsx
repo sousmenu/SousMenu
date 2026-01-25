@@ -9,10 +9,13 @@ import { INGREDIENT_CATEGORIES } from "@/utils/constants";
 import { createIngredient } from "@/actions/ingredients";
 import { useRouter } from "next/navigation";
 import { Allergen } from "@/utils/types";
+import { Switch } from "@heroui/switch";
+import { Check, X } from "lucide-react";
 
 type FormValues = {
   name: string;
   category: string;
+  status: boolean;
   allergens: string[];
 };
 
@@ -22,11 +25,13 @@ interface IngredientFormProps {
 
 export function IngredientForm({ allergens }: IngredientFormProps) {
   const router = useRouter();
-  const { control, handleSubmit } = useForm<FormValues>();
+  const { control, handleSubmit } = useForm<FormValues>({
+    defaultValues: { name: "", category: "", status: true, allergens: [] },
+  });
 
   async function onSubmit(data: FormValues) {
     try {
-      const result = await createIngredient({ ...data, status: "available" });
+      const result = await createIngredient({ ...data });
       if (result.success) {
         router.back();
       }
@@ -65,7 +70,7 @@ export function IngredientForm({ allergens }: IngredientFormProps) {
                 "border-default",
                 "rounded-xl",
               ],
-              base: ["w-full", "lg:w-80"],
+              base: ["w-full", "lg:w-96"],
             }}
             labelPlacement="outside-top"
             placeholder="Inserisci il nome dell'ingrediente"
@@ -95,7 +100,7 @@ export function IngredientForm({ allergens }: IngredientFormProps) {
               label: category.label,
             }))}
             classNames={{
-              base: ["w-full", "lg:w-80"],
+              base: "w-full lg:w-96",
               trigger: ["border", "border-default", "rounded-xl"],
             }}
             label="Categoria"
@@ -107,6 +112,41 @@ export function IngredientForm({ allergens }: IngredientFormProps) {
         )}
         rules={{ required: "La categoria è obbligatoria." }}
       />
+      <div className="flex flex-col gap-2">
+        <p className="text-sm">Stato</p>
+        <Controller
+          control={control}
+          name="status"
+          render={({ field: { name, value, onChange, onBlur, ref } }) => (
+            <Switch
+              ref={ref}
+              name={name}
+              isSelected={value}
+              onValueChange={onChange}
+              onBlur={onBlur}
+              color="success"
+              classNames={{
+                base: [
+                  "inline-flex flex-row-reverse w-full max-w-full lg:max-w-96 m-0",
+                  "p-2 border border-default rounded-xl bg-content2",
+                  "justify-between cursor-pointer",
+                ],
+                label: "w-full",
+                wrapper: "bg-danger",
+              }}
+              startContent={<Check color="#EEEEEE" />}
+              endContent={<X color="#EEEEEE" />}
+            >
+              <div className="flex flex-col gap-1">
+                <p className="text-sm">Disponibile</p>
+                <p className="text-foreground text-xs">
+                  L'ingrediente sarà utilizzabile nel menu
+                </p>
+              </div>
+            </Switch>
+          )}
+        />
+      </div>
       <Controller
         name="allergens"
         control={control}
