@@ -1,0 +1,100 @@
+"use client";
+
+import StatusChip from "@/components/UI/chips/StatusChip";
+import StatusCircle from "@/components/UI/chips/StatusCircle";
+import { Dish } from "@/utils/types";
+import { Button } from "@heroui/button";
+import {
+  Table,
+  TableHeader,
+  TableColumn,
+  TableBody,
+  TableRow,
+  TableCell,
+} from "@heroui/table";
+import { Edit2, Trash2 } from "lucide-react";
+import Link from "next/link";
+import DeleteDishModal from "../modals/DeleteDishModal";
+import { useDisclosure } from "@heroui/react";
+import { useState } from "react";
+
+interface DishesTableProps {
+  dishes: Dish[];
+}
+
+export default function DishesTable({ dishes }: DishesTableProps) {
+  const { isOpen, onOpen, onOpenChange } = useDisclosure();
+  const [selectedDish, setSelectedDish] = useState<Dish | null>(null);
+
+  const handleDeleteClick = (dish: Dish) => {
+    setSelectedDish(dish);
+    onOpen();
+  };
+
+  return (
+    <>
+      <Table aria-label="Dishes table">
+        <TableHeader>
+          <TableColumn>Nome</TableColumn>
+          <TableColumn>Categoria</TableColumn>
+          <TableColumn className="hidden md:table-cell">
+            Ingredienti
+          </TableColumn>
+          <TableColumn className="hidden md:table-cell">Stato</TableColumn>
+          <TableColumn className="hidden md:table-cell" align="end">
+            Prezzo
+          </TableColumn>
+          <TableColumn align="end">Azioni</TableColumn>
+        </TableHeader>
+        <TableBody emptyContent="Nessun piatto trovato">
+          {dishes.map((dish) => (
+            <TableRow key={dish._id}>
+              <TableCell>
+                <StatusCircle status={dish.status} />
+                <div className="flex items-center gap-2">{dish.name}</div>
+              </TableCell>
+              <TableCell>?</TableCell>
+              <TableCell className="hidden md:table-cell">
+                {dish.ingredients.map((ingredient) => ingredient).join(", ")}
+              </TableCell>
+              <TableCell className="hidden md:table-cell">
+                <StatusChip status={dish.status} />
+              </TableCell>
+              <TableCell className="hidden md:table-cell text-right">
+                {dish.price} €
+              </TableCell>
+              <TableCell>
+                <div className="flex gap-2 justify-end">
+                  <Button
+                    as={Link}
+                    href={`/dashboard/dishes/edit/${dish._id}`}
+                    size="sm"
+                    className="bg-content2 border border-default"
+                    isIconOnly
+                    aria-label="Edit"
+                  >
+                    <Edit2 size={14} />
+                  </Button>
+                  <Button
+                    size="sm"
+                    isIconOnly
+                    aria-label="Delete"
+                    color="danger"
+                    onPress={() => handleDeleteClick(dish)}
+                  >
+                    <Trash2 size={14} color="#FFFFFF" />
+                  </Button>
+                </div>
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+      <DeleteDishModal
+        isOpen={isOpen}
+        onOpenChange={onOpenChange}
+        dish={selectedDish}
+      />
+    </>
+  );
+}

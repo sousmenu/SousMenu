@@ -1,40 +1,13 @@
-"use client";
+import DishesView from "@/components/pages/dishes/DishesView";
+import { fetchDishes } from "@/services/dishes";
 
-import Searchbar from "@/components/common/Searchbar";
-import DishesTable from "@/components/pages/dishes/DishesTable";
-import { Dish } from "@/utils/types";
-import { Button } from "@heroui/button";
-import { Plus } from "lucide-react";
-import Link from "next/link";
-import { useState } from "react";
-
-export default function Dishes() {
-  const [searchTerm, setSearchTerm] = useState("");
-
-  const filteredDishes = [].filter((dish: Dish) =>
-    dish.name.toLowerCase().includes(searchTerm.toLowerCase()),
-  );
-
-  function handleSearch(query: string) {
-    setSearchTerm(query);
-  }
+export default async function Dishes() {
+  const dishes = await fetchDishes();
 
   return (
     <div className="flex flex-col gap-4">
       <p className="text-foreground font-bold text-lg md:text-xl">Piatti</p>
-      <div className="flex justify-between gap-2">
-        <Searchbar handleSearch={handleSearch} placeholder="Cerca piatti" />
-        <Button
-          as={Link}
-          href="/dashboard/dishes/create"
-          isIconOnly
-          color="primary"
-          className="font-semibold"
-        >
-          <Plus />
-        </Button>
-      </div>
-      <DishesTable dishes={filteredDishes} />
+      <DishesView dishes={dishes} />
     </div>
   );
 }

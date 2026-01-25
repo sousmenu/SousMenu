@@ -4,23 +4,52 @@ import { useForm, Controller } from "react-hook-form";
 import { Button } from "@heroui/button";
 import { Input } from "@heroui/input";
 import { Select, SelectItem } from "@heroui/select";
-import { NumberInput } from "@heroui/react";
+import { NumberInput, Switch } from "@heroui/react";
 import { IngredientsSelector } from "./IngredientsSelector";
+import { Dish, Ingredient } from "@/utils/types";
+import { useRouter } from "next/navigation";
+import { Check, X } from "lucide-react";
+import { createDish, updateDish } from "@/actions/dishes";
 
 type FormValues = {
   name: string;
   category: string;
   ingredients: string[];
+  status: boolean;
   price: number;
 };
 
-export function DishForm() {
-  return null;
-  const { control, handleSubmit } = useForm<FormValues>();
+interface DishFormProps {
+  ingredients: Ingredient[];
+  initialData?: Dish;
+}
 
-  const onSubmit = (data: FormValues) => {
-    console.log(data);
-  };
+export function DishForm({ ingredients, initialData }: DishFormProps) {
+  const router = useRouter();
+  const isEditMode = !!initialData;
+
+  const { control, handleSubmit } = useForm<FormValues>({
+    defaultValues: {
+      name: initialData?.name ?? "",
+      category: initialData?.category ?? "",
+      status: initialData?.status ?? true,
+      ingredients: initialData?.ingredients,
+      price: initialData?.price ?? 0,
+    },
+  });
+
+  async function onSubmit(data: FormValues) {
+    try {
+      const result = isEditMode
+        ? await updateDish(initialData._id, data)
+        : await createDish(data);
+      if (result.success) {
+        router.back();
+      }
+    } catch (error) {
+      console.error("Errore durante il salvataggio", error);
+    }
+  }
 
   return (
     <form
@@ -52,7 +81,7 @@ export function DishForm() {
                 "border-default",
                 "rounded-xl",
               ],
-              base: ["w-full", "lg:w-80"],
+              base: ["w-full", "lg:w-96"],
             }}
             labelPlacement="outside-top"
             placeholder="Inserisci il nome del piatto"
@@ -77,12 +106,12 @@ export function DishForm() {
             value={value}
             onBlur={onBlur}
             onChange={onChange}
-            items={[].map((category) => ({
-              key: category.code,
-              label: category.label,
+            items={[1].map((category) => ({
+              key: "test",
+              label: "test",
             }))}
             classNames={{
-              base: ["w-full", "lg:w-80"],
+              base: ["w-full", "lg:w-96"],
               trigger: ["border", "border-default", "rounded-xl"],
             }}
             label="Categoria"
@@ -94,6 +123,38 @@ export function DishForm() {
         )}
         rules={{ required: "La categoria è obbligatoria." }}
       />
+      <div className="flex flex-col gap-2">
+        <p className="text-sm">Stato</p>
+        <Controller
+          control={control}
+          name="status"
+          render={({ field }) => (
+            <Switch
+              isSelected={field.value}
+              onValueChange={field.onChange}
+              color="success"
+              classNames={{
+                base: [
+                  "inline-flex flex-row-reverse w-full max-w-full lg:max-w-96 m-0",
+                  "p-2 border border-default rounded-xl bg-content2",
+                  "justify-between cursor-pointer",
+                ],
+                label: "w-full",
+                wrapper: "bg-danger",
+              }}
+              startContent={<Check color="#EEEEEE" />}
+              endContent={<X color="#EEEEEE" />}
+            >
+              <div className="flex flex-col gap-1">
+                <p className="text-sm">Disponibile</p>
+                <p className="text-foreground text-xs">
+                  Il piatto sarà utilizzabile nel menu
+                </p>
+              </div>
+            </Switch>
+          )}
+        />
+      </div>
       <Controller
         control={control}
         name="price"
@@ -125,7 +186,7 @@ export function DishForm() {
                 "border-default",
                 "rounded-xl",
               ],
-              base: ["w-full", "lg:w-80"],
+              base: ["w-full", "lg:w-96"],
             }}
             labelPlacement="outside-top"
             placeholder="Inserisci il prezzo del piatto"
@@ -138,7 +199,11 @@ export function DishForm() {
         control={control}
         defaultValue={[]}
         render={({ field }) => (
-          <IngredientsSelector value={field.value} onChange={field.onChange} />
+          <IngredientsSelector
+            ingredients={ingredients}
+            value={field.value}
+            onChange={field.onChange}
+          />
         )}
       />
       <Button
@@ -146,7 +211,7 @@ export function DishForm() {
         color="primary"
         className="w-full md:w-min self-end"
       >
-        Crea piatto
+        {isEditMode ? "Modifica piatto" : "Crea piatto"}
       </Button>
     </form>
   );

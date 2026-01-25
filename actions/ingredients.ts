@@ -33,10 +33,7 @@ export async function updateIngredient(
       { _id: new ObjectId(id) },
       {
         $set: {
-          name: ingredient.name,
-          category: ingredient.category,
-          status: ingredient.status,
-          allergens: ingredient.allergens,
+          ...ingredient,
           updatedAt: new Date(),
         },
       },
