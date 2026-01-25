@@ -15,7 +15,7 @@ export default function Header() {
             className="w-full h-full"
           />
         </div>
-        <p className="text-xl lg:text-xl font-bold">Sous</p>
+        <p className="text-xl lg:text-xl font-bold">SousMenu</p>
       </div>
       <Link
         href="/login"

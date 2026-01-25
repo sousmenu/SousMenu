@@ -31,7 +31,7 @@ export default function Navbar() {
             />
           </div>
           <div>
-            <p className="font-bold text-foreground">Sous</p>
+            <p className="font-bold text-foreground">SousMenu</p>
             <p className=" text-xs text-foreground/70">Admin</p>
           </div>
         </div>

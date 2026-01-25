@@ -21,7 +21,7 @@ export default function Sidebar() {
           />
         </div>
         <div>
-          <p className="font-bold text-lg text-foreground">Sous</p>
+          <p className="font-bold text-lg text-foreground">SousMenu</p>
           <p className="text-sm text-foreground">Admin</p>
         </div>
       </div>

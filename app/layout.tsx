@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { Montserrat } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
-import Sidebar from "@/components/navigation/Sidebar";
-import Navbar from "@/components/navigation/Navbar";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -11,7 +9,7 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Sous",
+  title: "SousMenu",
   description:
     "Gestisci i menu dei tuoi ristoranti in modo semplice ed efficiente.",
 };
