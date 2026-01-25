@@ -1,4 +1,4 @@
-import { DUMMY_INGREDIENTS, INGREDIENT_CATEGORIES } from "@/utils/constants";
+import { INGREDIENT_CATEGORIES } from "@/utils/constants";
 import { Ingredient } from "@/utils/types";
 
 type IngredientsSelectorProps = {
@@ -10,6 +10,7 @@ export function IngredientsSelector({
   value = [],
   onChange,
 }: IngredientsSelectorProps) {
+  return null;
   const groupedIngredients: { [key: string]: Ingredient[] } =
     DUMMY_INGREDIENTS.reduce(
       (acc, ingredient) => {

@@ -4,37 +4,44 @@ import { useForm, Controller } from "react-hook-form";
 import { Button } from "@heroui/button";
 import { Input } from "@heroui/input";
 import { Select, SelectItem } from "@heroui/select";
-import { AllergensSelector } from "../AllergensSelector";
-import { createIngredient } from "@/actions/ingredients";
-import { useRouter } from "next/navigation";
-import { Allergen, Ingredient, IngredientCategory } from "@/utils/types";
 import { Switch } from "@heroui/switch";
 import { Check, X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { createIngredient, updateIngredient } from "@/actions/ingredients";
+import { INGREDIENT_CATEGORIES } from "@/utils/constants";
+import { Ingredient } from "@/utils/types";
+import { AllergensSelector } from "./AllergensSelector";
 
 type FormValues = {
   name: string;
   category: string;
   status: boolean;
-  allergens: string[];
+  allergens: number[];
 };
 
-interface CreateIngredientFormProps {
-  ingredientCategories: IngredientCategory[];
-  allergens: Allergen[];
+interface IngredientFormProps {
+  initialData?: Ingredient;
 }
 
-export function CreateIngredientForm({
-  ingredientCategories,
-  allergens,
-}: CreateIngredientFormProps) {
+export function IngredientForm({ initialData }: IngredientFormProps) {
   const router = useRouter();
+  const isEditMode = !!initialData;
+
   const { control, handleSubmit } = useForm<FormValues>({
-    defaultValues: { name: "", category: "", status: true, allergens: [] },
+    defaultValues: {
+      name: initialData?.name ?? "",
+      category: initialData?.category ?? "",
+      status: initialData?.status ?? true,
+      allergens: initialData?.allergens ?? [],
+    },
   });
 
   async function onSubmit(data: FormValues) {
     try {
-      const result = await createIngredient({ ...data });
+      const result = isEditMode
+        ? await updateIngredient(initialData._id, data)
+        : await createIngredient(data);
+
       if (result.success) {
         router.back();
       }
@@ -51,21 +58,17 @@ export function CreateIngredientForm({
       <Controller
         control={control}
         name="name"
-        render={({
-          field: { name, value, onChange, onBlur, ref },
-          fieldState: { invalid, error },
-        }) => (
+        rules={{ required: "Il nome è obbligatorio" }}
+        render={({ field, fieldState: { invalid, error } }) => (
           <Input
-            ref={ref}
+            {...field}
             isRequired
             errorMessage={error?.message}
-            validationBehavior="aria" // Let React Hook Form handle validation instead of the browser.
+            validationBehavior="aria"
             isInvalid={invalid}
             label="Nome"
-            name={name}
-            value={value}
-            onBlur={onBlur}
-            onChange={onChange}
+            labelPlacement="outside-top"
+            placeholder="Inserisci il nome dell'ingrediente"
             classNames={{
               inputWrapper: [
                 "bg-content2",
@@ -75,58 +78,48 @@ export function CreateIngredientForm({
               ],
               base: ["w-full", "lg:w-96"],
             }}
-            labelPlacement="outside-top"
-            placeholder="Inserisci il nome dell'ingrediente"
           />
         )}
-        rules={{ required: "Il nome è obbligatorio" }}
       />
       <Controller
         control={control}
         name="category"
-        render={({
-          field: { name, value, onChange, onBlur, ref },
-          fieldState: { invalid, error },
-        }) => (
+        rules={{ required: "La categoria è obbligatoria." }}
+        render={({ field, fieldState: { invalid, error } }) => (
           <Select
-            ref={ref}
+            {...field}
             isRequired
             errorMessage={error?.message}
-            validationBehavior="aria" // Let React Hook Form handle validation instead of the browser.
+            validationBehavior="aria"
             isInvalid={invalid}
-            name={name}
-            selectedKeys={[value]}
-            onBlur={onBlur}
-            onChange={onChange}
-            items={ingredientCategories.map((category) => ({
-              key: category._id,
-              label: category.label,
-            }))}
+            selectedKeys={field.value ? [field.value] : []}
+            items={Array.from(
+              INGREDIENT_CATEGORIES.entries(),
+              ([key, label]) => ({ key, label }),
+            )}
+            label="Categoria"
+            labelPlacement="outside-top"
+            placeholder="Seleziona una categoria"
             classNames={{
               base: "w-full lg:w-96",
               trigger: ["border", "border-default", "rounded-xl"],
             }}
-            label="Categoria"
-            labelPlacement="outside-top"
-            placeholder="Seleziona una categoria"
           >
-            {(category) => <SelectItem>{category.label}</SelectItem>}
+            {(category) => (
+              <SelectItem key={category.key}>{category.label}</SelectItem>
+            )}
           </Select>
         )}
-        rules={{ required: "La categoria è obbligatoria." }}
       />
       <div className="flex flex-col gap-2">
         <p className="text-sm">Stato</p>
         <Controller
           control={control}
           name="status"
-          render={({ field: { name, value, onChange, onBlur, ref } }) => (
+          render={({ field }) => (
             <Switch
-              ref={ref}
-              name={name}
-              isSelected={value}
-              onValueChange={onChange}
-              onBlur={onBlur}
+              isSelected={field.value}
+              onValueChange={field.onChange}
               color="success"
               classNames={{
                 base: [
@@ -153,13 +146,8 @@ export function CreateIngredientForm({
       <Controller
         name="allergens"
         control={control}
-        defaultValue={[]}
         render={({ field }) => (
-          <AllergensSelector
-            value={field.value}
-            onChange={field.onChange}
-            allergens={allergens}
-          />
+          <AllergensSelector value={field.value} onChange={field.onChange} />
         )}
       />
       <Button
@@ -167,7 +155,7 @@ export function CreateIngredientForm({
         color="primary"
         className="w-full md:w-min self-end"
       >
-        Crea ingrediente
+        {isEditMode ? "Modifica ingrediente" : "Crea ingrediente"}
       </Button>
     </form>
   );

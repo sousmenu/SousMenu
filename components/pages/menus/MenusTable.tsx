@@ -1,6 +1,6 @@
 "use client";
 
-import DishesStatusChip from "@/components/UI/chips/DishesStatusChip";
+import StatusChip from "@/components/UI/chips/StatusChip";
 import { Dish, Menu } from "@/utils/types";
 import { Button } from "@heroui/button";
 import {
@@ -28,13 +28,13 @@ export default function MenusTable({ menus }: MenusTableProps) {
       </TableHeader>
       <TableBody emptyContent="Nessun menu trovato">
         {menus.map((menu) => (
-          <TableRow key={menu.id}>
+          <TableRow key={menu._id}>
             <TableCell>{menu.name}</TableCell>
             <TableCell className="hidden md:table-cell">
               {menu.dishes.map((dish) => dish.name).join(", ")}
             </TableCell>
             <TableCell className="hidden md:table-cell">
-              <DishesStatusChip status={menu.status} />
+              <StatusChip status={menu.status} />
             </TableCell>
             <TableCell>
               <div className="flex gap-2 justify-end">

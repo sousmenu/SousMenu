@@ -31,10 +31,10 @@ export default function Navbar() {
           </div>
           <div>
             <p className="font-bold text-foreground">SousMenu</p>
-            <p className=" text-xs text-foreground/70">Admin</p>
+            <p className=" text-xs text-foreground">Admin</p>
           </div>
         </div>
-        <div onClick={toggleIsOpen}>
+        <div className="cursor-pointer" onClick={toggleIsOpen}>
           {isOpen ? <X size={22} /> : <Menu size={22} />}
         </div>
       </div>
@@ -46,7 +46,7 @@ export default function Navbar() {
                 <p className="text-xs font-semibold text-foreground uppercase">
                   {group.label}
                 </p>
-                <div className="flex flex-col gap-2">
+                <>
                   {group.items.map((item) => {
                     const isActive =
                       pathname === item.href ||
@@ -73,7 +73,7 @@ export default function Navbar() {
                       </div>
                     );
                   })}
-                </div>
+                </>
               </div>
             ))}
           </nav>

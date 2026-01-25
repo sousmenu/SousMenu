@@ -1,8 +1,3 @@
-import {
-  DISH_CATEGORIES,
-  DUMMY_DISHES,
-  DUMMY_INGREDIENTS,
-} from "@/utils/constants";
 import { Dish } from "@/utils/types";
 
 type DishesSelectorProps = {
@@ -11,6 +6,7 @@ type DishesSelectorProps = {
 };
 
 export function DishesSelector({ value = [], onChange }: DishesSelectorProps) {
+  return null;
   const groupedDishes: { [key: string]: Dish[] } = DUMMY_DISHES.reduce(
     (acc, dish) => {
       const category = dish.category;

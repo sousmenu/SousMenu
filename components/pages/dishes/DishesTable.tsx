@@ -1,7 +1,7 @@
 "use client";
 
-import DishesStatusChip from "@/components/UI/chips/DishesStatusChip";
-import { DISH_CATEGORIES } from "@/utils/constants";
+import StatusChip from "@/components/UI/chips/StatusChip";
+import { INGREDIENT_CATEGORIES } from "@/utils/constants";
 import { Dish } from "@/utils/types";
 import { Button } from "@heroui/button";
 import {
@@ -33,16 +33,14 @@ export default function DishesTable({ dishes }: DishesTableProps) {
       </TableHeader>
       <TableBody emptyContent="Nessun piatto trovato">
         {dishes.map((dish) => (
-          <TableRow key={dish.id}>
+          <TableRow key={dish._id}>
             <TableCell>{dish.name}</TableCell>
-            <TableCell>
-              {DISH_CATEGORIES.find((cat) => cat.code === dish.category)?.label}
-            </TableCell>
+            <TableCell>{INGREDIENT_CATEGORIES.get(dish.category)}</TableCell>
             <TableCell className="hidden md:table-cell">
               {dish.ingredients.map((ingredient) => ingredient.name).join(", ")}
             </TableCell>
             <TableCell className="hidden md:table-cell">
-              <DishesStatusChip status={dish.status} />
+              <StatusChip status={dish.status} />
             </TableCell>
             <TableCell className="hidden md:table-cell text-right">
               {dish.price} €

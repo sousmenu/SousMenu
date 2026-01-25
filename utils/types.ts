@@ -2,32 +2,22 @@ export type Ingredient = {
   _id: string;
   name: string;
   category: string;
-  allergens: string[];
+  allergens: number[];
   status: boolean;
 };
 
 export type Dish = {
-  id: string;
+  _id: string;
   name: string;
-  ingredients: Ingredient[];
+  ingredients: string[];
   price: number;
   category: string;
-  status: "available" | "unavailable";
+  status: boolean;
 };
 
 export type Menu = {
-  id: string;
+  _id: string;
   name: string;
-  dishes: Dish[];
-  status: "available" | "unavailable";
-};
-
-export type IngredientCategory = {
-  _id: string;
-  label: string;
-};
-
-export type Allergen = {
-  _id: string;
-  label: string;
+  dishes: string[];
+  status: boolean;
 };

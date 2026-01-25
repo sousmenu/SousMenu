@@ -18,7 +18,7 @@ export default function LoginForm() {
   };
 
   return (
-    <div className="mx-4 md:mx-0 flex-1 p-4 bg-content2 rounded-xl border border-default">
+    <div className="flex-1 p-4 bg-content2 rounded-xl border border-default">
       <p className="font-bold text-xl md:text-3xl">Accedi</p>
       <p className="mb-4 text-sm">Accedi per gestire i tuoi menu</p>
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
@@ -31,16 +31,16 @@ export default function LoginForm() {
           }) => (
             <Input
               ref={ref}
-              isRequired
-              errorMessage={error?.message}
-              validationBehavior="aria" // Let React Hook Form handle validation instead of the browser.
-              isInvalid={invalid}
-              label="Email"
               name={name}
               value={value}
               onBlur={onBlur}
               onChange={onChange}
+              label="Email"
               type="email"
+              isRequired
+              isInvalid={invalid}
+              errorMessage={error?.message}
+              validationBehavior="aria"
               classNames={{
                 inputWrapper: [
                   "bg-background",
@@ -65,16 +65,16 @@ export default function LoginForm() {
           }) => (
             <Input
               ref={ref}
-              isRequired
-              errorMessage={error?.message}
-              validationBehavior="aria" // Let React Hook Form handle validation instead of the browser.
-              isInvalid={invalid}
-              label="Password"
               name={name}
               value={value}
               onBlur={onBlur}
               onChange={onChange}
+              label="Password"
               type="password"
+              isRequired
+              errorMessage={error?.message}
+              isInvalid={invalid}
+              validationBehavior="aria"
               classNames={{
                 inputWrapper: [
                   "bg-background",
@@ -94,7 +94,10 @@ export default function LoginForm() {
           Accedi
         </Button>
         <p className="text-xs md:text-sm text-center">
-          Non hai un account? <Link href="mailto" className="underline">Contattaci</Link>
+          Non hai un account?{" "}
+          <Link href="mailto" className="underline">
+            Contattaci
+          </Link>
         </p>
       </form>
     </div>

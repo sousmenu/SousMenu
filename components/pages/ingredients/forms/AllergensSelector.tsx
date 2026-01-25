@@ -1,24 +1,19 @@
 import { ALLERGENS } from "@/utils/constants";
-import { Allergen } from "@/utils/types";
 
 type AllergensSelectorProps = {
-  value?: string[];
-  onChange: (allergens: string[]) => void;
-  allergens: Allergen[];
+  value?: number[];
+  onChange: (allergens: number[]) => void;
 };
 
 export function AllergensSelector({
   value = [],
   onChange,
-  allergens,
 }: AllergensSelectorProps) {
-  const handleToggle = (allergen: Allergen) => {
-    const isSelected = value.some((a) => a === allergen._id);
-
-    if (isSelected) {
-      onChange(value.filter((a) => a !== allergen._id));
+  const handleToggle = (id: number) => {
+    if (value.includes(id)) {
+      onChange(value.filter((v) => v !== id));
     } else {
-      onChange([...value, allergen._id]);
+      onChange([...value, id]);
     }
   };
 
@@ -26,13 +21,16 @@ export function AllergensSelector({
     <div className="flex flex-col gap-2">
       <p className="text-sm">Allergeni</p>
       <div className="flex gap-2 flex-wrap">
-        {allergens.map((allergen) => {
-          const isActive = value.some((a) => a === allergen._id);
+        {Array.from(ALLERGENS.entries(), ([id, label]) => ({
+          id: id,
+          label,
+        })).map((allergen) => {
+          const isActive = value.includes(allergen.id);
 
           return (
             <div
-              key={allergen._id}
-              onClick={() => handleToggle(allergen)}
+              key={allergen.id}
+              onClick={() => handleToggle(allergen.id)}
               className={`rounded-xl border cursor-pointer transition-colors ${
                 isActive
                   ? "border-primary bg-primary/20"

@@ -4,19 +4,15 @@ import Searchbar from "@/components/common/Searchbar";
 import { Button } from "@heroui/react";
 import { Plus } from "lucide-react";
 import Link from "next/link";
-import IngredientsTable from "./IngredientsTable";
+import IngredientsTable from "./tables/IngredientsTable";
 import { useState } from "react";
-import { Allergen, Ingredient } from "@/utils/types";
+import { Ingredient } from "@/utils/types";
 
-interface IngredientsClientProps {
+interface IngredientsViewProps {
   ingredients: Ingredient[];
-  allergens: Allergen[];
 }
 
-export default function IngredientsClient({
-  ingredients,
-  allergens,
-}: IngredientsClientProps) {
+export default function IngredientsView({ ingredients }: IngredientsViewProps) {
   const [searchTerm, setSearchTerm] = useState("");
 
   const filteredIngredients = ingredients.filter((ingredient) =>
@@ -44,10 +40,7 @@ export default function IngredientsClient({
           <Plus />
         </Button>
       </div>
-      <IngredientsTable
-        ingredients={filteredIngredients}
-        allergens={allergens}
-      />
+      <IngredientsTable ingredients={filteredIngredients} />
     </>
   );
 }

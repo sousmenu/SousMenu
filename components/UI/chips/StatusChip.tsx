@@ -2,17 +2,14 @@ import { Chip } from "@heroui/chip";
 
 function getStatusColor(status: boolean) {
   if (status) return "success";
-
   return "danger";
 }
 
-interface IngredientStatusChipProps {
+interface StatusChipProps {
   status: boolean;
 }
 
-export default function IngredientStatusChip({
-  status,
-}: IngredientStatusChipProps) {
+export default function StatusChip({ status }: StatusChipProps) {
   const color = getStatusColor(status);
 
   return (

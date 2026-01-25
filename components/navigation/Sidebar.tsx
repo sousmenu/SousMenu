@@ -10,7 +10,7 @@ export default function Sidebar() {
 
   return (
     <aside className="hidden lg:block min-w-80 max-w-80 bg-background border-r border-default">
-      <div className="mx-4 py-4 border-b border-default flex items-center gap-2">
+      <div className="p-4 border-b border-default flex items-center gap-2">
         <div className="w-12 h-12 relative">
           <Image
             src="/logo.png"
@@ -31,7 +31,7 @@ export default function Sidebar() {
             <p className="text-xs font-semibold text-foreground uppercase">
               {group.label}
             </p>
-            <div className="flex flex-col gap-2">
+            <>
               {group.items.map((item) => {
                 const isActive =
                   pathname === item.href ||
@@ -56,7 +56,7 @@ export default function Sidebar() {
                   </Link>
                 );
               })}
-            </div>
+            </>
           </div>
         ))}
       </nav>

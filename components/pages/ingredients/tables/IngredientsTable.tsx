@@ -1,8 +1,7 @@
 "use client";
 
-import IngredientStatusChip from "@/components/UI/chips/IngredientStatusChip";
-import { INGREDIENT_CATEGORIES } from "@/utils/constants";
-import { Allergen, Ingredient } from "@/utils/types";
+import { ALLERGENS, INGREDIENT_CATEGORIES } from "@/utils/constants";
+import { Ingredient } from "@/utils/types";
 import { Button } from "@heroui/button";
 import {
   Table,
@@ -13,19 +12,19 @@ import {
   TableCell,
 } from "@heroui/table";
 import { Edit2, Trash2 } from "lucide-react";
-import DeleteIngredientModal from "./DeleteIngredientModal";
+import DeleteIngredientModal from "../modals/DeleteIngredientModal";
 import { useDisclosure } from "@heroui/react";
 import { useState } from "react";
 import Link from "next/link";
+import StatusChip from "@/components/UI/chips/StatusChip";
+import StatusCircle from "@/components/UI/chips/StatusCircle";
 
 interface IngredientsTableProps {
   ingredients: Ingredient[];
-  allergens: Allergen[];
 }
 
 export default function IngredientsTable({
   ingredients,
-  allergens,
 }: IngredientsTableProps) {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [selectedIngredient, setSelectedIngredient] =
@@ -50,28 +49,20 @@ export default function IngredientsTable({
           {ingredients.map((ingredient) => (
             <TableRow key={ingredient._id}>
               <TableCell>
-                <div className="flex items-center gap-2">
-                  <div
-                    className={`w-2 h-2 opacity-70 rounded-full md:hidden ${ingredient.status ? "bg-success" : "bg-danger"}`}
-                  />
-                  {ingredient.name}
-                </div>
+                <StatusCircle status={ingredient.status} />
+                <div className="flex items-center gap-2">{ingredient.name}</div>
               </TableCell>
               <TableCell className="hidden lg:table-cell">
-                {
-                  INGREDIENT_CATEGORIES.find(
-                    (cat) => cat.code === ingredient.category,
-                  )?.label
-                }
+                {INGREDIENT_CATEGORIES.get(ingredient.category)}
               </TableCell>
               <TableCell className="hidden md:table-cell">
                 {ingredient.allergens &&
                   ingredient.allergens
-                    .map((id) => allergens.find((a) => a._id == id)?.label)
+                    .map((allergen) => ALLERGENS.get(allergen))
                     .join(", ")}
               </TableCell>
               <TableCell className="hidden md:table-cell">
-                <IngredientStatusChip status={ingredient.status} />
+                <StatusChip status={ingredient.status} />
               </TableCell>
               <TableCell>
                 <div className="flex gap-2 justify-end">

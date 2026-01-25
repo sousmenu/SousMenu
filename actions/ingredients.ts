@@ -1,17 +1,26 @@
 "use server";
 
 import { getDatabase } from "@/lib/mongodb";
-import {} from "@/services/ingredients";
-import { Ingredient } from "@/utils/types";
 import { ObjectId } from "mongodb";
+import { Ingredient } from "@/utils/types";
 import { revalidatePath } from "next/cache";
 
 export async function createIngredient(ingredient: Omit<Ingredient, "_id">) {
-  const db = await getDatabase();
-  await db.collection("ingredients").insertOne(ingredient);
+  try {
+    const db = await getDatabase();
+    await db
+      .collection("ingredients")
+      .insertOne({ ...ingredient, createdAt: new Date() });
 
-  revalidatePath("/dashboard/ingredients");
-  return { success: true };
+    revalidatePath("/dashboard/ingredients");
+    return { success: true };
+  } catch (error) {
+    console.error("Errore durante la creazione dell'ingrediente:", error);
+    return {
+      success: false,
+      error: "Errore durante la creazione dell'ingrediente",
+    };
+  }
 }
 
 export async function updateIngredient(
@@ -20,7 +29,6 @@ export async function updateIngredient(
 ) {
   try {
     const db = await getDatabase();
-
     await db.collection("ingredients").updateOne(
       { _id: new ObjectId(id) },
       {
@@ -35,27 +43,30 @@ export async function updateIngredient(
     );
 
     revalidatePath("/dashboard/ingredients");
-
     return { success: true };
   } catch (error) {
-    console.error("Errore durante l'update:", error);
-    return { success: false, error: "Errore durante l'aggiornamento" };
+    console.error("Errore durante la modifica dell'ingrediente:", error);
+    return {
+      success: false,
+      error: "Errore durante la modifica dell'ingrediente",
+    };
   }
 }
 
 export async function deleteIngredient(id: string) {
   try {
     const db = await getDatabase();
-
     await db.collection("ingredients").deleteOne({
       _id: new ObjectId(id),
     });
 
     revalidatePath("/dashboard/ingredients");
-
     return { success: true };
   } catch (error) {
-    console.error("Errore DB:", error);
-    throw new Error("Impossibile eliminare l'ingrediente");
+    console.error("Errore durante la cancellazione dell'ingrediente:", error);
+    return {
+      success: false,
+      error: "Errore durante la cancellazione dell'ingrediente",
+    };
   }
 }

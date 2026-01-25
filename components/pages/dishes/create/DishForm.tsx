@@ -4,7 +4,6 @@ import { useForm, Controller } from "react-hook-form";
 import { Button } from "@heroui/button";
 import { Input } from "@heroui/input";
 import { Select, SelectItem } from "@heroui/select";
-import { DISH_CATEGORIES } from "@/utils/constants";
 import { NumberInput } from "@heroui/react";
 import { IngredientsSelector } from "./IngredientsSelector";
 
@@ -16,6 +15,7 @@ type FormValues = {
 };
 
 export function DishForm() {
+  return null;
   const { control, handleSubmit } = useForm<FormValues>();
 
   const onSubmit = (data: FormValues) => {
@@ -77,7 +77,7 @@ export function DishForm() {
             value={value}
             onBlur={onBlur}
             onChange={onChange}
-            items={DISH_CATEGORIES.map((category) => ({
+            items={[].map((category) => ({
               key: category.code,
               label: category.label,
             }))}

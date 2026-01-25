@@ -2,7 +2,7 @@
 
 import Searchbar from "@/components/common/Searchbar";
 import DishesTable from "@/components/pages/dishes/DishesTable";
-import { DUMMY_DISHES } from "@/utils/constants";
+import { Dish } from "@/utils/types";
 import { Button } from "@heroui/button";
 import { Plus } from "lucide-react";
 import Link from "next/link";
@@ -11,7 +11,7 @@ import { useState } from "react";
 export default function Dishes() {
   const [searchTerm, setSearchTerm] = useState("");
 
-  const filteredDishes = DUMMY_DISHES.filter((dish) =>
+  const filteredDishes = [].filter((dish: Dish) =>
     dish.name.toLowerCase().includes(searchTerm.toLowerCase()),
   );
 

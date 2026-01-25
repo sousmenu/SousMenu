@@ -3,5 +3,5 @@ export default function LoginLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <div className="bg-background bg-cover bg-center">{children}</div>;
+  return <div>{children}</div>;
 }

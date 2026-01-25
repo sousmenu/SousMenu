@@ -37,8 +37,7 @@ export default function DeleteIngredientModal({
     <Modal
       isOpen={isOpen}
       onOpenChange={onOpenChange}
-      hideCloseButton
-      classNames={{ body: "p-4" }}
+      classNames={{ body: ["p-4"] }}
     >
       <ModalContent>
         {(onClose) => (
@@ -51,7 +50,9 @@ export default function DeleteIngredientModal({
               </p>
             </ModalBody>
             <ModalFooter>
-              <Button onPress={onClose} disabled={isLoading}>Annulla</Button>
+              <Button onPress={onClose} disabled={isLoading}>
+                Annulla
+              </Button>
               <Button
                 onPress={() => handleDelete(onClose)}
                 color="danger"
