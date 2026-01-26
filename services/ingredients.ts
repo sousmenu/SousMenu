@@ -25,3 +25,9 @@ export async function fetchIngredientById(id: string) {
     _id: doc._id.toString(),
   };
 }
+
+export async function getIngredientsMap() {
+  const ingredients = await fetchIngredients();
+
+  return new Map(ingredients.map((ing) => [ing._id, ing]));
+}

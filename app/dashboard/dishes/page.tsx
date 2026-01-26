@@ -1,13 +1,17 @@
 import DishesView from "@/components/pages/dishes/DishesView";
 import { fetchDishes } from "@/services/dishes";
+import { getIngredientsMap } from "@/services/ingredients";
 
 export default async function Dishes() {
-  const dishes = await fetchDishes();
+  const [dishes, ingredientsMap] = await Promise.all([
+    fetchDishes(),
+    getIngredientsMap(),
+  ]);
 
   return (
     <div className="flex flex-col gap-4">
       <p className="text-foreground font-bold text-lg md:text-xl">Piatti</p>
-      <DishesView dishes={dishes} />
+      <DishesView dishes={dishes} ingredientsMap={ingredientsMap}/>
     </div>
   );
 }
