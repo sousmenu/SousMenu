@@ -1,5 +1,5 @@
 import { getDatabase } from "@/lib/mongodb";
-import { Dish } from "@/utils/types";
+import { Dish, DishCategory } from "@/utils/types";
 import { ObjectId } from "mongodb";
 
 export async function fetchDishes(): Promise<Dish[]> {
@@ -32,4 +32,14 @@ export async function fetchDishCategories() {
     ...doc,
     _id: doc._id.toString(),
   }));
+}
+
+export async function getDishCategoriesMap(): Promise<
+  Map<string, DishCategory>
+> {
+  const dishCategories = await fetchDishCategories();
+
+  return new Map(
+    dishCategories.map((category: DishCategory) => [category._id, category]),
+  );
 }

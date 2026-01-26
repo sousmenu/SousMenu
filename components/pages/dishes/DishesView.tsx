@@ -5,15 +5,20 @@ import { Button } from "@heroui/react";
 import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { Dish, Ingredient } from "@/utils/types";
+import { Dish, DishCategory, Ingredient } from "@/utils/types";
 import DishesTable from "./tables/DishesTable";
 
 interface DishesViewProps {
   dishes: Dish[];
   ingredientsMap: Map<string, Ingredient>;
+  dishCategoriesMap: Map<string, DishCategory>;
 }
 
-export default function DishesView({ dishes, ingredientsMap }: DishesViewProps) {
+export default function DishesView({
+  dishes,
+  ingredientsMap,
+  dishCategoriesMap,
+}: DishesViewProps) {
   const [searchTerm, setSearchTerm] = useState("");
 
   const filteredDishes = dishes.filter((dish) =>
@@ -38,7 +43,11 @@ export default function DishesView({ dishes, ingredientsMap }: DishesViewProps) 
           <Plus />
         </Button>
       </div>
-      <DishesTable dishes={filteredDishes} ingredientsMap={ingredientsMap}/>
+      <DishesTable
+        dishes={filteredDishes}
+        ingredientsMap={ingredientsMap}
+        dishCategoriesMap={dishCategoriesMap}
+      />
     </>
   );
 }
