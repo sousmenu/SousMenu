@@ -55,7 +55,7 @@ export default function DishesTable({ dishes }: DishesTableProps) {
                   {dish.name}
                 </div>
               </TableCell>
-              <TableCell>?</TableCell>
+              <TableCell>{dish.category}</TableCell>
               <TableCell className="hidden md:table-cell">
                 {dish.ingredients.map((ingredient) => ingredient).join(", ")}
               </TableCell>

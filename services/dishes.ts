@@ -23,3 +23,13 @@ export async function fetchDishById(id: string) {
     _id: doc._id.toString(),
   };
 }
+
+export async function fetchDishCategories() {
+  const db = await getDatabase();
+  const dishes = await db.collection("dish_categories").find({}).toArray();
+
+  return dishes.map((doc: Dish) => ({
+    ...doc,
+    _id: doc._id.toString(),
+  }));
+}

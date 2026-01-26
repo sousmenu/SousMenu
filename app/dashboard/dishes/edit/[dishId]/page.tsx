@@ -1,5 +1,5 @@
 import { DishForm } from "@/components/pages/dishes/create/DishForm";
-import { fetchDishById } from "@/services/dishes";
+import { fetchDishById, fetchDishCategories } from "@/services/dishes";
 import { fetchIngredients } from "@/services/ingredients";
 import { notFound } from "next/navigation";
 
@@ -9,8 +9,9 @@ interface DishEditProps {
 
 export default async function DishEdit({ params }: DishEditProps) {
   const { dishId } = await params;
-  const [dish, ingredients] = await Promise.all([
+  const [dish, dishCategories, ingredients] = await Promise.all([
     fetchDishById(dishId),
+    fetchDishCategories(),
     fetchIngredients(),
   ]);
 
@@ -23,7 +24,11 @@ export default async function DishEdit({ params }: DishEditProps) {
       <p className="text-foreground font-bold text-lg md:text-xl">
         Modifica piatto
       </p>
-      <DishForm initialData={dish} ingredients={ingredients} />
+      <DishForm
+        initialData={dish}
+        dishCategories={dishCategories}
+        ingredients={ingredients}
+      />
     </div>
   );
 }

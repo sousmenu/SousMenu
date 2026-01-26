@@ -6,7 +6,7 @@ import { Input } from "@heroui/input";
 import { Select, SelectItem } from "@heroui/select";
 import { NumberInput, Switch } from "@heroui/react";
 import { IngredientsSelector } from "./IngredientsSelector";
-import { Dish, Ingredient } from "@/utils/types";
+import { Dish, DishCategory, Ingredient } from "@/utils/types";
 import { useRouter } from "next/navigation";
 import { Check, X } from "lucide-react";
 import { createDish, updateDish } from "@/actions/dishes";
@@ -20,11 +20,16 @@ type FormValues = {
 };
 
 interface DishFormProps {
+  dishCategories: DishCategory[];
   ingredients: Ingredient[];
   initialData?: Dish;
 }
 
-export function DishForm({ ingredients, initialData }: DishFormProps) {
+export function DishForm({
+  dishCategories,
+  ingredients,
+  initialData,
+}: DishFormProps) {
   const router = useRouter();
   const isEditMode = !!initialData;
 
@@ -92,36 +97,32 @@ export function DishForm({ ingredients, initialData }: DishFormProps) {
       <Controller
         control={control}
         name="category"
-        render={({
-          field: { name, value, onChange, onBlur, ref },
-          fieldState: { invalid, error },
-        }) => (
+        rules={{ required: "La categoria è obbligatoria" }}
+        render={({ field, fieldState: { invalid, error } }) => (
           <Select
-            ref={ref}
+            {...field}
             isRequired
             errorMessage={error?.message}
-            validationBehavior="aria" // Let React Hook Form handle validation instead of the browser.
+            validationBehavior="aria"
             isInvalid={invalid}
-            name={name}
-            value={value}
-            onBlur={onBlur}
-            onChange={onChange}
-            items={[1].map((category) => ({
-              key: "test",
-              label: "test",
+            selectedKeys={field.value ? [field.value] : []}
+            items={dishCategories.map((category) => ({
+              key: category._id,
+              label: category.name,
             }))}
-            classNames={{
-              base: ["w-full", "lg:w-96"],
-              trigger: ["border", "border-default", "rounded-xl"],
-            }}
             label="Categoria"
             labelPlacement="outside-top"
             placeholder="Seleziona una categoria"
+            classNames={{
+              base: "w-full lg:w-96",
+              trigger: ["border", "border-default", "rounded-xl"],
+            }}
           >
-            {(category) => <SelectItem>{category.label}</SelectItem>}
+            {(category) => (
+              <SelectItem key={category.key}>{category.label}</SelectItem>
+            )}
           </Select>
         )}
-        rules={{ required: "La categoria è obbligatoria." }}
       />
       <div className="flex flex-col gap-2">
         <p className="text-sm">Stato</p>
