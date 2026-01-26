@@ -7,6 +7,8 @@ import { DishesSelector } from "./DishesSelector";
 import { Dish, DishCategory, Menu } from "@/utils/types";
 import { useRouter } from "next/navigation";
 import { createMenu, updateMenu } from "@/actions/menus";
+import { Switch } from "@heroui/switch";
+import { Check, X } from "lucide-react";
 
 type FormValues = {
   name: string;
@@ -78,7 +80,7 @@ export function MenuForm({
                 "border-default",
                 "rounded-xl",
               ],
-              base: ["w-full", "lg:w-80"],
+              base: ["w-full", "lg:w-96"],
             }}
             labelPlacement="outside-top"
             placeholder="Inserisci il nome del menu"
@@ -86,6 +88,38 @@ export function MenuForm({
         )}
         rules={{ required: "Il nome è obbligatorio" }}
       />
+      <div className="flex flex-col gap-2">
+        <p className="text-sm">Stato</p>
+        <Controller
+          control={control}
+          name="status"
+          render={({ field }) => (
+            <Switch
+              isSelected={field.value}
+              onValueChange={field.onChange}
+              color="success"
+              classNames={{
+                base: [
+                  "inline-flex flex-row-reverse w-full max-w-full lg:max-w-96 m-0",
+                  "p-2 border border-default rounded-xl bg-content2",
+                  "justify-between cursor-pointer",
+                ],
+                label: "w-full",
+                wrapper: "bg-danger",
+              }}
+              startContent={<Check color="#EEEEEE" />}
+              endContent={<X color="#EEEEEE" />}
+            >
+              <div className="flex flex-col gap-1">
+                <p className="text-sm">Disponibile</p>
+                <p className="text-foreground text-xs">
+                  Il menu sarà visualizzato ai clienti
+                </p>
+              </div>
+            </Switch>
+          )}
+        />
+      </div>
       <Controller
         name="dishes"
         control={control}
