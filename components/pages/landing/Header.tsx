@@ -18,7 +18,7 @@ export default function Header() {
       </div>
       <Link
         href="/login"
-        className="bg-primary/30 border border-primary rounded-xl p-2 text-primary font-semibold text-xs md:text-sm hover:bg-primary/10 transition-colors"
+        className="bg-primary rounded-xl p-2 text-background font-semibold text-xs md:text-sm hover:bg-primary/80 transition-colors"
       >
         Area riservata
       </Link>

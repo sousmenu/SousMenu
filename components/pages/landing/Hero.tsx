@@ -16,7 +16,7 @@ export default function Hero() {
       <div className="flex flex-col gap-3 items-center">
         <Link
           href="/login"
-          className="bg-primary/30 border border-primary rounded-xl px-4 py-2 text-primary font-semibold md:text-lg hover:bg-primary/10 transition-colors"
+          className="bg-primary rounded-xl px-4 py-2 text-background font-semibold md:text-lg hover:bg-primary/80 transition-colors"
         >
           Provalo gratis
         </Link>

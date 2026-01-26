@@ -1,9 +1,10 @@
 "use client";
 
 import { Input } from "@heroui/input";
-import { Button } from "@heroui/button";
 import { Controller, useForm } from "react-hook-form";
 import Link from "next/link";
+import { Button } from "@heroui/button";
+import { ArrowLeft } from "lucide-react";
 
 type FormValues = {
   email: string;
@@ -11,17 +12,26 @@ type FormValues = {
 };
 
 export default function LoginForm() {
-  const { control, handleSubmit } = useForm<FormValues>();
+  const {
+    control,
+    handleSubmit,
+    formState: { isValid },
+  } = useForm<FormValues>();
 
   const onSubmit = (data: FormValues) => {
     console.log(data);
   };
 
   return (
-    <div className="flex-1 p-4 bg-content2 rounded-xl border border-default">
-      <p className="font-bold text-xl md:text-3xl">Accedi</p>
-      <p className="mb-4 text-sm">Accedi per gestire i tuoi menu</p>
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+    <div className="flex-1 p-4  rounded-xl  isolate aspect-video w-96 bg-background/20 shadow-lg ring-1 ring-black/5 z-30">
+      <Link href="/" className="text-sm flex items-center gap-2">
+        <ArrowLeft className="size-4" /> Torna alla home
+      </Link>
+      <div className="my-6 flex flex-col">
+        <p className="font-bold text-2xl md:text-3xl">Accedi</p>
+        <p className="text-sm">Accedi per gestire i tuoi menu</p>
+      </div>
+      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col">
         <Controller
           control={control}
           name="email"
@@ -46,15 +56,21 @@ export default function LoginForm() {
                   "bg-background",
                   "border",
                   "border-default",
-                  "rounded-xl",
+                  "rounded-t-xl rounded-b-none",
                 ],
                 base: ["w-full"],
               }}
-              labelPlacement="outside-top"
+              labelPlacement="inside"
               placeholder="Inserisci la email"
             />
           )}
-          rules={{ required: "Il nome è obbligatorio" }}
+          rules={{
+            required: "Il nome è obbligatorio",
+            pattern: {
+              value: /^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i,
+              message: "Email non valida",
+            },
+          }}
         />
         <Controller
           control={control}
@@ -80,26 +96,31 @@ export default function LoginForm() {
                   "bg-background",
                   "border",
                   "border-default",
-                  "rounded-xl",
+                  "rounded-b-xl rounded-t-none",
                 ],
                 base: ["w-full"],
               }}
-              labelPlacement="outside-top"
+              labelPlacement="inside"
               placeholder="Inserisci la password"
             />
           )}
-          rules={{ required: "La password è obbligatoria" }}
+          rules={{ required: "La password è obbligatoria", minLength: 6 }}
         />
-        <Button type="submit" color="primary" className="w-full">
+        <Button
+          type="submit"
+          color="primary"
+          isDisabled={!isValid}
+          className="w-full mt-4"
+        >
           Accedi
         </Button>
-        <p className="text-xs md:text-sm text-center">
-          Non hai un account?{" "}
-          <Link href="mailto" className="underline">
-            Contattaci
-          </Link>
-        </p>
       </form>
+      <p className="text-xs md:text-sm text-center mt-4">
+        Non hai un account?{" "}
+        <Link href="mailto" className="underline">
+          Contattaci
+        </Link>
+      </p>
     </div>
   );
 }
