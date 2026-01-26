@@ -8,7 +8,9 @@ import { revalidatePath } from "next/cache";
 export async function createDish(dish: Omit<Dish, "_id">) {
   try {
     const db = await getDatabase();
-    await db.collection("dishes").insertOne({ ...dish, createdAt: new Date() });
+    await db
+      .collection("dishes")
+      .insertOne({ ...dish, price: Number(dish.price), createdAt: new Date() });
 
     revalidatePath("/dashboard/dishes");
     return { success: true };
@@ -29,6 +31,7 @@ export async function updateDish(id: string, dish: Omit<Dish, "_id">) {
       {
         $set: {
           ...dish,
+          price: Number(dish.price),
           updatedAt: new Date(),
         },
       },
