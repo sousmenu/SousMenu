@@ -83,9 +83,11 @@ export default function IngredientsTable({
                     isIconOnly
                     aria-label="Delete"
                     color="danger"
+                    variant="flat"
+                    className="border border-danger/30"
                     onPress={() => handleDeleteClick(ingredient)}
                   >
-                    <Trash2 size={14} color="#EEEEEE" />
+                    <Trash2 size={14}  />
                   </Button>
                 </div>
               </TableCell>

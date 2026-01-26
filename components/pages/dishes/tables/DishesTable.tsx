@@ -82,9 +82,11 @@ export default function DishesTable({ dishes }: DishesTableProps) {
                     isIconOnly
                     aria-label="Delete"
                     color="danger"
+                    variant="flat"
+                    className="border border-danger/30"
                     onPress={() => handleDeleteClick(dish)}
                   >
-                    <Trash2 size={14} color="#FFFFFF" />
+                    <Trash2 size={14} />
                   </Button>
                 </div>
               </TableCell>
