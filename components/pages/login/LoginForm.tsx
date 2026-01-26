@@ -23,7 +23,7 @@ export default function LoginForm() {
   };
 
   return (
-    <div className="flex-1 p-4  rounded-xl  isolate aspect-video w-96 bg-background/20 shadow-lg ring-1 ring-black/5 z-30">
+    <div className="mx-4 md:mx-8 lg:mx-16 p-4 md:p-8 rounded-xl isolate aspect-video bg-background/20 shadow-lg ring-1 ring-black/5 z-30">
       <Link href="/" className="text-sm flex items-center gap-2">
         <ArrowLeft className="size-4" /> Torna alla home
       </Link>
