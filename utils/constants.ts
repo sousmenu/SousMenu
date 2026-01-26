@@ -1,10 +1,6 @@
-import { BookOpen, Home, Leaf, Utensils } from "lucide-react";
+import { BookOpen, Leaf, Utensils } from "lucide-react";
 
 export const ROUTES = [
-  {
-    label: "Generale",
-    items: [{ label: "Home", href: "/dashboard", icon: Home }],
-  },
   {
     label: "Gestione",
     items: [
