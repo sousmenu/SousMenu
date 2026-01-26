@@ -4,19 +4,50 @@ import { useForm, Controller } from "react-hook-form";
 import { Button } from "@heroui/button";
 import { Input } from "@heroui/input";
 import { DishesSelector } from "./DishesSelector";
+import { Dish, DishCategory, Menu } from "@/utils/types";
+import { useRouter } from "next/navigation";
+import { createMenu, updateMenu } from "@/actions/menus";
 
 type FormValues = {
   name: string;
+  status: boolean;
   dishes: string[];
 };
 
-export function MenuForm() {
-  const { control, handleSubmit } = useForm<FormValues>();
+interface MenuFormProps {
+  dishCategories: DishCategory[];
+  dishes: Dish[];
+  initialData?: Menu;
+}
 
-  const onSubmit = (data: FormValues) => {
-    console.log(data);
-  };
+export function MenuForm({
+  dishCategories,
+  dishes,
+  initialData,
+}: MenuFormProps) {
+  const router = useRouter();
+  const isEditMode = !!initialData;
 
+  const { control, handleSubmit } = useForm<FormValues>({
+    defaultValues: {
+      name: initialData?.name ?? "",
+      status: initialData?.status ?? true,
+      dishes: initialData?.dishes,
+    },
+  });
+
+  async function onSubmit(data: FormValues) {
+    try {
+      const result = isEditMode
+        ? await updateMenu(initialData._id, data)
+        : await createMenu(data);
+      if (result.success) {
+        router.back();
+      }
+    } catch (error) {
+      console.error("Errore durante il salvataggio", error);
+    }
+  }
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
@@ -60,7 +91,12 @@ export function MenuForm() {
         control={control}
         defaultValue={[]}
         render={({ field }) => (
-          <DishesSelector value={field.value} onChange={field.onChange} />
+          <DishesSelector
+            dishes={dishes}
+            dishCategories={dishCategories}
+            value={field.value}
+            onChange={field.onChange}
+          />
         )}
       />
       <Button

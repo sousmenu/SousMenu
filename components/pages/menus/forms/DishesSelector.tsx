@@ -1,13 +1,14 @@
-import { Dish } from "@/utils/types";
+import { Dish, DishCategory } from "@/utils/types";
 
 type DishesSelectorProps = {
+  dishCategories: DishCategory[];
+  dishes: Dish[];
   value?: string[];
   onChange: (dishes: string[]) => void;
 };
 
-export function DishesSelector({ value = [], onChange }: DishesSelectorProps) {
-  return null;
-  const groupedDishes: { [key: string]: Dish[] } = DUMMY_DISHES.reduce(
+export function DishesSelector({ dishCategories, dishes, value = [], onChange }: DishesSelectorProps) {
+  const groupedDishes: { [key: string]: Dish[] } = dishes.reduce(
     (acc, dish) => {
       const category = dish.category;
 
@@ -21,12 +22,12 @@ export function DishesSelector({ value = [], onChange }: DishesSelectorProps) {
   );
 
   const handleToggle = (dish: Dish) => {
-    const isSelected = value.some((d) => d === dish.id);
+    const isSelected = value.some((d) => d === dish._id);
 
     if (isSelected) {
-      onChange(value.filter((d) => d !== dish.id));
+      onChange(value.filter((d) => d !== dish._id));
     } else {
-      onChange([...value, dish.id]);
+      onChange([...value, dish._id]);
     }
   };
 
@@ -34,24 +35,24 @@ export function DishesSelector({ value = [], onChange }: DishesSelectorProps) {
     <div className="flex flex-col gap-2">
       <p className="text-sm">Piatti</p>
       <div className="flex flex-col gap-4">
-        {DISH_CATEGORIES.map((category) => {
-          const dishesInCategory = groupedDishes[category.code] || [];
+        {dishCategories.map((category) => {
+          const dishesInCategory = groupedDishes[category._id] || [];
 
           if (dishesInCategory.length === 0) return null;
 
           return (
-            <div key={category.code} className="flex flex-col gap-2">
+            <div key={category._id} className="flex flex-col gap-2">
               <p className="text-xs text-foreground/60 font-medium">
-                {category.label}
+                {category.name}
               </p>
               <div className="flex gap-2 flex-wrap">
                 {dishesInCategory.map((dish) => {
-                  const isActive = value.some((a) => a === dish.id);
-                  const index = value.findIndex((a) => a === dish.id);
+                  const isActive = value.some((a) => a === dish._id);
+                  const index = value.findIndex((a) => a === dish._id);
 
                   return (
                     <div
-                      key={dish.id}
+                      key={dish._id}
                       onClick={() => handleToggle(dish)}
                       className={`relative rounded-xl border cursor-pointer transition-colors ${
                         isActive

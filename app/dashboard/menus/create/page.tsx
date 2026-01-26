@@ -1,10 +1,16 @@
-import { MenuForm } from "@/components/pages/menus/create/MenuForm";
+import { MenuForm } from "@/components/pages/menus/forms/MenuForm";
+import { fetchDishCategories, fetchDishes } from "@/services/dishes";
 
-export default function MenusCreate() {
+export default async function MenusCreate() {
+  const [dishCategories, dishes] = await Promise.all([
+    fetchDishCategories(),
+    fetchDishes(),
+  ]);
+
   return (
     <div className="flex flex-col gap-4">
       <p className="text-foreground font-bold text-lg md:text-xl">Nuovo Menu</p>
-      <MenuForm />
+      <MenuForm dishCategories={dishCategories} dishes={dishes} />
     </div>
   );
 }
