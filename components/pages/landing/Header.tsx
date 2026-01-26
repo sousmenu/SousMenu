@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function Header() {
   return (
-    <div className="flex justify-between py-4 items-center">
+    <div className="flex justify-between py-4 items-center z-30">
       <div className="flex items-center gap-2">
         <div className="relative w-10 h-10 lg:w-12 lg:h-12">
           <Image

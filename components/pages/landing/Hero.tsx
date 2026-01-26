@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function Hero() {
   return (
-    <div className="flex flex-col gap-4 mt-4 md:mt-8">
+    <div className="flex flex-col gap-4 mt-4 md:mt-8 z-30">
       <div className="flex flex-col items-center gap-2">
         <h1 className="font-bold text-center text-3xl md:text-4xl lg:text-6xl bg-linear-to-br from-primary to-primary-800 bg-clip-text text-transparent">
           Semplifica la gestione dei tuoi menu
