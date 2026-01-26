@@ -1,5 +1,4 @@
 import { deleteDish } from "@/actions/dishes";
-import { deleteIngredient } from "@/actions/ingredients";
 import { Dish } from "@/utils/types";
 import { Modal, ModalBody, ModalContent, ModalFooter } from "@heroui/modal";
 import { Button } from "@heroui/react";

@@ -58,10 +58,9 @@ export default function IngredientsTable({
                 {INGREDIENT_CATEGORIES.get(ingredient.category)}
               </TableCell>
               <TableCell className="hidden md:table-cell">
-                {ingredient.allergens &&
-                  ingredient.allergens
-                    .map((allergen) => ALLERGENS.get(allergen))
-                    .join(", ")}
+                {ingredient.allergens
+                  .map((allergen) => ALLERGENS.get(allergen))
+                  .join(", ")}
               </TableCell>
               <TableCell className="hidden md:table-cell">
                 <StatusChip status={ingredient.status} />
@@ -87,7 +86,7 @@ export default function IngredientsTable({
                     className="border border-danger/30"
                     onPress={() => handleDeleteClick(ingredient)}
                   >
-                    <Trash2 size={14}  />
+                    <Trash2 size={14} />
                   </Button>
                 </div>
               </TableCell>
