@@ -15,7 +15,7 @@ import {
 import { Edit2, Trash2 } from "lucide-react";
 import Link from "next/link";
 import DeleteMenuModal from "../modals/DeleteMenuModal";
-import { useDisclosure } from "@heroui/react";
+import { useDisclosure } from "@heroui/modal";
 import { useState } from "react";
 
 interface MenusTableProps {

@@ -13,7 +13,7 @@ import {
 } from "@heroui/table";
 import { Edit2, Trash2 } from "lucide-react";
 import DeleteIngredientModal from "../modals/DeleteIngredientModal";
-import { useDisclosure } from "@heroui/react";
+import { useDisclosure } from "@heroui/modal";
 import { useState } from "react";
 import Link from "next/link";
 import StatusChip from "@/components/UI/chips/StatusChip";

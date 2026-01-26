@@ -1,7 +1,7 @@
 "use client";
 
 import Searchbar from "@/components/common/Searchbar";
-import { Button } from "@heroui/react";
+import { Button } from "@heroui/button";
 import { Plus } from "lucide-react";
 import Link from "next/link";
 import IngredientsTable from "./tables/IngredientsTable";

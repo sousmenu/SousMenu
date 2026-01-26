@@ -1,7 +1,7 @@
 import { deleteIngredient } from "@/actions/ingredients";
 import { Ingredient } from "@/utils/types";
 import { Modal, ModalBody, ModalContent, ModalFooter } from "@heroui/modal";
-import { Button } from "@heroui/react";
+import { Button } from "@heroui/button";
 import { useState } from "react";
 
 interface DeleteIngredientModalProps {
