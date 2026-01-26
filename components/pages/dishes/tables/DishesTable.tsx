@@ -62,13 +62,13 @@ export default function DishesTable({
                 </div>
               </TableCell>
               <TableCell>
-                {dishCategoriesMap.get(dish.category)?.name || "N/A"}
+                {dishCategoriesMap.get(dish.category)?.name || "N.D."}
               </TableCell>
               <TableCell className="hidden md:table-cell">
                 {dish.ingredients
                   .map(
                     (ingredient) =>
-                      ingredientsMap.get(ingredient)?.name || "N/A",
+                      ingredientsMap.get(ingredient)?.name || "N.D.",
                   )
                   .join(", ")}
               </TableCell>

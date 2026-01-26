@@ -2,7 +2,7 @@
 
 import StatusChip from "@/components/UI/chips/StatusChip";
 import StatusCircle from "@/components/UI/chips/StatusCircle";
-import { Menu } from "@/utils/types";
+import { Dish, Menu } from "@/utils/types";
 import { Button } from "@heroui/button";
 import {
   Table,
@@ -20,9 +20,10 @@ import { useState } from "react";
 
 interface MenusTableProps {
   menus: Menu[];
+  dishesMap: Map<string, Dish>;
 }
 
-export default function MenusTable({ menus }: MenusTableProps) {
+export default function MenusTable({ menus, dishesMap }: MenusTableProps) {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [selectedMenu, setSelectedMenu] = useState<Menu | null>(null);
 
@@ -49,7 +50,9 @@ export default function MenusTable({ menus }: MenusTableProps) {
                 </div>
               </TableCell>
               <TableCell className="hidden md:table-cell">
-                {menu.dishes.map((dish) => dish).join(", ")}
+                {menu.dishes
+                  .map((dish) => dishesMap.get(dish)?.name || "N.D.")
+                  .join(", ")}
               </TableCell>
               <TableCell className="hidden md:table-cell">
                 <StatusChip status={menu.status} />

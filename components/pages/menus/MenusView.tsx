@@ -5,14 +5,15 @@ import { Button } from "@heroui/react";
 import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { Menu } from "@/utils/types";
+import { Dish, Menu } from "@/utils/types";
 import MenusTable from "./tables/MenusTable";
 
 interface MenusViewProps {
   menus: Menu[];
+  dishesMap: Map<string, Dish>;
 }
 
-export default function MenusView({ menus }: MenusViewProps) {
+export default function MenusView({ menus, dishesMap }: MenusViewProps) {
   const [searchTerm, setSearchTerm] = useState("");
 
   const filteredMenus = menus.filter((menu) =>
@@ -26,10 +27,7 @@ export default function MenusView({ menus }: MenusViewProps) {
   return (
     <>
       <div className="flex justify-between gap-2">
-        <Searchbar
-          handleSearch={handleSearch}
-          placeholder="Cerca menu"
-        />
+        <Searchbar handleSearch={handleSearch} placeholder="Cerca menu" />
         <Button
           as={Link}
           href="/dashboard/menus/create"
@@ -40,7 +38,7 @@ export default function MenusView({ menus }: MenusViewProps) {
           <Plus />
         </Button>
       </div>
-      <MenusTable menus={filteredMenus}/>
+      <MenusTable menus={filteredMenus} dishesMap={dishesMap} />
     </>
   );
 }
