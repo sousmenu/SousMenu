@@ -1,4 +1,4 @@
-import MenusView from "@/components/pages/dashboard/restaurants/menus/MenusView";
+import MenusView from "@/components/pages/dashboard/restaurants/pages/menus/MenusView";
 import { getDishesMap } from "@/services/dishes";
 import { fetchMenus } from "@/services/menus";
 

@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Dish, Menu } from "@/utils/types";
 import MenusTable from "./tables/MenusTable";
+import { usePathname } from "next/navigation";
 
 interface MenusViewProps {
   menus: Menu[];
@@ -14,6 +15,7 @@ interface MenusViewProps {
 }
 
 export default function MenusView({ menus, dishesMap }: MenusViewProps) {
+  const pathname = usePathname();
   const [searchTerm, setSearchTerm] = useState("");
 
   const filteredMenus = menus.filter((menu) =>
@@ -30,7 +32,7 @@ export default function MenusView({ menus, dishesMap }: MenusViewProps) {
         <Searchbar handleSearch={handleSearch} placeholder="Cerca menu" />
         <Button
           as={Link}
-          href="/dashboard/menus/create"
+          href={`${pathname}/create`}
           isIconOnly
           color="primary"
           className="font-semibold"

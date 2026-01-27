@@ -7,12 +7,14 @@ import Link from "next/link";
 import IngredientsTable from "./tables/IngredientsTable";
 import { useState } from "react";
 import { Ingredient } from "@/utils/types";
+import { usePathname } from "next/navigation";
 
 interface IngredientsViewProps {
   ingredients: Ingredient[];
 }
 
 export default function IngredientsView({ ingredients }: IngredientsViewProps) {
+  const pathname = usePathname();
   const [searchTerm, setSearchTerm] = useState("");
 
   const filteredIngredients = ingredients.filter((ingredient) =>
@@ -32,7 +34,7 @@ export default function IngredientsView({ ingredients }: IngredientsViewProps) {
         />
         <Button
           as={Link}
-          href="/dashboard/ingredients/create"
+          href={`${pathname}/create`}
           isIconOnly
           color="primary"
           className="font-semibold"

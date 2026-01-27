@@ -17,6 +17,7 @@ import Link from "next/link";
 import DeleteDishModal from "../modals/DeleteDishModal";
 import { useDisclosure } from "@heroui/modal";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 
 interface DishesTableProps {
   dishes: Dish[];
@@ -29,6 +30,7 @@ export default function DishesTable({
   ingredientsMap,
   dishCategoriesMap,
 }: DishesTableProps) {
+  const pathname = usePathname();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [selectedDish, setSelectedDish] = useState<Dish | null>(null);
 
@@ -82,7 +84,7 @@ export default function DishesTable({
                 <div className="flex gap-2 justify-end">
                   <Button
                     as={Link}
-                    href={`/dashboard/dishes/edit/${dish._id}`}
+                    href={`${pathname}/edit/${dish._id}`}
                     size="sm"
                     className="bg-content2 border border-default"
                     isIconOnly

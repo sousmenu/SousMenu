@@ -1,4 +1,4 @@
-import { MenuForm } from "@/components/pages/dashboard/restaurants/menus/forms/MenuForm";
+import { MenuForm } from "@/components/pages/dashboard/restaurants/pages/menus/forms/MenuForm";
 import { fetchDishCategories, fetchDishes } from "@/services/dishes";
 
 export default async function MenusCreate() {

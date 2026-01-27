@@ -1,7 +1,8 @@
 "use client";
 
-import { ALLERGENS, INGREDIENT_CATEGORIES } from "@/utils/constants";
-import { Ingredient } from "@/utils/types";
+import StatusChip from "@/components/UI/chips/StatusChip";
+import StatusCircle from "@/components/UI/chips/StatusCircle";
+import { Dish, Menu } from "@/utils/types";
 import { Button } from "@heroui/button";
 import {
   Table,
@@ -12,64 +13,57 @@ import {
   TableCell,
 } from "@heroui/table";
 import { Edit2, Trash2 } from "lucide-react";
-import DeleteIngredientModal from "../modals/DeleteIngredientModal";
+import Link from "next/link";
+import DeleteMenuModal from "../modals/DeleteMenuModal";
 import { useDisclosure } from "@heroui/modal";
 import { useState } from "react";
-import Link from "next/link";
-import StatusChip from "@/components/UI/chips/StatusChip";
-import StatusCircle from "@/components/UI/chips/StatusCircle";
+import { usePathname } from "next/navigation";
 
-interface IngredientsTableProps {
-  ingredients: Ingredient[];
+interface MenusTableProps {
+  menus: Menu[];
+  dishesMap: Map<string, Dish>;
 }
 
-export default function IngredientsTable({
-  ingredients,
-}: IngredientsTableProps) {
+export default function MenusTable({ menus, dishesMap }: MenusTableProps) {
+  const pathname = usePathname();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
-  const [selectedIngredient, setSelectedIngredient] =
-    useState<Ingredient | null>(null);
+  const [selectedMenu, setSelectedMenu] = useState<Menu | null>(null);
 
-  const handleDeleteClick = (ingredient: Ingredient) => {
-    setSelectedIngredient(ingredient);
+  const handleDeleteClick = (menu: Menu) => {
+    setSelectedMenu(menu);
     onOpen();
   };
-
   return (
     <>
-      <Table aria-label="Ingredients table">
+      <Table aria-label="Menus table">
         <TableHeader>
-          <TableColumn className="md:rounded-l-xl">Nome</TableColumn>
-          <TableColumn className="hidden lg:table-cell">Categoria</TableColumn>
-          <TableColumn className="hidden md:table-cell">Allergeni</TableColumn>
+          <TableColumn>Nome</TableColumn>
+          <TableColumn className="hidden md:table-cell">Piatti</TableColumn>
           <TableColumn className="hidden md:table-cell">Stato</TableColumn>
           <TableColumn align="end">Azioni</TableColumn>
         </TableHeader>
-        <TableBody emptyContent="Nessun ingrediente trovato">
-          {ingredients.map((ingredient) => (
-            <TableRow key={ingredient._id}>
+        <TableBody emptyContent="Nessun menu trovato">
+          {menus.map((menu) => (
+            <TableRow key={menu._id}>
               <TableCell>
                 <div className="flex items-center gap-2">
-                  <StatusCircle status={ingredient.status} />
-                  {ingredient.name}
+                  <StatusCircle status={menu.status} />
+                  {menu.name}
                 </div>
               </TableCell>
-              <TableCell className="hidden lg:table-cell">
-                {INGREDIENT_CATEGORIES.get(ingredient.category)}
-              </TableCell>
               <TableCell className="hidden md:table-cell">
-                {ingredient.allergens
-                  .map((allergen) => ALLERGENS.get(allergen))
+                {menu.dishes
+                  .map((dish) => dishesMap.get(dish)?.name || "N.D.")
                   .join(", ")}
               </TableCell>
               <TableCell className="hidden md:table-cell">
-                <StatusChip status={ingredient.status} />
+                <StatusChip status={menu.status} />
               </TableCell>
               <TableCell>
                 <div className="flex gap-2 justify-end">
                   <Button
                     as={Link}
-                    href={`/dashboard/ingredients/edit/${ingredient._id}`}
+                    href={`${pathname}/edit/${menu._id}`}
                     size="sm"
                     className="bg-content2 border border-default"
                     isIconOnly
@@ -84,7 +78,7 @@ export default function IngredientsTable({
                     color="danger"
                     variant="flat"
                     className="border border-danger/30"
-                    onPress={() => handleDeleteClick(ingredient)}
+                    onPress={() => handleDeleteClick(menu)}
                   >
                     <Trash2 size={14} />
                   </Button>
@@ -94,10 +88,10 @@ export default function IngredientsTable({
           ))}
         </TableBody>
       </Table>
-      <DeleteIngredientModal
+      <DeleteMenuModal
         isOpen={isOpen}
         onOpenChange={onOpenChange}
-        ingredient={selectedIngredient}
+        menu={selectedMenu}
       />
     </>
   );

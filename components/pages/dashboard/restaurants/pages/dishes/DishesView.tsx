@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Dish, DishCategory, Ingredient } from "@/utils/types";
 import DishesTable from "./tables/DishesTable";
+import { usePathname } from "next/navigation";
 
 interface DishesViewProps {
   dishes: Dish[];
@@ -19,6 +20,7 @@ export default function DishesView({
   ingredientsMap,
   dishCategoriesMap,
 }: DishesViewProps) {
+  const pathname = usePathname();
   const [searchTerm, setSearchTerm] = useState("");
 
   const filteredDishes = dishes.filter((dish) =>
@@ -35,7 +37,7 @@ export default function DishesView({
         <Searchbar handleSearch={handleSearch} placeholder="Cerca piatti" />
         <Button
           as={Link}
-          href="/dashboard/dishes/create"
+          href={`${pathname}/create`}
           isIconOnly
           color="primary"
           className="font-semibold"
