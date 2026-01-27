@@ -4,7 +4,7 @@ import { ObjectId } from "mongodb";
 
 export async function fetchDishes(): Promise<Dish[]> {
   const db = await getDatabase();
-  const dishes = await db.collection("dishes").find({}).toArray();
+  const dishes = await db.collection<Dish>("dishes").find({}).toArray();
 
   return dishes.map((doc: Dish) => ({
     ...doc,
@@ -32,9 +32,12 @@ export async function getDishesMap() {
 
 export async function fetchDishCategories() {
   const db = await getDatabase();
-  const dishes = await db.collection("dish_categories").find({}).toArray();
+  const dishCategories = await db
+    .collection<DishCategory>("dish_categories")
+    .find({})
+    .toArray();
 
-  return dishes.map((doc: Dish) => ({
+  return dishCategories.map((doc: DishCategory) => ({
     ...doc,
     _id: doc._id.toString(),
   }));

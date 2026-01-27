@@ -4,7 +4,7 @@ import { ObjectId } from "mongodb";
 
 export async function fetchIngredients(): Promise<Ingredient[]> {
   const db = await getDatabase();
-  const ingredients = await db.collection("ingredients").find({}).toArray();
+  const ingredients = await db.collection<Ingredient>("ingredients").find({}).toArray();
 
   return ingredients.map((doc: Ingredient) => ({
     ...doc,

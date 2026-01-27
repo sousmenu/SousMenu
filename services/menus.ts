@@ -4,7 +4,7 @@ import { ObjectId } from "mongodb";
 
 export async function fetchMenus(): Promise<Menu[]> {
   const db = await getDatabase();
-  const menus = await db.collection("menus").find({}).toArray();
+  const menus = await db.collection<Menu>("menus").find({}).toArray();
 
   return menus.map((doc: Menu) => ({
     ...doc,
