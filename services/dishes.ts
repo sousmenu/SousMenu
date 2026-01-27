@@ -12,7 +12,7 @@ export async function fetchDishes(): Promise<Dish[]> {
   }));
 }
 
-export async function fetchDishById(id: string) {
+export async function fetchDishById(id: string): Promise<Dish | null> {
   const db = await getDatabase();
   const doc = await db.collection("dishes").findOne({ _id: new ObjectId(id) });
 
@@ -21,7 +21,7 @@ export async function fetchDishById(id: string) {
   return {
     ...doc,
     _id: doc._id.toString(),
-  };
+  } as Dish;
 }
 
 export async function getDishesMap() {

@@ -3,6 +3,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@heroui/popover";
 import { Button } from "@heroui/button";
 import Image from "next/image";
 import { LogOut } from "lucide-react";
+import { signOut } from "@/actions/auth";
 
 export default function Header() {
   return (
@@ -31,14 +32,17 @@ export default function Header() {
             <div className="text-foreground/80 font-semibold">
               Collegato come
             </div>
-            <div className="text-foreground text-sm">gioviblack0904@gmail.com</div>
+            <div className="text-foreground text-sm">
+              gioviblack0904@gmail.com
+            </div>
           </div>
           <Button
             className="mt-2 w-full justify-start"
             size="sm"
             variant="light"
             color="danger"
-            startContent={<LogOut size={14}/>}
+            startContent={<LogOut size={14} />}
+            onPress={signOut}
           >
             Esci
           </Button>

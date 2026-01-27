@@ -1,18 +1,23 @@
 import { MenuForm } from "@/components/pages/dashboard/restaurants/pages/menus/forms/MenuForm";
-import {
-  fetchDishById,
-  fetchDishCategories,
-  fetchDishes,
-} from "@/services/dishes";
-import { fetchIngredients } from "@/services/ingredients";
+import { auth } from "@/lib/auth";
+import { fetchDishCategories, fetchDishes } from "@/services/dishes";
 import { fetchMenuById } from "@/services/menus";
-import { notFound } from "next/navigation";
+import { headers } from "next/headers";
+import { notFound, redirect } from "next/navigation";
 
 interface MenuEditProps {
   params: Promise<{ menuId: string }>;
 }
 
 export default async function MenuEdit({ params }: MenuEditProps) {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session) {
+    redirect("/login");
+  }
+
   const { menuId } = await params;
   const [dishCategories, dishes, menu] = await Promise.all([
     fetchDishCategories(),
@@ -29,7 +34,11 @@ export default async function MenuEdit({ params }: MenuEditProps) {
       <p className="text-foreground font-bold text-lg md:text-xl">
         Modifica menu
       </p>
-      <MenuForm dishCategories={dishCategories} dishes={dishes} initialData={menu}/>
+      <MenuForm
+        dishCategories={dishCategories}
+        dishes={dishes}
+        initialData={menu}
+      />
     </div>
   );
 }

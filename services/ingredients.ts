@@ -4,7 +4,10 @@ import { ObjectId } from "mongodb";
 
 export async function fetchIngredients(): Promise<Ingredient[]> {
   const db = await getDatabase();
-  const ingredients = await db.collection<Ingredient>("ingredients").find({}).toArray();
+  const ingredients = await db
+    .collection<Ingredient>("ingredients")
+    .find({})
+    .toArray();
 
   return ingredients.map((doc: Ingredient) => ({
     ...doc,
@@ -12,7 +15,9 @@ export async function fetchIngredients(): Promise<Ingredient[]> {
   }));
 }
 
-export async function fetchIngredientById(id: string) {
+export async function fetchIngredientById(
+  id: string,
+): Promise<Ingredient | null> {
   const db = await getDatabase();
   const doc = await db
     .collection("ingredients")
@@ -23,7 +28,7 @@ export async function fetchIngredientById(id: string) {
   return {
     ...doc,
     _id: doc._id.toString(),
-  };
+  } as Ingredient;
 }
 
 export async function getIngredientsMap() {

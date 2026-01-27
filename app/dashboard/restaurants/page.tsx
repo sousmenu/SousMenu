@@ -1,8 +1,19 @@
 import Header from "@/components/pages/dashboard/restaurants/Header";
 import RestaurantsView from "@/components/pages/dashboard/restaurants/RestaurantsView";
+import { auth } from "@/lib/auth";
 import { fetchRestaurants } from "@/services/restaurants";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 
 export default async function Restaurants() {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session) {
+    redirect("/login");
+  }
+
   const restaurants = await fetchRestaurants();
 
   return (

@@ -1,8 +1,19 @@
 import { DishForm } from "@/components/pages/dashboard/restaurants/pages/dishes/forms/DishForm";
+import { auth } from "@/lib/auth";
 import { fetchDishCategories } from "@/services/dishes";
 import { fetchIngredients } from "@/services/ingredients";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
 
 export default async function DishesCreate() {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session) {
+    redirect("/login");
+  }
+
   const [dishCategories, ingredients] = await Promise.all([
     fetchDishCategories(),
     fetchIngredients(),

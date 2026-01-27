@@ -12,7 +12,7 @@ export async function fetchMenus(): Promise<Menu[]> {
   }));
 }
 
-export async function fetchMenuById(id: string) {
+export async function fetchMenuById(id: string): Promise<Menu | null> {
   const db = await getDatabase();
   const doc = await db.collection("menus").findOne({ _id: new ObjectId(id) });
 
@@ -21,5 +21,5 @@ export async function fetchMenuById(id: string) {
   return {
     ...doc,
     _id: doc._id.toString(),
-  };
+  } as Menu;
 }

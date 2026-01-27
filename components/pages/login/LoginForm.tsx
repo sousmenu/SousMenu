@@ -5,6 +5,8 @@ import { Controller, useForm } from "react-hook-form";
 import Link from "next/link";
 import { Button } from "@heroui/button";
 import { ArrowLeft } from "lucide-react";
+import { useTransition } from "react";
+import { signIn } from "@/actions/auth";
 
 type FormValues = {
   email: string;
@@ -12,6 +14,8 @@ type FormValues = {
 };
 
 export default function LoginForm() {
+  const [isPending, startTransition] = useTransition();
+
   const {
     control,
     handleSubmit,
@@ -19,7 +23,13 @@ export default function LoginForm() {
   } = useForm<FormValues>();
 
   const onSubmit = (data: FormValues) => {
-    console.log(data);
+    startTransition(async () => {
+      try {
+        await signIn(data.email, data.password);
+      } catch (error: any) {
+        console.error(error);
+      }
+    });
   };
 
   return (
@@ -109,8 +119,9 @@ export default function LoginForm() {
         <Button
           type="submit"
           color="primary"
-          isDisabled={!isValid}
+          isDisabled={!isValid || isPending}
           className="w-full mt-4"
+          isLoading={isPending}
         >
           Accedi
         </Button>

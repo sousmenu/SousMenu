@@ -1,13 +1,23 @@
 import { DishForm } from "@/components/pages/dashboard/restaurants/pages/dishes/forms/DishForm";
+import { auth } from "@/lib/auth";
 import { fetchDishById, fetchDishCategories } from "@/services/dishes";
 import { fetchIngredients } from "@/services/ingredients";
-import { notFound } from "next/navigation";
+import { headers } from "next/headers";
+import { notFound, redirect } from "next/navigation";
 
 interface DishEditProps {
   params: Promise<{ dishId: string }>;
 }
 
 export default async function DishEdit({ params }: DishEditProps) {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session) {
+    redirect("/login");
+  }
+
   const { dishId } = await params;
   const [dish, dishCategories, ingredients] = await Promise.all([
     fetchDishById(dishId),

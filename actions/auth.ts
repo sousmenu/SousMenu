@@ -13,7 +13,7 @@ export async function signUp(name: string, email: string, password: string) {
 export async function signIn(email: string, password: string) {
   await auth.api.signInEmail({ body: { email, password } });
 
-  redirect("/dashboard/menus");
+  redirect("/dashboard/restaurants");
 }
 
 export async function signOut() {
