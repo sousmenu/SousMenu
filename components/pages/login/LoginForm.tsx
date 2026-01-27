@@ -4,8 +4,8 @@ import { Input } from "@heroui/input";
 import { Controller, useForm } from "react-hook-form";
 import Link from "next/link";
 import { Button } from "@heroui/button";
-import { ArrowLeft } from "lucide-react";
-import { useTransition } from "react";
+import { ArrowLeft, Eye, EyeClosed } from "lucide-react";
+import { useState, useTransition } from "react";
 import { signIn } from "@/actions/auth";
 
 type FormValues = {
@@ -14,6 +14,7 @@ type FormValues = {
 };
 
 export default function LoginForm() {
+  const [isVisible, setIsVisible] = useState(false);
   const [isPending, startTransition] = useTransition();
 
   const {
@@ -31,6 +32,10 @@ export default function LoginForm() {
       }
     });
   };
+
+  function toggleVisibility() {
+    setIsVisible((prevState) => !prevState);
+  }
 
   return (
     <div className="mx-4 md:mx-8 lg:mx-16 p-4 md:p-8 rounded-xl isolate aspect-video bg-background/20 shadow-lg ring-1 ring-black/5 z-30">
@@ -96,7 +101,7 @@ export default function LoginForm() {
               onBlur={onBlur}
               onChange={onChange}
               label="Password"
-              type="password"
+              type={isVisible ? "text" : "password"}
               isRequired
               errorMessage={error?.message}
               isInvalid={invalid}
@@ -112,6 +117,15 @@ export default function LoginForm() {
               }}
               labelPlacement="inside"
               placeholder="Inserisci la password"
+              endContent={
+                <button
+                  type="button"
+                  className="cursor-pointer"
+                  onClick={toggleVisibility}
+                >
+                  {isVisible ? <Eye size={20} /> : <EyeClosed size={20} />}
+                </button>
+              }
             />
           )}
           rules={{ required: "La password è obbligatoria", minLength: 6 }}
