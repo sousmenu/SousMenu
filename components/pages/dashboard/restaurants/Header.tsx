@@ -6,7 +6,7 @@ import { LogOut } from "lucide-react";
 
 export default function Header() {
   return (
-    <div className="p-4 flex justify-between">
+    <div className="flex p-4 justify-between border-b border-default bg-background">
       <div className="flex justify-start items-center">
         <Image
           src="/logo-with-text.png"
