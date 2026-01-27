@@ -26,3 +26,9 @@ export type DishCategory = {
   _id: string;
   name: string;
 };
+
+export type Restaurant = {
+  _id: string;
+  name: string;
+  address: string;
+};
