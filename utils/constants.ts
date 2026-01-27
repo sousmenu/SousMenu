@@ -4,9 +4,9 @@ export const ROUTES = [
   {
     label: "Gestione",
     items: [
-      { label: "Menu", href: "/dashboard/menus", icon: BookOpen },
-      { label: "Piatti", href: "/dashboard/dishes", icon: Utensils },
-      { label: "Ingredienti", href: "/dashboard/ingredients", icon: Leaf },
+      { label: "Menu", path: "menus", icon: BookOpen },
+      { label: "Piatti", path: "dishes", icon: Utensils },
+      { label: "Ingredienti", path: "ingredients", icon: Leaf },
     ],
   },
 ];

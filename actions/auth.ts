@@ -7,7 +7,7 @@ import { redirect } from "next/navigation";
 export async function signUp(name: string, email: string, password: string) {
   await auth.api.signUpEmail({ body: { email, password, name } });
 
-  redirect("/dashboard/menus");
+  redirect("/dashboard/restaurants");
 }
 
 export async function signIn(email: string, password: string) {

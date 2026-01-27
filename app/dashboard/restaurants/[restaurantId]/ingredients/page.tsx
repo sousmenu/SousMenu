@@ -1,4 +1,4 @@
-import IngredientsView from "@/components/pages/ingredients/IngredientsView";
+import IngredientsView from "@/components/pages/dashboard/restaurants/ingredients/IngredientsView";
 import { fetchIngredients } from "@/services/ingredients";
 
 export default async function Ingredients() {

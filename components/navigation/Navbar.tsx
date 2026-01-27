@@ -4,11 +4,14 @@ import { ROUTES } from "@/utils/constants";
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useParams, usePathname } from "next/navigation";
 import { useState } from "react";
 
 export default function Navbar() {
   const pathname = usePathname();
+  const params = useParams();
+
+  const restaurantId = params?.restaurantId;
 
   const [isOpen, setIsOpen] = useState(false);
 
@@ -48,15 +51,13 @@ export default function Navbar() {
                 </p>
                 <>
                   {group.items.map((item) => {
-                    const isActive =
-                      pathname === item.href ||
-                      (item.href !== "/dashboard" &&
-                        pathname.startsWith(item.href + "/"));
+                    const href = `/dashboard/restaurants/${restaurantId}/${item.path}`;
+                    const isActive = pathname.startsWith(href);
 
                     return (
-                      <div key={item.href}>
+                      <div key={item.path}>
                         <Link
-                          href={item.href}
+                          href={href}
                           onClick={toggleIsOpen}
                           className={`
                         flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors font-semibold

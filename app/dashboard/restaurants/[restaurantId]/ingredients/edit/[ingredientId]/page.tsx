@@ -1,4 +1,4 @@
-import { IngredientForm } from "@/components/pages/ingredients/forms/IngredientForm";
+import { IngredientForm } from "@/components/pages/dashboard/restaurants/ingredients/forms/IngredientForm";
 import { fetchIngredientById } from "@/services/ingredients";
 import { notFound } from "next/navigation";
 

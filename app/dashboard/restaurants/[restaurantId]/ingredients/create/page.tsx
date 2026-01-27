@@ -1,4 +1,4 @@
-import { IngredientForm } from "@/components/pages/ingredients/forms/IngredientForm";
+import { IngredientForm } from "@/components/pages/dashboard/restaurants/ingredients/forms/IngredientForm";
 
 export default function IngredientsCreate() {
   return (

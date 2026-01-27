@@ -3,10 +3,13 @@
 import { ROUTES } from "@/utils/constants";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { useParams, usePathname } from "next/navigation";
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const params = useParams();
+
+  const restaurantId = params?.restaurantId;
 
   return (
     <aside className="hidden lg:block min-w-80 max-w-80 bg-background border-r border-default">
@@ -33,15 +36,13 @@ export default function Sidebar() {
             </p>
             <>
               {group.items.map((item) => {
-                const isActive =
-                  pathname === item.href ||
-                  (item.href !== "/dashboard" &&
-                    pathname.startsWith(item.href + "/"));
+                const href = `/dashboard/restaurants/${restaurantId}/${item.path}`;
+                const isActive = pathname.startsWith(href);
 
                 return (
                   <Link
-                    key={item.href}
-                    href={item.href}
+                    key={item.path}
+                    href={href}
                     className={`
                         flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors font-semibold
                         ${
