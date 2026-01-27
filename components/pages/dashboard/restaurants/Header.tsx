@@ -4,8 +4,13 @@ import { Button } from "@heroui/button";
 import Image from "next/image";
 import { LogOut } from "lucide-react";
 import { signOut } from "@/actions/auth";
+import { User } from "better-auth";
 
-export default function Header() {
+interface HeaderProps {
+  user: User;
+}
+
+export default function Header({ user }: HeaderProps) {
   return (
     <div className="flex p-4 justify-between border-b border-default bg-background">
       <div className="flex justify-start items-center">
@@ -21,7 +26,7 @@ export default function Header() {
       <Popover placement="bottom">
         <PopoverTrigger>
           <Avatar
-            name="GD"
+            name={user.name}
             isBordered
             size="sm"
             className="bg-foreground text-background cursor-pointer"
@@ -32,9 +37,7 @@ export default function Header() {
             <div className="text-foreground/80 font-semibold">
               Collegato come
             </div>
-            <div className="text-foreground text-sm">
-              gioviblack0904@gmail.com
-            </div>
+            <div className="text-foreground text-sm">{user.email}</div>
           </div>
           <Button
             className="mt-2 w-full justify-start"

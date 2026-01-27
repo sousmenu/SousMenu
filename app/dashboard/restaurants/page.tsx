@@ -18,7 +18,7 @@ export default async function Restaurants() {
 
   return (
     <div className="min-h-screen">
-      <Header />
+      <Header user={session.user} />
       <div className="flex flex-col gap-4 p-4 bg-content2">
         <p className="text-foreground font-bold text-lg md:text-xl">
           Ristoranti
