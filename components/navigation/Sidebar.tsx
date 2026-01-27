@@ -13,20 +13,15 @@ export default function Sidebar() {
 
   return (
     <aside className="hidden lg:block min-w-80 max-w-80 bg-background border-r border-default">
-      <div className="p-4 border-b border-default flex items-center gap-2">
-        <div className="w-12 h-12 relative">
-          <Image
-            src="/logo.png"
-            alt="Logo"
-            objectFit="contain"
-            fill
-            className="w-full h-full"
-          />
-        </div>
-        <div>
-          <p className="font-bold text-lg text-foreground">SousMenu</p>
-          <p className="text-sm text-foreground">Admin</p>
-        </div>
+      <div className="p-4 pb-2 flex justify-start items-center">
+        <Image
+          src="/logo-with-text.png"
+          alt="Logo with text"
+          width={120}
+          height={30}
+          priority
+          className="object-contain"
+        />
       </div>
       <nav className="p-4 flex flex-col gap-6">
         {ROUTES.map((group) => (

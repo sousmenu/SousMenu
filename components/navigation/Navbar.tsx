@@ -22,20 +22,15 @@ export default function Navbar() {
   return (
     <div className="lg:hidden relative">
       <div className="p-4 border-b border-default bg-background flex justify-between items-center">
-        <div className="flex gap-2 items-center">
-          <div className="w-10 h-10 relative">
-            <Image
-              src="/logo.png"
-              alt="Logo"
-              objectFit="contain"
-              fill
-              className="w-full h-full"
-            />
-          </div>
-          <div>
-            <p className="font-bold text-foreground">SousMenu</p>
-            <p className=" text-xs text-foreground">Admin</p>
-          </div>
+        <div className="flex justify-start items-center">
+          <Image
+            src="/logo-with-text.png"
+            alt="Logo with text"
+            width={120}
+            height={30}
+            priority
+            className="object-contain"
+          />
         </div>
         <div className="cursor-pointer" onClick={toggleIsOpen}>
           {isOpen ? <X size={22} /> : <Menu size={22} />}

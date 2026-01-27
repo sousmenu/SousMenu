@@ -4,17 +4,15 @@ import Link from "next/link";
 export default function Header() {
   return (
     <div className="flex justify-between py-4 items-center z-30">
-      <div className="flex items-center gap-2">
-        <div className="relative w-10 h-10 lg:w-12 lg:h-12">
-          <Image
-            src="/logo.png"
-            alt="Logo"
-            objectFit="contain"
-            fill
-            className="w-full h-full"
-          />
-        </div>
-        <p className=" font-bold lg:text-lg">SousMenu</p>
+      <div className="flex justify-start items-center">
+        <Image
+          src="/logo-with-text.png"
+          alt="Logo with text"
+          width={130}
+          height={30}
+          priority
+          className="object-contain"
+        />
       </div>
       <Link
         href="/login"
