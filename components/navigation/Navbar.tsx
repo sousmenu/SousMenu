@@ -26,7 +26,7 @@ export default function Navbar() {
           <Image
             src="/logo-with-text.png"
             alt="Logo with text"
-            width={120}
+            width={130}
             height={30}
             priority
             className="object-contain"
