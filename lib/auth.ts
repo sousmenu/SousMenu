@@ -1,10 +1,10 @@
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { nextCookies } from "better-auth/next-js";
-import { MongoClient } from "mongodb";
+import clientPromise from "./mongodb";
 
-const client = new MongoClient(process.env.MONGODB_URI!);
-const db = client.db();
+const client = await clientPromise;
+const db = client.db("sousmenu");
 
 export const auth = betterAuth({
   database: mongodbAdapter(db, { client }),
