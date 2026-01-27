@@ -2,15 +2,24 @@
 
 import Searchbar from "@/components/common/Searchbar";
 import { useState } from "react";
-import RestaurantsList from "./RestaurantsList";
 import { Button } from "@heroui/button";
 import { Plus } from "lucide-react";
 import { useDisclosure } from "@heroui/react";
 import CreateRestaurantModal from "./modals/CreateRestaurantModal";
+import { Restaurant } from "@/utils/types";
+import RestaurantsGrid from "./RestaurantsGrid";
 
-export default function RestaurantsView() {
+interface RestaurantsViewProps {
+  restaurants: Restaurant[];
+}
+
+export default function RestaurantsView({ restaurants }: RestaurantsViewProps) {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [searchTerm, setSearchTerm] = useState("");
+
+  const filteredRestaurants = restaurants.filter((restaurant) =>
+    restaurant.name.toLowerCase().includes(searchTerm.toLowerCase()),
+  );
 
   function handleSearch(query: string) {
     setSearchTerm(query);
@@ -29,7 +38,7 @@ export default function RestaurantsView() {
           <Plus />
         </Button>
       </div>
-      <RestaurantsList />
+      <RestaurantsGrid restaurants={filteredRestaurants} />
       <CreateRestaurantModal isOpen={isOpen} onOpenChange={onOpenChange} />
     </>
   );

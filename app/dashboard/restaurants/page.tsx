@@ -1,7 +1,10 @@
 import Header from "@/components/pages/dashboard/restaurants/Header";
 import RestaurantsView from "@/components/pages/dashboard/restaurants/RestaurantsView";
+import { fetchRestaurants } from "@/services/restaurants";
 
-export default function Restaurants() {
+export default async function Restaurants() {
+  const restaurants = await fetchRestaurants();
+
   return (
     <div className="min-h-screen">
       <Header />
@@ -9,7 +12,7 @@ export default function Restaurants() {
         <p className="text-foreground font-bold text-lg md:text-xl">
           Ristoranti
         </p>
-        <RestaurantsView />
+        <RestaurantsView restaurants={restaurants} />
       </div>
     </div>
   );
