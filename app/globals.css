@@ -9,23 +9,38 @@ body {
 }
 
 @theme {
-  --animate-blob: blob 6s infinite;
+  --animate-blob-1: blob-left 9s infinite;
+  --animate-blob-2: blob-right 10s infinite;
 
-  @keyframes blob {
-    0% {
-      transform: translate(0px, 0px) scale(1);
-      opacity: 1;
-    }
-    33% {
-      transform: translate(-200px, -50px) scale(1.2);
-      opacity: 1.2;
-    }
-    66% {
-      transform: translate(-150, 50px) scale(0.8);
-    }
+  @keyframes blob-left {
+    0%,
     100% {
       transform: translate(0px, 0px) scale(1);
-      opacity: 1;
+      opacity: 0.3;
+    }
+    33% {
+      transform: translate(-100px, -50px) scale(1.3);
+      opacity: 0.5;
+    }
+    66% {
+      transform: translate(-100px, -50px) scale(0.8);
+      opacity: 0.4;
+    }
+  }
+
+  @keyframes blob-right {
+    0%,
+    100% {
+      transform: translate(0px, 0px) scale(1);
+      opacity: 0.3;
+    }
+    33% {
+      transform: translate(-100px, -0px) scale(1.3);
+      opacity: 0.5;
+    }
+    66% {
+      transform: translate(-250px, -0px) scale(0.8);
+      opacity: 0.4;
     }
   }
 }

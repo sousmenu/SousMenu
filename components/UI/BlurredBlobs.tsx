@@ -1,10 +1,9 @@
 export default function BlurredBlobs() {
   return (
     <div className="absolute inset-0 z-20 pointer-events-none overflow-hidden">
-      <div className="absolute top-[-10%] left-[5%] w-125 h-125 bg-[#FAA02055] rounded-full blur-[60px] animate-blob"></div>
+      <div className="absolute top-[-35%] left-[5%] w-175 h-175 bg-[#FAA020] rounded-full blur-[60px] animate-blob-1"></div>
       <div
-        className="absolute top-[-10%] right-[-15%] w-125 h-125 bg-[#FAA02055] rounded-full blur-[60px] animate-blob"
-        style={{ animationDelay: "2s" }}
+        className="absolute top-[-35%] right-[-15%] w-175 h-175 bg-[#FAA020] rounded-full blur-[60px] animate-blob-2"
       ></div>
     </div>
   );
