@@ -14,7 +14,8 @@ export default async function Restaurants() {
     redirect("/login");
   }
 
-  const restaurants = await fetchRestaurants();
+  const isAdmin = session.user.role === "admin";
+  const restaurants = await fetchRestaurants(session.user.id, isAdmin);
 
   return (
     <div className="min-h-screen">

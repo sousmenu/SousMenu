@@ -31,4 +31,7 @@ export type Restaurant = {
   _id: string;
   name: string;
   address: string;
+  allowedUsers: string[];
+  createdAt: Date;
+  updatedAt?: Date;
 };
