@@ -3,6 +3,7 @@ import { Menu } from "@/utils/types";
 import { Modal, ModalBody, ModalContent, ModalFooter } from "@heroui/modal";
 import { Button } from "@heroui/button";
 import { useState } from "react";
+import { useParams } from "next/navigation";
 
 interface DeleteMenuModalProps {
   isOpen: boolean;
@@ -15,6 +16,9 @@ export default function DeleteMenuModal({
   onOpenChange,
   menu,
 }: DeleteMenuModalProps) {
+  const params = useParams();
+  const restaurantId = params.restaurantId as string;
+
   const [isLoading, setIsLoading] = useState(false);
 
   async function handleDelete(onClose: () => void) {
@@ -22,7 +26,7 @@ export default function DeleteMenuModal({
 
     setIsLoading(true);
     try {
-      const result = await deleteMenu(menu._id);
+      const result = await deleteMenu(menu._id, restaurantId);
       if (result.success) {
         onClose();
       }

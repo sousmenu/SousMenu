@@ -3,6 +3,7 @@ import { Dish } from "@/utils/types";
 import { Modal, ModalBody, ModalContent, ModalFooter } from "@heroui/modal";
 import { Button } from "@heroui/button";
 import { useState } from "react";
+import { useParams } from "next/navigation";
 
 interface DeleteDishModalProps {
   isOpen: boolean;
@@ -15,6 +16,9 @@ export default function DeleteDishModal({
   onOpenChange,
   dish,
 }: DeleteDishModalProps) {
+  const params = useParams();
+  const restaurantId = params.restaurantId as string;
+
   const [isLoading, setIsLoading] = useState(false);
 
   async function handleDelete(onClose: () => void) {
@@ -22,7 +26,7 @@ export default function DeleteDishModal({
 
     setIsLoading(true);
     try {
-      const result = await deleteDish(dish._id);
+      const result = await deleteDish(dish._id, restaurantId);
       if (result.success) {
         onClose();
       }
