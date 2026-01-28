@@ -18,21 +18,24 @@ import DeleteDishModal from "../modals/DeleteDishModal";
 import { useDisclosure } from "@heroui/modal";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
+import { createIngredientsMap } from "@/utils/helpers";
 
 interface DishesTableProps {
   dishes: Dish[];
-  ingredientsMap: Map<string, Ingredient>;
+  ingredients: Ingredient[];
   dishCategoriesMap: Map<string, DishCategory>;
 }
 
 export default function DishesTable({
   dishes,
-  ingredientsMap,
+  ingredients,
   dishCategoriesMap,
 }: DishesTableProps) {
   const pathname = usePathname();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [selectedDish, setSelectedDish] = useState<Dish | null>(null);
+
+  const ingredientsMap = createIngredientsMap(ingredients);
 
   const handleDeleteClick = (dish: Dish) => {
     setSelectedDish(dish);
@@ -69,8 +72,7 @@ export default function DishesTable({
               <TableCell className="hidden md:table-cell">
                 {dish.ingredients
                   .map(
-                    (ingredient) =>
-                      ingredientsMap.get(ingredient)?.name || "N.D.",
+                    (ingredient) => ingredientsMap[ingredient]?.name || "[N.D]",
                   )
                   .join(", ")}
               </TableCell>

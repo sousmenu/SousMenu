@@ -1,22 +1,22 @@
 import DishesView from "@/components/pages/dashboard/restaurants/pages/dishes/DishesView";
-import { auth } from "@/lib/auth";
+import { canAccessRestaurant } from "@/services/auth";
 import { fetchDishes, getDishCategoriesMap } from "@/services/dishes";
-import { getIngredientsMap } from "@/services/ingredients";
-import { headers } from "next/headers";
+import { fetchIngredients } from "@/services/ingredients";
 import { redirect } from "next/navigation";
 
-export default async function Dishes() {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+interface DishesProps {
+  params: Promise<{ restaurantId: string }>;
+}
 
-  if (!session) {
-    redirect("/login");
-  }
+export default async function Dishes({ params }: DishesProps) {
+  const { restaurantId } = await params;
 
-  const [dishes, ingredientsMap, dishCategoriesMap] = await Promise.all([
+  const user = await canAccessRestaurant(restaurantId);
+  if (!user) redirect("/login");
+
+  const [dishes, ingredients, dishCategoriesMap] = await Promise.all([
     fetchDishes(),
-    getIngredientsMap(),
+    fetchIngredients(restaurantId),
     getDishCategoriesMap(),
   ]);
 
@@ -25,7 +25,7 @@ export default async function Dishes() {
       <p className="text-foreground font-bold text-lg md:text-xl">Piatti</p>
       <DishesView
         dishes={dishes}
-        ingredientsMap={ingredientsMap}
+        ingredients={ingredients}
         dishCategoriesMap={dishCategoriesMap}
       />
     </div>

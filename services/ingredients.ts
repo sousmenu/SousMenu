@@ -38,12 +38,3 @@ export async function fetchIngredientById(
     restaurantId: doc.restaurantId.toString(),
   } as Ingredient;
 }
-
-export function createIngredientsMap(ingredients: Ingredient[]) {
-  const ingredientsMap: Record<string, Ingredient> = {};
-  ingredients.forEach((ing) => {
-    ingredientsMap[ing._id] = ing;
-  });
-
-  return ingredientsMap;
-}
