@@ -29,7 +29,7 @@ export default function Header({ user }: HeaderProps) {
             name={user.name}
             isBordered
             size="sm"
-            className="bg-foreground text-background cursor-pointer"
+            className="bg-primary text-background cursor-pointer"
           />
         </PopoverTrigger>
         <PopoverContent className="p-2 py-3 bg-background border border-default rounded-xl">
