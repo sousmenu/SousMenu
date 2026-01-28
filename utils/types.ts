@@ -24,6 +24,7 @@ export type Menu = {
   name: string;
   dishes: string[];
   status: boolean;
+  restaurantId: string | ObjectId;
 };
 
 export type DishCategory = {

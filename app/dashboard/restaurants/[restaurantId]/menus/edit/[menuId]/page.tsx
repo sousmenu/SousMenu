@@ -18,8 +18,8 @@ export default async function MenuEdit({ params }: MenuEditProps) {
 
   const [dishCategories, dishes, menu] = await Promise.all([
     fetchDishCategories(),
-    fetchDishes(),
-    fetchMenuById(menuId),
+    fetchDishes(restaurantId),
+    fetchMenuById(menuId, restaurantId),
   ]);
   if (!menu) {
     notFound();
@@ -34,6 +34,7 @@ export default async function MenuEdit({ params }: MenuEditProps) {
         dishCategories={dishCategories}
         dishes={dishes}
         initialData={menu}
+        restaurantId={restaurantId}
       />
     </div>
   );

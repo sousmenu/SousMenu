@@ -1,31 +1,47 @@
 "use server";
 
 import { getDatabase } from "@/lib/mongodb";
+import { ensureRestaurantAccess } from "@/services/auth";
 import { Menu } from "@/utils/types";
 import { ObjectId } from "mongodb";
 import { revalidatePath } from "next/cache";
 
-export async function createMenu(menu: Omit<Menu, "_id">) {
+export async function createMenu(
+  menu: Omit<Menu, "_id" | "restaurantId">,
+  restaurantId: string,
+) {
   try {
-    const db = await getDatabase();
-    await db.collection("menus").insertOne({ ...menu, createdAt: new Date() });
+    const user = await ensureRestaurantAccess(restaurantId);
 
-    revalidatePath("/dashboard/menus");
+    const db = await getDatabase();
+    await db.collection("menus").insertOne({
+      ...menu,
+      restaurantId: new ObjectId(restaurantId),
+      createdAt: new Date(),
+    });
+
+    revalidatePath(`/dashboard/restaurants/${restaurantId}/menus`);
     return { success: true };
-  } catch (error) {
-    console.error("Errore durante la creazione del menu:", error);
+  } catch (error: any) {
+    console.error("Create error:", error);
     return {
       success: false,
-      error: "Errore durante la creazione del menu",
+      error: error.message,
     };
   }
 }
 
-export async function updateMenu(id: string, menu: Omit<Menu, "_id">) {
+export async function updateMenu(
+  id: string,
+  menu: Omit<Menu, "_id" | "restaurantId">,
+  restaurantId: string,
+) {
   try {
+    const user = await ensureRestaurantAccess(restaurantId);
+
     const db = await getDatabase();
     await db.collection("menus").updateOne(
-      { _id: new ObjectId(id) },
+      { _id: new ObjectId(id), restaurantId: new ObjectId(restaurantId) },
       {
         $set: {
           ...menu,
@@ -34,31 +50,34 @@ export async function updateMenu(id: string, menu: Omit<Menu, "_id">) {
       },
     );
 
-    revalidatePath("/dashboard/menus");
+    revalidatePath(`/dashboard/restaurants/${restaurantId}/menus`);
     return { success: true };
-  } catch (error) {
-    console.error("Errore durante la modifica del menu:", error);
+  } catch (error: any) {
+    console.error("Update error:", error);
     return {
       success: false,
-      error: "Errore durante la modifica del menu",
+      error: error.message,
     };
   }
 }
 
-export async function deleteMenu(id: string) {
+export async function deleteMenu(id: string, restaurantId: string) {
   try {
+    await ensureRestaurantAccess(restaurantId);
+
     const db = await getDatabase();
     await db.collection("menus").deleteOne({
       _id: new ObjectId(id),
+      restaurantId: new ObjectId(restaurantId),
     });
 
-    revalidatePath("/dashboard/menus");
+    revalidatePath(`/dashboard/restaurants/${restaurantId}/menus`);
     return { success: true };
-  } catch (error) {
-    console.error("Errore durante la cancellazione del menu:", error);
+  } catch (error: any) {
+    console.error("Delete error:", error);
     return {
       success: false,
-      error: "Errore durante la cancellazione del menu",
+      error: error.message,
     };
   }
 }

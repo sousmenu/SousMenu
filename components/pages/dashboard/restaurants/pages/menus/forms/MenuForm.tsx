@@ -20,12 +20,14 @@ interface MenuFormProps {
   dishCategories: DishCategory[];
   dishes: Dish[];
   initialData?: Menu;
+  restaurantId: string;
 }
 
 export function MenuForm({
   dishCategories,
   dishes,
   initialData,
+  restaurantId,
 }: MenuFormProps) {
   const router = useRouter();
   const isEditMode = !!initialData;
@@ -41,8 +43,8 @@ export function MenuForm({
   async function onSubmit(data: FormValues) {
     try {
       const result = isEditMode
-        ? await updateMenu(initialData._id, data)
-        : await createMenu(data);
+        ? await updateMenu(initialData._id, data, restaurantId)
+        : await createMenu(data, restaurantId);
       if (result.success) {
         router.back();
       }

@@ -1,9 +1,7 @@
 import MenusView from "@/components/pages/dashboard/restaurants/pages/menus/MenusView";
-import { auth } from "@/lib/auth";
 import { canAccessRestaurant } from "@/services/auth";
 import { fetchDishes } from "@/services/dishes";
 import { fetchMenus } from "@/services/menus";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
 interface MenusProps {
@@ -16,7 +14,10 @@ export default async function Menus({ params }: MenusProps) {
   const user = await canAccessRestaurant(restaurantId);
   if (!user) redirect("/login");
 
-  const [menus, dishes] = await Promise.all([fetchMenus(), fetchDishes()]);
+  const [menus, dishes] = await Promise.all([
+    fetchMenus(restaurantId),
+    fetchDishes(restaurantId),
+  ]);
 
   return (
     <div className="flex flex-col gap-4">
