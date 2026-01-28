@@ -7,6 +7,7 @@ import { Button } from "@heroui/button";
 import { ArrowLeft, Eye, EyeClosed } from "lucide-react";
 import { useState, useTransition } from "react";
 import { signUp } from "@/actions/auth";
+import { addToast } from "@heroui/react";
 
 type FormValues = {
   name: string;
@@ -29,7 +30,15 @@ export default function RegisterForm() {
       try {
         await signUp(data.name, data.email, data.password);
       } catch (error: any) {
+        if (error.message === "NEXT_REDIRECT") return;
+
         console.error(error);
+        addToast({
+          title: "Registrazione non riuscita",
+          description: error.message,
+          color: "danger",
+          radius: "lg",
+        });
       }
     });
   };

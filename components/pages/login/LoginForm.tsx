@@ -7,6 +7,7 @@ import { Button } from "@heroui/button";
 import { ArrowLeft, Eye, EyeClosed } from "lucide-react";
 import { useState, useTransition } from "react";
 import { signIn } from "@/actions/auth";
+import { addToast } from "@heroui/react";
 
 type FormValues = {
   email: string;
@@ -28,7 +29,15 @@ export default function LoginForm() {
       try {
         await signIn(data.email, data.password);
       } catch (error: any) {
+        if (error.message === "NEXT_REDIRECT") return;
+
         console.error(error);
+        addToast({
+          title: "Accesso non riuscito",
+          description: error.message,
+          color: "danger",
+          radius: "lg",
+        });
       }
     });
   };
