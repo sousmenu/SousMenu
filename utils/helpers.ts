@@ -1,4 +1,4 @@
-import { Ingredient } from "./types";
+import { Dish, Ingredient } from "./types";
 
 export function createIngredientsMap(ingredients: Ingredient[]) {
   const ingredientsMap: Record<string, Ingredient> = {};
@@ -7,4 +7,13 @@ export function createIngredientsMap(ingredients: Ingredient[]) {
   });
 
   return ingredientsMap;
+}
+
+export function createDishesMap(dishes: Dish[]) {
+  const dishesMap: Record<string, Dish> = {};
+  dishes.forEach((dish) => {
+    dishesMap[dish._id] = dish;
+  });
+
+  return dishesMap;
 }

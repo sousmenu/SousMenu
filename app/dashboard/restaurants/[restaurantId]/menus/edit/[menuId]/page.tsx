@@ -1,30 +1,26 @@
 import { MenuForm } from "@/components/pages/dashboard/restaurants/pages/menus/forms/MenuForm";
 import { auth } from "@/lib/auth";
+import { canAccessRestaurant } from "@/services/auth";
 import { fetchDishCategories, fetchDishes } from "@/services/dishes";
 import { fetchMenuById } from "@/services/menus";
 import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 
 interface MenuEditProps {
-  params: Promise<{ menuId: string }>;
+  params: Promise<{ restaurantId: string; menuId: string }>;
 }
 
 export default async function MenuEdit({ params }: MenuEditProps) {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+  const { restaurantId, menuId } = await params;
 
-  if (!session) {
-    redirect("/login");
-  }
+  const user = await canAccessRestaurant(restaurantId);
+  if (!user) redirect("/login");
 
-  const { menuId } = await params;
   const [dishCategories, dishes, menu] = await Promise.all([
     fetchDishCategories(),
     fetchDishes(),
     fetchMenuById(menuId),
   ]);
-
   if (!menu) {
     notFound();
   }

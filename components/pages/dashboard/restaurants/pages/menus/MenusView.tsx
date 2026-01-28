@@ -11,10 +11,10 @@ import { usePathname } from "next/navigation";
 
 interface MenusViewProps {
   menus: Menu[];
-  dishesMap: Map<string, Dish>;
+  dishes: Dish[];
 }
 
-export default function MenusView({ menus, dishesMap }: MenusViewProps) {
+export default function MenusView({ menus, dishes }: MenusViewProps) {
   const pathname = usePathname();
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -40,7 +40,7 @@ export default function MenusView({ menus, dishesMap }: MenusViewProps) {
           <Plus />
         </Button>
       </div>
-      <MenusTable menus={filteredMenus} dishesMap={dishesMap} />
+      <MenusTable menus={filteredMenus} dishes={dishes} />
     </>
   );
 }

@@ -24,12 +24,6 @@ export async function fetchDishById(id: string): Promise<Dish | null> {
   } as Dish;
 }
 
-export async function getDishesMap() {
-  const dishes = await fetchDishes();
-
-  return new Map(dishes.map((dish) => [dish._id, dish]));
-}
-
 export async function fetchDishCategories() {
   const db = await getDatabase();
   const dishCategories = await db
