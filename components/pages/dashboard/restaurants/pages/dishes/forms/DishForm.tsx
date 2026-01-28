@@ -24,12 +24,14 @@ interface DishFormProps {
   dishCategories: DishCategory[];
   ingredients: Ingredient[];
   initialData?: Dish;
+  restaurantId: string;
 }
 
 export function DishForm({
   dishCategories,
   ingredients,
   initialData,
+  restaurantId,
 }: DishFormProps) {
   const router = useRouter();
   const isEditMode = !!initialData;
@@ -47,8 +49,8 @@ export function DishForm({
   async function onSubmit(data: FormValues) {
     try {
       const result = isEditMode
-        ? await updateDish(initialData._id, data)
-        : await createDish(data);
+        ? await updateDish(initialData._id, data, restaurantId)
+        : await createDish(data, restaurantId);
       if (result.success) {
         router.back();
       }

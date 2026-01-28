@@ -16,6 +16,7 @@ export type Dish = {
   price: number;
   category: string;
   status: boolean;
+  restaurantId: string | ObjectId;
 };
 
 export type Menu = {

@@ -41,7 +41,10 @@ export async function updateIngredient(
 
     const db = await getDatabase();
     await db.collection("ingredients").updateOne(
-      { _id: new ObjectId(id) },
+      {
+        _id: new ObjectId(id),
+        restaurantId: new ObjectId(restaurantId),
+      },
       {
         $set: {
           ...ingredient,
@@ -74,6 +77,7 @@ export async function deleteIngredient(id: string, restaurantId: string) {
     revalidatePath(`/dashboard/restaurants/${restaurantId}/ingredients`);
     return { success: true };
   } catch (error: any) {
+    console.error("Delete error:", error);
     return { success: false, error: error.message };
   }
 }

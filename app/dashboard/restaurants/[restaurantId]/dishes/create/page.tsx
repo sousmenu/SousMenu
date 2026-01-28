@@ -24,7 +24,11 @@ export default async function DishesCreate({ params }: DishesCreateProps) {
       <p className="text-foreground font-bold text-lg md:text-xl">
         Nuovo Piatto
       </p>
-      <DishForm dishCategories={dishCategories} ingredients={ingredients} />
+      <DishForm
+        dishCategories={dishCategories}
+        ingredients={ingredients}
+        restaurantId={restaurantId}
+      />
     </div>
   );
 }

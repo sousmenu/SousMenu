@@ -15,7 +15,7 @@ export default async function DishEdit({ params }: DishEditProps) {
   if (!user) redirect("/login");
 
   const [dish, dishCategories, ingredients] = await Promise.all([
-    fetchDishById(dishId),
+    fetchDishById(dishId, restaurantId),
     fetchDishCategories(),
     fetchIngredients(restaurantId),
   ]);
@@ -32,6 +32,7 @@ export default async function DishEdit({ params }: DishEditProps) {
         initialData={dish}
         dishCategories={dishCategories}
         ingredients={ingredients}
+        restaurantId={restaurantId}
       />
     </div>
   );
