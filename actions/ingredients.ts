@@ -4,30 +4,41 @@ import { getDatabase } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
 import { Ingredient } from "@/utils/types";
 import { revalidatePath } from "next/cache";
+import { ensureRestaurantAccess } from "@/services/auth";
 
-export async function createIngredient(ingredient: Omit<Ingredient, "_id">) {
+export async function createIngredient(
+  ingredient: Omit<Ingredient, "_id" | "restaurantId">,
+  restaurantId: string,
+) {
   try {
-    const db = await getDatabase();
-    await db
-      .collection("ingredients")
-      .insertOne({ ...ingredient, createdAt: new Date() });
+    const user = await ensureRestaurantAccess(restaurantId);
 
-    revalidatePath("/dashboard/ingredients");
+    const db = await getDatabase();
+    await db.collection("ingredients").insertOne({
+      ...ingredient,
+      restaurantId: new ObjectId(restaurantId),
+      createdAt: new Date(),
+    });
+
+    revalidatePath(`/dashboard/restaurants/${restaurantId}/ingredients`);
     return { success: true };
-  } catch (error) {
-    console.error("Errore durante la creazione dell'ingrediente:", error);
+  } catch (error: any) {
+    console.error("Create error:", error);
     return {
       success: false,
-      error: "Errore durante la creazione dell'ingrediente",
+      error: error.message,
     };
   }
 }
 
 export async function updateIngredient(
   id: string,
-  ingredient: Omit<Ingredient, "_id">,
+  ingredient: Omit<Ingredient, "_id" | "restaurantId">,
+  restaurantId: string,
 ) {
   try {
+    const user = await ensureRestaurantAccess(restaurantId);
+
     const db = await getDatabase();
     await db.collection("ingredients").updateOne(
       { _id: new ObjectId(id) },
@@ -39,31 +50,30 @@ export async function updateIngredient(
       },
     );
 
-    revalidatePath("/dashboard/ingredients");
+    revalidatePath(`/dashboard/restaurants/${restaurantId}/ingredients`);
     return { success: true };
-  } catch (error) {
-    console.error("Errore durante la modifica dell'ingrediente:", error);
+  } catch (error: any) {
+    console.error("Update error:", error);
     return {
       success: false,
-      error: "Errore durante la modifica dell'ingrediente",
+      error: error.message,
     };
   }
 }
 
-export async function deleteIngredient(id: string) {
+export async function deleteIngredient(id: string, restaurantId: string) {
   try {
+    await ensureRestaurantAccess(restaurantId);
+
     const db = await getDatabase();
     await db.collection("ingredients").deleteOne({
       _id: new ObjectId(id),
+      restaurantId: new ObjectId(restaurantId),
     });
 
-    revalidatePath("/dashboard/ingredients");
+    revalidatePath(`/dashboard/restaurants/${restaurantId}/ingredients`);
     return { success: true };
-  } catch (error) {
-    console.error("Errore durante la cancellazione dell'ingrediente:", error);
-    return {
-      success: false,
-      error: "Errore durante la cancellazione dell'ingrediente",
-    };
+  } catch (error: any) {
+    return { success: false, error: error.message };
   }
 }

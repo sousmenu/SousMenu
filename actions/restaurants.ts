@@ -21,7 +21,7 @@ export async function createRestaurants(
     if (!session)
       return {
         success: false,
-        error: "Errore durante la creazione del ristorante",
+        error: "Accesso negato",
       };
 
     await db.collection("restaurants").insertOne({

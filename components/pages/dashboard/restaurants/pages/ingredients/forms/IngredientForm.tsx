@@ -20,10 +20,14 @@ type FormValues = {
 };
 
 interface IngredientFormProps {
+  restaurantId: string;
   initialData?: Ingredient;
 }
 
-export function IngredientForm({ initialData }: IngredientFormProps) {
+export function IngredientForm({
+  restaurantId,
+  initialData,
+}: IngredientFormProps) {
   const router = useRouter();
   const isEditMode = !!initialData;
 
@@ -39,8 +43,8 @@ export function IngredientForm({ initialData }: IngredientFormProps) {
   async function onSubmit(data: FormValues) {
     try {
       const result = isEditMode
-        ? await updateIngredient(initialData._id, data)
-        : await createIngredient(data);
+        ? await updateIngredient(initialData._id, data, restaurantId)
+        : await createIngredient(data, restaurantId);
 
       if (result.success) {
         router.back();

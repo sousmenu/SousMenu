@@ -1,25 +1,19 @@
 import { IngredientForm } from "@/components/pages/dashboard/restaurants/pages/ingredients/forms/IngredientForm";
-import { auth } from "@/lib/auth";
+import { canAccessRestaurant } from "@/services/auth";
 import { fetchIngredientById } from "@/services/ingredients";
-import { headers } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 
 interface IngredientEditProps {
-  params: Promise<{ ingredientId: string }>;
+  params: Promise<{ restaurantId: string; ingredientId: string }>;
 }
 
 export default async function IngredientEdit({ params }: IngredientEditProps) {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+  const { restaurantId, ingredientId } = await params;
 
-  if (!session) {
-    redirect("/login");
-  }
+  const user = await canAccessRestaurant(restaurantId);
+  if (!user) redirect("/login");
 
-  const { ingredientId } = await params;
-  const ingredient = await fetchIngredientById(ingredientId);
-
+  const ingredient = await fetchIngredientById(ingredientId, restaurantId);
   if (!ingredient) {
     notFound();
   }
@@ -29,7 +23,7 @@ export default async function IngredientEdit({ params }: IngredientEditProps) {
       <p className="text-foreground font-bold text-lg md:text-xl">
         Modifica ingrediente
       </p>
-      <IngredientForm initialData={ingredient} />
+      <IngredientForm initialData={ingredient} restaurantId={restaurantId} />
     </div>
   );
 }

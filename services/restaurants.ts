@@ -1,19 +1,24 @@
 import { getDatabase } from "@/lib/mongodb";
 import { Restaurant } from "@/utils/types";
-import { User } from "better-auth";
+import { auth } from "@/lib/auth";
+import { headers } from "next/headers";
 
-export async function fetchRestaurants(
-  userId: string,
-  isAdmin: boolean = false,
-): Promise<Restaurant[]> {
+export async function fetchRestaurants(): Promise<Restaurant[]> {
+  const session = await auth.api.getSession({
+    headers: await headers(),
+  });
+
+  if (!session) return [];
+
   const db = await getDatabase();
+  const isAdmin = session.user.role === "admin";
 
   const restaurants = await db
     .collection<Restaurant>("restaurants")
-    .find(!isAdmin ? { allowedUsers: userId } : {})
+    .find(!isAdmin ? { allowedUsers: session.user.id } : {})
     .toArray();
 
-  return restaurants.map((doc: Restaurant) => ({
+  return restaurants.map((doc: any) => ({
     ...doc,
     _id: doc._id.toString(),
   }));

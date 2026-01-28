@@ -1,19 +1,19 @@
 import IngredientsView from "@/components/pages/dashboard/restaurants/pages/ingredients/IngredientsView";
-import { auth } from "@/lib/auth";
+import { canAccessRestaurant } from "@/services/auth";
 import { fetchIngredients } from "@/services/ingredients";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 
-export default async function Ingredients() {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
+interface IngredientsProps {
+  params: Promise<{ restaurantId: string }>;
+}
 
-  if (!session) {
-    redirect("/login");
-  }
+export default async function Ingredients({ params }: IngredientsProps) {
+  const { restaurantId } = await params;
 
-  const ingredients = await fetchIngredients();
+  const user = await canAccessRestaurant(restaurantId);
+  if (!user) redirect("/login");
+
+  const ingredients = await fetchIngredients(restaurantId);
 
   return (
     <div className="flex flex-col gap-4">

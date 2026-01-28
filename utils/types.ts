@@ -1,9 +1,12 @@
+import { ObjectId } from "mongodb";
+
 export type Ingredient = {
   _id: string;
   name: string;
   category: string;
   allergens: number[];
   status: boolean;
+  restaurantId: string | ObjectId;
 };
 
 export type Dish = {
