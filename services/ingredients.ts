@@ -5,6 +5,8 @@ import { ObjectId } from "mongodb";
 export async function fetchIngredients(
   restaurantId: string,
 ): Promise<Ingredient[]> {
+  if (!ObjectId.isValid(restaurantId)) return [];
+
   const db = await getDatabase();
   const ingredients = await db
     .collection<Ingredient>("ingredients")
@@ -24,6 +26,8 @@ export async function fetchIngredientById(
   id: string,
   restaurantId: string,
 ): Promise<Ingredient | null> {
+  if (!ObjectId.isValid(restaurantId)) return null;
+
   const db = await getDatabase();
   const doc = await db.collection("ingredients").findOne({
     _id: new ObjectId(id),

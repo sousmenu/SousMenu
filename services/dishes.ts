@@ -3,6 +3,8 @@ import { Dish, DishCategory } from "@/utils/types";
 import { ObjectId } from "mongodb";
 
 export async function fetchDishes(restaurantId: string): Promise<Dish[]> {
+  if (!ObjectId.isValid(restaurantId)) return [];
+
   const db = await getDatabase();
   const dishes = await db
     .collection<Dish>("dishes")
@@ -22,6 +24,8 @@ export async function fetchDishById(
   id: string,
   restaurantId: string,
 ): Promise<Dish | null> {
+  if (!ObjectId.isValid(restaurantId)) return null;
+
   const db = await getDatabase();
   const doc = await db.collection("dishes").findOne({
     _id: new ObjectId(id),
@@ -38,6 +42,8 @@ export async function fetchDishById(
 }
 
 export async function fetchDishCategories(restaurantId: string) {
+  if (!ObjectId.isValid(restaurantId)) return [];
+
   const db = await getDatabase();
   const dishCategories = await db
     .collection<DishCategory>("dish_categories")

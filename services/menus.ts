@@ -3,6 +3,8 @@ import { Menu } from "@/utils/types";
 import { ObjectId } from "mongodb";
 
 export async function fetchMenus(restaurantId: string): Promise<Menu[]> {
+  if (!ObjectId.isValid(restaurantId)) return [];
+
   const db = await getDatabase();
   const menus = await db
     .collection<Menu>("menus")
@@ -22,6 +24,8 @@ export async function fetchMenuById(
   id: string,
   restaurantId: string,
 ): Promise<Menu | null> {
+  if (!ObjectId.isValid(restaurantId)) return null;
+
   const db = await getDatabase();
   const doc = await db.collection("menus").findOne({
     _id: new ObjectId(id),
