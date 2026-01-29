@@ -12,13 +12,13 @@ import { usePathname } from "next/navigation";
 interface DishesViewProps {
   dishes: Dish[];
   ingredients: Ingredient[];
-  dishCategoriesMap: Map<string, DishCategory>;
+  dishCategories: DishCategory[];
 }
 
 export default function DishesView({
   dishes,
   ingredients,
-  dishCategoriesMap,
+  dishCategories,
 }: DishesViewProps) {
   const pathname = usePathname();
   const [searchTerm, setSearchTerm] = useState("");
@@ -48,7 +48,7 @@ export default function DishesView({
       <DishesTable
         dishes={filteredDishes}
         ingredients={ingredients}
-        dishCategoriesMap={dishCategoriesMap}
+        dishCategories={dishCategories}
       />
     </>
   );

@@ -37,25 +37,16 @@ export async function fetchDishById(
   } as Dish;
 }
 
-export async function fetchDishCategories() {
+export async function fetchDishCategories(restaurantId: string) {
   const db = await getDatabase();
   const dishCategories = await db
     .collection<DishCategory>("dish_categories")
-    .find({})
+    .find({ restaurantId: new ObjectId(restaurantId) })
     .toArray();
 
   return dishCategories.map((doc: DishCategory) => ({
     ...doc,
     _id: doc._id.toString(),
+    restaurantId: doc.restaurantId.toString(),
   }));
-}
-
-export async function getDishCategoriesMap(): Promise<
-  Map<string, DishCategory>
-> {
-  const dishCategories = await fetchDishCategories();
-
-  return new Map(
-    dishCategories.map((category: DishCategory) => [category._id, category]),
-  );
 }

@@ -16,7 +16,7 @@ export default async function DishEdit({ params }: DishEditProps) {
 
   const [dish, dishCategories, ingredients] = await Promise.all([
     fetchDishById(dishId, restaurantId),
-    fetchDishCategories(),
+    fetchDishCategories(restaurantId),
     fetchIngredients(restaurantId),
   ]);
   if (!dish) {

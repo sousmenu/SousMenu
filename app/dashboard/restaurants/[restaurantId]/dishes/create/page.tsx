@@ -15,7 +15,7 @@ export default async function DishesCreate({ params }: DishesCreateProps) {
   if (!user) redirect("/login");
 
   const [dishCategories, ingredients] = await Promise.all([
-    fetchDishCategories(),
+    fetchDishCategories(restaurantId),
     fetchIngredients(restaurantId),
   ]);
 

@@ -1,6 +1,6 @@
 import DishesView from "@/components/pages/dashboard/restaurants/pages/dishes/DishesView";
 import { canAccessRestaurant } from "@/services/auth";
-import { fetchDishes, getDishCategoriesMap } from "@/services/dishes";
+import { fetchDishCategories, fetchDishes } from "@/services/dishes";
 import { fetchIngredients } from "@/services/ingredients";
 import { redirect } from "next/navigation";
 
@@ -14,10 +14,10 @@ export default async function Dishes({ params }: DishesProps) {
   const user = await canAccessRestaurant(restaurantId);
   if (!user) redirect("/login");
 
-  const [dishes, ingredients, dishCategoriesMap] = await Promise.all([
+  const [dishes, ingredients, dishCategories] = await Promise.all([
     fetchDishes(restaurantId),
     fetchIngredients(restaurantId),
-    getDishCategoriesMap(),
+    fetchDishCategories(restaurantId),
   ]);
 
   return (
@@ -26,7 +26,7 @@ export default async function Dishes({ params }: DishesProps) {
       <DishesView
         dishes={dishes}
         ingredients={ingredients}
-        dishCategoriesMap={dishCategoriesMap}
+        dishCategories={dishCategories}
       />
     </div>
   );

@@ -30,6 +30,7 @@ export type Menu = {
 export type DishCategory = {
   _id: string;
   name: string;
+  restaurantId: string | ObjectId;
 };
 
 export type Restaurant = {
