@@ -14,7 +14,7 @@ export async function createDish(
     const user = await ensureRestaurantAccess(restaurantId);
 
     const db = await getDatabase();
-    await db.collection("dishes").insertOne({
+    await db.collection("products").insertOne({
       ...dish,
       price: Number(dish.price),
       restaurantId: new ObjectId(restaurantId),
@@ -41,7 +41,7 @@ export async function updateDish(
     const user = await ensureRestaurantAccess(restaurantId);
 
     const db = await getDatabase();
-    await db.collection("dishes").updateOne(
+    await db.collection("products").updateOne(
       {
         _id: new ObjectId(id),
         restaurantId: new ObjectId(restaurantId),
@@ -71,7 +71,7 @@ export async function deleteDish(id: string, restaurantId: string) {
     await ensureRestaurantAccess(restaurantId);
 
     const db = await getDatabase();
-    await db.collection("dishes").deleteOne({
+    await db.collection("products").deleteOne({
       _id: new ObjectId(id),
       restaurantId: new ObjectId(restaurantId),
     });

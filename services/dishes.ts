@@ -7,7 +7,7 @@ export async function fetchDishes(restaurantId: string): Promise<Dish[]> {
 
   const db = await getDatabase();
   const dishes = await db
-    .collection<Dish>("dishes")
+    .collection<Dish>("products")
     .find({
       restaurantId: new ObjectId(restaurantId),
     })
@@ -27,7 +27,7 @@ export async function fetchDishById(
   if (!ObjectId.isValid(restaurantId)) return null;
 
   const db = await getDatabase();
-  const doc = await db.collection("dishes").findOne({
+  const doc = await db.collection("products").findOne({
     _id: new ObjectId(id),
     restaurantId: new ObjectId(restaurantId),
   });
