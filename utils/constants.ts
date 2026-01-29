@@ -1,13 +1,32 @@
-import { BookOpen, Leaf, Utensils } from "lucide-react";
+import { label } from "framer-motion/client";
+import {
+  BookOpen,
+  BottleWine,
+  ChartBarStacked,
+  HandPlatter,
+  Leaf,
+  Utensils,
+} from "lucide-react";
 
 export const ROUTES = [
   {
-    label: "Gestione",
+    label: "Menu",
     items: [
       { label: "Menu", path: "menus", icon: BookOpen },
-      { label: "Piatti", path: "dishes", icon: Utensils },
-      { label: "Ingredienti", path: "ingredients", icon: Leaf },
+      { label: "Categorie", path: "categories", icon: ChartBarStacked },
     ],
+  },
+  {
+    label: "Vendita",
+    items: [
+      { label: "Piatti", path: "dishes", icon: Utensils },
+      { label: "Bevande", path: "drinks", icon: BottleWine },
+      { label: "Servizi", path: "services", icon: HandPlatter },
+    ],
+  },
+  {
+    label: "Configurazione",
+    items: [{ label: "Ingredienti", path: "ingredients", icon: Leaf }],
   },
 ];
 
