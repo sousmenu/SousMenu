@@ -18,8 +18,8 @@ export const ROUTES = [
     items: [
       { label: "Piatti", path: "dishes", icon: Utensils },
       { label: "Bevande", path: "drinks", icon: Beer },
-      { label: "Servizi", path: "services", icon: HandPlatter },
       { label: "Supplementi", path: "extras", icon: ListPlus },
+      { label: "Servizi", path: "services", icon: HandPlatter },
     ],
   },
   {
