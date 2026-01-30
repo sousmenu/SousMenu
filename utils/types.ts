@@ -52,3 +52,13 @@ export type Service = {
   status: boolean;
   type: "service";
 };
+
+export type Extra = {
+  _id: string;
+  restaurantId: string | ObjectId;
+  name: string;
+  description?: string;
+  price: number;
+  status: boolean;
+  type: "extra";
+};

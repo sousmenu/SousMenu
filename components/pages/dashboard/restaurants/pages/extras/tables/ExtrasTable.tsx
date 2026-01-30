@@ -1,0 +1,105 @@
+"use client";
+
+import StatusChip from "@/components/UI/chips/StatusChip";
+import StatusCircle from "@/components/UI/chips/StatusCircle";
+import { Extra } from "@/utils/types";
+import { Button } from "@heroui/button";
+import {
+  Table,
+  TableHeader,
+  TableColumn,
+  TableBody,
+  TableRow,
+  TableCell,
+} from "@heroui/table";
+import { Edit2, Trash2 } from "lucide-react";
+import Link from "next/link";
+import { useDisclosure } from "@heroui/modal";
+import { useState } from "react";
+import { usePathname } from "next/navigation";
+import DeleteExtraModal from "../modals/DeleteExtraModal";
+import { select } from "@heroui/react";
+
+interface ExtrasTableProps {
+  extras: Extra[];
+}
+
+export default function ExtrasTable({ extras }: ExtrasTableProps) {
+  const pathname = usePathname();
+  const { isOpen, onOpen, onOpenChange } = useDisclosure();
+  const [selectedExtra, setSelectedExtra] = useState<Extra | null>(null);
+
+  const handleDeleteClick = (extra: Extra) => {
+    setSelectedExtra(extra);
+    onOpen();
+  };
+
+  return (
+    <>
+      <Table aria-label="Extras table">
+        <TableHeader>
+          <TableColumn>Nome</TableColumn>
+          <TableColumn className="hidden md:table-cell">
+            Descrizione
+          </TableColumn>
+          <TableColumn className="hidden md:table-cell">Stato</TableColumn>
+          <TableColumn className="hidden md:table-cell" align="end">
+            Prezzo
+          </TableColumn>
+          <TableColumn align="end">Azioni</TableColumn>
+        </TableHeader>
+        <TableBody emptyContent="Nessun menu trovato">
+          {extras.map((extra) => (
+            <TableRow key={extra._id}>
+              <TableCell>
+                <div className="flex items-center gap-2">
+                  <StatusCircle status={extra.status} />
+                  {extra.name}
+                </div>
+              </TableCell>
+              <TableCell className="hidden md:table-cell">
+                {extra.description}
+              </TableCell>
+              <TableCell className="hidden md:table-cell">
+                <StatusChip status={extra.status} />
+              </TableCell>
+              <TableCell className="hidden md:table-cell text-right">
+                {extra.price} €
+              </TableCell>
+              <TableCell>
+                <div className="flex gap-2 justify-end">
+                  <Button
+                    as={Link}
+                    href={`${pathname}/edit/${extra._id}`}
+                    size="sm"
+                    className="bg-content2 border border-default"
+                    isIconOnly
+                    aria-label="Edit"
+                  >
+                    <Edit2 size={14} />
+                  </Button>
+                  <Button
+                    size="sm"
+                    isIconOnly
+                    aria-label="Delete"
+                    color="danger"
+                    variant="flat"
+                    className="border border-danger/30"
+                    onPress={() => handleDeleteClick(extra)}
+                  >
+                    <Trash2 size={14} />
+                  </Button>
+                </div>
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+      <DeleteExtraModal
+        isOpen={isOpen}
+        onOpenChange={onOpenChange}
+        extra={selectedExtra}
+      />
+    </>
+  );
+}
