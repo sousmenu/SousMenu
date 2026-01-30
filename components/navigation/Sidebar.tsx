@@ -1,6 +1,7 @@
 "use client";
 
 import { ROUTES } from "@/utils/constants";
+import { Home } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
@@ -13,7 +14,7 @@ export default function Sidebar() {
 
   return (
     <aside className="hidden lg:block min-w-80 max-w-80 bg-background border-r border-default">
-      <div className="p-4 pb-2 flex justify-start items-center">
+      <div className="p-4 pb-2 flex justify-between items-center">
         <Image
           src="/logo-with-text.png"
           alt="Logo with text"
@@ -22,6 +23,9 @@ export default function Sidebar() {
           priority
           className="object-contain"
         />
+        <Link href="/dashboard/restaurants/">
+          <Home />
+        </Link>
       </div>
       <nav className="p-4 flex flex-col gap-6">
         {ROUTES.map((group) => (

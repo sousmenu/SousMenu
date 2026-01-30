@@ -1,7 +1,7 @@
 "use client";
 
 import { ROUTES } from "@/utils/constants";
-import { Menu, X } from "lucide-react";
+import { Home, Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams, usePathname } from "next/navigation";
@@ -22,16 +22,17 @@ export default function Navbar() {
   return (
     <div className="lg:hidden relative">
       <div className="p-4 border-b border-default bg-background flex justify-between items-center">
-        <div className="flex justify-start items-center">
-          <Image
-            src="/logo-with-text.png"
-            alt="Logo with text"
-            width={130}
-            height={30}
-            priority
-            className="object-contain"
-          />
-        </div>
+        <Link href="/dashboard/restaurants/">
+          <Home />
+        </Link>
+        <Image
+          src="/logo-with-text.png"
+          alt="Logo with text"
+          width={130}
+          height={30}
+          priority
+          className="object-contain"
+        />
         <div className="cursor-pointer" onClick={toggleIsOpen}>
           {isOpen ? <X size={22} /> : <Menu size={22} />}
         </div>
