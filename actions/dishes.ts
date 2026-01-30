@@ -7,7 +7,7 @@ import { revalidatePath } from "next/cache";
 import { ensureRestaurantAccess } from "@/services/auth";
 
 export async function createDish(
-  dish: Omit<Dish, "_id" | "restaurantId">,
+  dish: Omit<Dish, "_id" | "restaurantId" | "type">,
   restaurantId: string,
 ) {
   try {
@@ -35,7 +35,7 @@ export async function createDish(
 
 export async function updateDish(
   id: string,
-  dish: Omit<Dish, "_id" | "restaurantId">,
+  dish: Omit<Dish, "_id" | "restaurantId" | "type">,
   restaurantId: string,
 ) {
   try {
