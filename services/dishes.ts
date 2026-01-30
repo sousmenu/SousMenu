@@ -10,6 +10,7 @@ export async function fetchDishes(restaurantId: string): Promise<Dish[]> {
     .collection<Dish>("products")
     .find({
       restaurantId: new ObjectId(restaurantId),
+      type: "dish",
     })
     .toArray();
 
@@ -30,6 +31,7 @@ export async function fetchDishById(
   const doc = await db.collection("products").findOne({
     _id: new ObjectId(id),
     restaurantId: new ObjectId(restaurantId),
+    type: "dish",
   });
 
   if (!doc) return null;

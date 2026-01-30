@@ -19,6 +19,7 @@ export async function createDish(
       price: Number(dish.price),
       restaurantId: new ObjectId(restaurantId),
       createdAt: new Date(),
+      type: "dish",
     });
 
     revalidatePath(`/dashboard/restaurants/${restaurantId}/dishes`);
@@ -45,6 +46,7 @@ export async function updateDish(
       {
         _id: new ObjectId(id),
         restaurantId: new ObjectId(restaurantId),
+        type: "dish",
       },
       {
         $set: {
@@ -74,6 +76,7 @@ export async function deleteDish(id: string, restaurantId: string) {
     await db.collection("products").deleteOne({
       _id: new ObjectId(id),
       restaurantId: new ObjectId(restaurantId),
+      type: "dish",
     });
 
     revalidatePath(`/dashboard/restaurants/${restaurantId}/ingredients`);
