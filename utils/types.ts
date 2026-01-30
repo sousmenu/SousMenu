@@ -17,6 +17,7 @@ export type Dish = {
   category: string;
   status: boolean;
   restaurantId: string | ObjectId;
+  type: "dish";
 };
 
 export type Menu = {
@@ -40,4 +41,14 @@ export type Restaurant = {
   allowedUsers: string[];
   createdAt: Date;
   updatedAt?: Date;
+};
+
+export type Service = {
+  _id: string;
+  restaurantId: string | ObjectId;
+  name: string;
+  description?: string;
+  price: number;
+  status: boolean;
+  type: "service";
 };
