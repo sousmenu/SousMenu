@@ -11,10 +11,7 @@ import {
 export const ROUTES = [
   {
     label: "Menu",
-    items: [
-      { label: "Menu", path: "menus", icon: BookOpen },
-      { label: "Categorie", path: "categories", icon: ChartBarStacked },
-    ],
+    items: [{ label: "Menu", path: "menus", icon: BookOpen }],
   },
   {
     label: "Vendita",
@@ -26,7 +23,10 @@ export const ROUTES = [
   },
   {
     label: "Configurazione",
-    items: [{ label: "Ingredienti", path: "ingredients", icon: Leaf }],
+    items: [
+      { label: "Ingredienti", path: "ingredients", icon: Leaf },
+      { label: "Categorie", path: "categories", icon: ChartBarStacked },
+    ],
   },
 ];
 
