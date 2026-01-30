@@ -5,6 +5,7 @@ import {
   ChartBarStacked,
   HandPlatter,
   Leaf,
+  ListPlus,
   Utensils,
 } from "lucide-react";
 
@@ -19,6 +20,7 @@ export const ROUTES = [
       { label: "Piatti", path: "dishes", icon: Utensils },
       { label: "Bevande", path: "drinks", icon: BottleWine },
       { label: "Servizi", path: "services", icon: HandPlatter },
+      { label: "Supplementi", path: "extras", icon: ListPlus },
     ],
   },
   {
