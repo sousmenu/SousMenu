@@ -28,17 +28,17 @@ export async function fetchServiceById(
   if (!ObjectId.isValid(restaurantId)) return null;
 
   const db = await getDatabase();
-  const doc = await db.collection("products").findOne({
+  const service = await db.collection("products").findOne({
     _id: new ObjectId(id),
     restaurantId: new ObjectId(restaurantId),
     type: "service",
   });
 
-  if (!doc) return null;
+  if (!service) return null;
 
   return {
-    ...doc,
-    _id: doc._id.toString(),
-    restaurantId: doc.restaurantId.toString(),
+    ...service,
+    _id: service._id.toString(),
+    restaurantId: service.restaurantId.toString(),
   } as Service;
 }
