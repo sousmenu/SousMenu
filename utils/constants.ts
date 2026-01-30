@@ -1,10 +1,9 @@
-import { label } from "framer-motion/client";
 import {
+  Apple,
+  Beer,
   BookOpen,
-  BottleWine,
   ChartBarStacked,
   HandPlatter,
-  Leaf,
   ListPlus,
   Utensils,
 } from "lucide-react";
@@ -18,7 +17,7 @@ export const ROUTES = [
     label: "Vendita",
     items: [
       { label: "Piatti", path: "dishes", icon: Utensils },
-      { label: "Bevande", path: "drinks", icon: BottleWine },
+      { label: "Bevande", path: "drinks", icon: Beer },
       { label: "Servizi", path: "services", icon: HandPlatter },
       { label: "Supplementi", path: "extras", icon: ListPlus },
     ],
@@ -26,7 +25,7 @@ export const ROUTES = [
   {
     label: "Configurazione",
     items: [
-      { label: "Ingredienti", path: "ingredients", icon: Leaf },
+      { label: "Ingredienti", path: "ingredients", icon: Apple },
       { label: "Categorie", path: "categories", icon: ChartBarStacked },
     ],
   },
