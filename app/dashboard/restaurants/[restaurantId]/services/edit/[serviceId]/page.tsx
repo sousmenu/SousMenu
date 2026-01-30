@@ -1,8 +1,5 @@
-import { DishForm } from "@/components/pages/dashboard/restaurants/pages/dishes/forms/DishForm";
 import { ServiceForm } from "@/components/pages/dashboard/restaurants/pages/services/forms/ServiceForm";
 import { canAccessRestaurant } from "@/services/auth";
-import { fetchDishById, fetchDishCategories } from "@/services/dishes";
-import { fetchIngredients } from "@/services/ingredients";
 import { fetchServiceById } from "@/services/services";
 import { notFound, redirect } from "next/navigation";
 

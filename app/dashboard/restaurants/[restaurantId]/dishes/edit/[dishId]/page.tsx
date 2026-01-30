@@ -1,6 +1,7 @@
 import { DishForm } from "@/components/pages/dashboard/restaurants/pages/dishes/forms/DishForm";
 import { canAccessRestaurant } from "@/services/auth";
-import { fetchDishById, fetchDishCategories } from "@/services/dishes";
+import { fetchCategories } from "@/services/categories";
+import { fetchDishById } from "@/services/dishes";
 import { fetchIngredients } from "@/services/ingredients";
 import { notFound, redirect } from "next/navigation";
 
@@ -16,7 +17,7 @@ export default async function DishEdit({ params }: DishEditProps) {
 
   const [dish, dishCategories, ingredients] = await Promise.all([
     fetchDishById(dishId, restaurantId),
-    fetchDishCategories(restaurantId),
+    fetchCategories(restaurantId, "dish"),
     fetchIngredients(restaurantId),
   ]);
   if (!dish) {

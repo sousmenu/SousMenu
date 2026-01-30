@@ -1,6 +1,7 @@
 import DishesView from "@/components/pages/dashboard/restaurants/pages/dishes/DishesView";
 import { canAccessRestaurant } from "@/services/auth";
-import { fetchDishCategories, fetchDishes } from "@/services/dishes";
+import { fetchCategories } from "@/services/categories";
+import { fetchDishes } from "@/services/dishes";
 import { fetchIngredients } from "@/services/ingredients";
 import { redirect } from "next/navigation";
 
@@ -17,7 +18,7 @@ export default async function Dishes({ params }: DishesProps) {
   const [dishes, ingredients, dishCategories] = await Promise.all([
     fetchDishes(restaurantId),
     fetchIngredients(restaurantId),
-    fetchDishCategories(restaurantId),
+    fetchCategories(restaurantId, "dish"),
   ]);
 
   return (

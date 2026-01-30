@@ -4,7 +4,7 @@ import { useForm, Controller } from "react-hook-form";
 import { Button } from "@heroui/button";
 import { Input } from "@heroui/input";
 import { DishesSelector } from "./DishesSelector";
-import { Dish, DishCategory, Menu } from "@/utils/types";
+import { Dish, Category, Menu } from "@/utils/types";
 import { useRouter } from "next/navigation";
 import { createMenu, updateMenu } from "@/actions/menus";
 import { Switch } from "@heroui/switch";
@@ -17,7 +17,7 @@ type FormValues = {
 };
 
 interface MenuFormProps {
-  dishCategories: DishCategory[];
+  dishCategories: Category[];
   dishes: Dish[];
   initialData?: Menu;
   restaurantId: string;

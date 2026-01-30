@@ -1,6 +1,7 @@
 import { MenuForm } from "@/components/pages/dashboard/restaurants/pages/menus/forms/MenuForm";
 import { canAccessRestaurant } from "@/services/auth";
-import { fetchDishCategories, fetchDishes } from "@/services/dishes";
+import { fetchCategories } from "@/services/categories";
+import { fetchDishes } from "@/services/dishes";
 import { redirect } from "next/navigation";
 
 interface MenusCreateProps {
@@ -14,7 +15,7 @@ export default async function MenusCreate({ params }: MenusCreateProps) {
   if (!user) redirect("/login");
 
   const [dishCategories, dishes] = await Promise.all([
-    fetchDishCategories(restaurantId),
+    fetchCategories(restaurantId, "dish"),
     fetchDishes(restaurantId),
   ]);
 

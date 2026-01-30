@@ -28,12 +28,6 @@ export type Menu = {
   restaurantId: string | ObjectId;
 };
 
-export type DishCategory = {
-  _id: string;
-  name: string;
-  restaurantId: string | ObjectId;
-};
-
 export type Restaurant = {
   _id: string;
   name: string;
@@ -61,4 +55,12 @@ export type Extra = {
   price: number;
   status: boolean;
   type: "extra";
+};
+
+export type Category = {
+  _id: string;
+  restaurantId: string | ObjectId;
+  name: string;
+  description?: string;
+  type: "dish" | "drink";
 };

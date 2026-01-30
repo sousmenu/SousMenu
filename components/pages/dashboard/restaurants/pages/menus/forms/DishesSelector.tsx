@@ -1,7 +1,7 @@
-import { Dish, DishCategory } from "@/utils/types";
+import { Dish, Category } from "@/utils/types";
 
 type DishesSelectorProps = {
-  dishCategories: DishCategory[];
+  dishCategories: Category[];
   dishes: Dish[];
   value?: string[];
   onChange: (dishes: string[]) => void;

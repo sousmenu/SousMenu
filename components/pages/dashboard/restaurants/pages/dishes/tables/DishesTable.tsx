@@ -2,7 +2,7 @@
 
 import StatusChip from "@/components/UI/chips/StatusChip";
 import StatusCircle from "@/components/UI/chips/StatusCircle";
-import { Dish, DishCategory, Ingredient } from "@/utils/types";
+import { Dish, Category, Ingredient } from "@/utils/types";
 import { Button } from "@heroui/button";
 import {
   Table,
@@ -23,7 +23,7 @@ import { createDishCategoriesMap, createIngredientsMap } from "@/utils/helpers";
 interface DishesTableProps {
   dishes: Dish[];
   ingredients: Ingredient[];
-  dishCategories: DishCategory[];
+  dishCategories: Category[];
 }
 
 export default function DishesTable({

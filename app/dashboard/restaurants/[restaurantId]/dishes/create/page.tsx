@@ -1,6 +1,6 @@
 import { DishForm } from "@/components/pages/dashboard/restaurants/pages/dishes/forms/DishForm";
 import { canAccessRestaurant } from "@/services/auth";
-import { fetchDishCategories } from "@/services/dishes";
+import { fetchCategories } from "@/services/categories";
 import { fetchIngredients } from "@/services/ingredients";
 import { redirect } from "next/navigation";
 
@@ -15,7 +15,7 @@ export default async function DishesCreate({ params }: DishesCreateProps) {
   if (!user) redirect("/login");
 
   const [dishCategories, ingredients] = await Promise.all([
-    fetchDishCategories(restaurantId),
+    fetchCategories(restaurantId, "dish"),
     fetchIngredients(restaurantId),
   ]);
 

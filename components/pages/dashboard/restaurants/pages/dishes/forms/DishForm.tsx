@@ -7,7 +7,7 @@ import { Select, SelectItem } from "@heroui/select";
 import { NumberInput } from "@heroui/number-input";
 import { Switch } from "@heroui/switch";
 import { IngredientsSelector } from "./IngredientsSelector";
-import { Dish, DishCategory, Ingredient } from "@/utils/types";
+import { Dish, Category, Ingredient } from "@/utils/types";
 import { useRouter } from "next/navigation";
 import { Check, X } from "lucide-react";
 import { createDish, updateDish } from "@/actions/dishes";
@@ -21,7 +21,7 @@ type FormValues = {
 };
 
 interface DishFormProps {
-  dishCategories: DishCategory[];
+  dishCategories: Category[];
   ingredients: Ingredient[];
   initialData?: Dish;
   restaurantId: string;

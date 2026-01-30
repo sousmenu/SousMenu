@@ -1,5 +1,5 @@
 import { getDatabase } from "@/lib/mongodb";
-import { Dish, DishCategory } from "@/utils/types";
+import { Dish, Category } from "@/utils/types";
 import { ObjectId } from "mongodb";
 
 export async function fetchDishes(restaurantId: string): Promise<Dish[]> {
@@ -41,20 +41,4 @@ export async function fetchDishById(
     _id: doc._id.toString(),
     restaurantId: doc.restaurantId.toString(),
   } as Dish;
-}
-
-export async function fetchDishCategories(restaurantId: string) {
-  if (!ObjectId.isValid(restaurantId)) return [];
-
-  const db = await getDatabase();
-  const dishCategories = await db
-    .collection<DishCategory>("dish_categories")
-    .find({ restaurantId: new ObjectId(restaurantId) })
-    .toArray();
-
-  return dishCategories.map((doc: DishCategory) => ({
-    ...doc,
-    _id: doc._id.toString(),
-    restaurantId: doc.restaurantId.toString(),
-  }));
 }
