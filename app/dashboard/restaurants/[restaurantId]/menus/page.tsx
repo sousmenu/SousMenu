@@ -21,7 +21,7 @@ export default async function Menus({ params }: MenusProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-foreground font-bold text-lg md:text-xl">Piatti</p>
+      <p className="text-foreground font-bold text-lg md:text-xl">Menu</p>
       <MenusView menus={menus} dishes={dishes} />
     </div>
   );
