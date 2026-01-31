@@ -1,88 +1,48 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { motion, Variants } from "framer-motion";
 
 export default function Hero() {
-  // Definiamo i varianti senza la transizione interna, così possiamo controllarla meglio fuori
-  const fadeInUp: Variants = {
-    initial: {
-      opacity: 0,
-      y: 20,
-    },
-    animate: (custom: number) => ({
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut",
-        delay: custom,
-      },
-    }),
-  };
-
   return (
-    <div className="flex flex-col gap-4 mt-8 z-30">
-      <div className="flex flex-col items-center gap-4">
-        <motion.h1
-          variants={fadeInUp}
-          initial="initial"
-          animate="animate"
-          custom={0}
-          className="font-bold text-center text-3xl md:text-5xl xl:text-6xl bg-linear-to-br from-foreground to-foreground/70 bg-clip-text text-transparent"
-        >
+    <div className="flex flex-col md:flex-row min-h-[calc(100vh-80px)] md:h-[calc(100vh-80px)] w-full items-center justify-center gap-8 md:w-7/8 mx-auto">
+      <div className="mx-4 mt-8 md:mx-0 md:mt-0 md:w-6/10 flex flex-col gap-4 justify-center md:h-full">
+        <h1 className="text-3xl md:text-6xl font-bold text-center md:text-left">
           Il tuo{" "}
-          <span className="bg-linear-to-br from-primary via-primary/80 to-foreground bg-clip-text text-transparent">
+          <span className="bg-linear-to-br from-primary via-primary to-primary-900 bg-clip-text text-transparent">
             menu
-          </span>{" "}
-          cambia,
-          <br />
-          il tuo{" "}
-          <span className="bg-linear-to-br from-primary via-primary/80 to-foreground bg-clip-text text-transparent">
-            QR code
-          </span>{" "}
-          no.
-        </motion.h1>
-        <motion.p
-          variants={fadeInUp}
-          initial="initial"
-          animate="animate"
-          custom={0.2}
-          className="text-center text-foreground/80 text-sm md:text-lg md:mx-32"
-        >
-          Crea e gestisci i tuoi menu digitali in modo semplice e intuitivo.
-        </motion.p>
+          </span>
+          , sempre sotto{" "}
+          <span className="bg-linear-to-br from-primary via-primary to-primary-900 bg-clip-text text-transparent">
+            controllo.
+          </span>
+        </h1>
+        <p className="text-sm text-center md:text-left md:text-lg">
+          Crea e gestisci i tuoi menu digitali online, aggiornando piatti,
+          prezzi e disponibilità in tempo reale, senza ristampe e senza
+          complicazioni.
+        </p>
+        <div className="mt-1 flex flex-col md:flex-row gap-4 items-center">
+          <Link
+            href="/login"
+            className="text-sm md:text-base rounded-xl bg-primary px-4 py-2 w-full text-center md:w-min text-nowrap text-background hover:bg-primary/80 transition-colors"
+          >
+            Prova ora
+          </Link>
+          <Link
+            href="#features"
+            className="text-foreground/80 text-xs md:text-sm hover:text-primary transition-colors"
+          >
+            Scopri di più
+          </Link>
+        </div>
       </div>
-      <motion.div
-        variants={fadeInUp}
-        initial="initial"
-        animate="animate"
-        custom={0.2}
-        className="mx-auto"
-      >
-        <Link
-          href="/login"
-          className="bg-primary rounded-xl px-4 py-2 text-background font-semibold md:text-lg hover:bg-primary/80 transition-colors w-min text-nowrap block"
-        >
-          Provalo gratis
-        </Link>
-      </motion.div>
-      <motion.div
-        variants={fadeInUp}
-        initial="initial"
-        animate="animate"
-        custom={0.2}
-        className="relative w-full aspect-16/10 md:aspect-video max-w-5xl mx-auto mt-8"
-      >
+      <div className="relative flex h-screen md:h-[90%] w-9/10 md:w-3/10">
         <Image
-          src="/hero_image.png"
-          alt="Hero image"
+          src="/hero_image.svg"
           fill
-          className="object-contain"
-          priority
+          objectFit="contain"
+          alt="hero_image"
         />
-      </motion.div>
+      </div>
     </div>
   );
 }
