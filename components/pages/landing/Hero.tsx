@@ -41,6 +41,7 @@ export default function Hero() {
           fill
           objectFit="contain"
           alt="hero_image"
+          priority
         />
       </div>
     </div>
