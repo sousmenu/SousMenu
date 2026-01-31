@@ -4,10 +4,13 @@ import BlurredBlobs from "@/components/UI/BlurredBlobs";
 
 export default function Home() {
   return (
-    <div className="relative min-h-screen flex flex-col px-4 md:px-16 lg:px-32 overflow-hidden">
-      <BlurredBlobs />
+    <div className="flex flex-col px-4 md:px-16 lg:px-32 overflow-hidden">
       <Header />
-      <Hero />
+      <div className="min-h-screen">
+        <BlurredBlobs />
+        <Hero />
+      </div>
+      <div className="min-h-screen py-4" id="features">Test</div>
     </div>
   );
 }
