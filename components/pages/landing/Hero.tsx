@@ -39,7 +39,7 @@ export default function Hero() {
         <Image
           src="/hero_image.svg"
           fill
-          objectFit="contain"
+          className="object-contain object-right"
           alt="hero_image"
           priority
         />
