@@ -6,14 +6,18 @@ import { Plus } from "lucide-react";
 import Link from "next/link";
 import IngredientsTable from "./tables/IngredientsTable";
 import { useState } from "react";
-import { Ingredient } from "@/utils/types";
+import { Category, Ingredient } from "@/utils/types";
 import { usePathname } from "next/navigation";
 
 interface IngredientsViewProps {
   ingredients: Ingredient[];
+  ingredientCategories: Category[];
 }
 
-export default function IngredientsView({ ingredients }: IngredientsViewProps) {
+export default function IngredientsView({
+  ingredients,
+  ingredientCategories,
+}: IngredientsViewProps) {
   const pathname = usePathname();
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -42,7 +46,10 @@ export default function IngredientsView({ ingredients }: IngredientsViewProps) {
           <Plus />
         </Button>
       </div>
-      <IngredientsTable ingredients={filteredIngredients} />
+      <IngredientsTable
+        ingredients={filteredIngredients}
+        ingredientCategories={ingredientCategories}
+      />
     </>
   );
 }

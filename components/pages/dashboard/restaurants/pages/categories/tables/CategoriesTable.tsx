@@ -21,7 +21,7 @@ import DeleteCategoryModal from "../modals/DeleteCategoryModal";
 
 interface CategoriesTableProps {
   categories: Category[];
-  type: "dish" | "drink";
+  type: "dish" | "drink" | "ingredient";
 }
 
 export default function CategoriesTable({
@@ -52,7 +52,6 @@ export default function CategoriesTable({
             <TableRow key={category._id}>
               <TableCell>{category.name}</TableCell>
               <TableCell>{category.description}</TableCell>
-
               <TableCell>
                 <div className="flex gap-2 justify-end">
                   <Button

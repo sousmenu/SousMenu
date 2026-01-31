@@ -62,5 +62,5 @@ export type Category = {
   restaurantId: string | ObjectId;
   name: string;
   description?: string;
-  type: "dish" | "drink";
+  type: "dish" | "drink" | "ingredient";
 };

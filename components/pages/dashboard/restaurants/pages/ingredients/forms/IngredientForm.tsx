@@ -8,8 +8,7 @@ import { Switch } from "@heroui/switch";
 import { Check, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { createIngredient, updateIngredient } from "@/actions/ingredients";
-import { INGREDIENT_CATEGORIES } from "@/utils/constants";
-import { Ingredient } from "@/utils/types";
+import { Category, Ingredient } from "@/utils/types";
 import { AllergensSelector } from "./AllergensSelector";
 
 type FormValues = {
@@ -22,11 +21,13 @@ type FormValues = {
 interface IngredientFormProps {
   restaurantId: string;
   initialData?: Ingredient;
+  ingredientCategories: Category[];
 }
 
 export function IngredientForm({
   restaurantId,
   initialData,
+  ingredientCategories,
 }: IngredientFormProps) {
   const router = useRouter();
   const isEditMode = !!initialData;
@@ -97,10 +98,10 @@ export function IngredientForm({
             validationBehavior="aria"
             isInvalid={invalid}
             selectedKeys={field.value ? [field.value] : []}
-            items={Array.from(
-              INGREDIENT_CATEGORIES.entries(),
-              ([key, label]) => ({ key, label }),
-            )}
+            items={ingredientCategories.map((category) => ({
+              key: category._id,
+              label: category.name,
+            }))}
             label="Categoria"
             labelPlacement="outside-top"
             placeholder="Seleziona una categoria"

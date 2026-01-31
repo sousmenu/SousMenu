@@ -1,5 +1,6 @@
 import { IngredientForm } from "@/components/pages/dashboard/restaurants/pages/ingredients/forms/IngredientForm";
 import { canAccessRestaurant } from "@/services/auth";
+import { fetchCategories } from "@/services/categories";
 import { fetchIngredientById } from "@/services/ingredients";
 import { notFound, redirect } from "next/navigation";
 
@@ -13,7 +14,10 @@ export default async function IngredientEdit({ params }: IngredientEditProps) {
   const user = await canAccessRestaurant(restaurantId);
   if (!user) redirect("/login");
 
-  const ingredient = await fetchIngredientById(ingredientId, restaurantId);
+  const [ingredient, ingredientCategories] = await Promise.all([
+    fetchIngredientById(ingredientId, restaurantId),
+    fetchCategories(restaurantId, "ingredient"),
+  ]);
   if (!ingredient) {
     notFound();
   }
@@ -23,7 +27,11 @@ export default async function IngredientEdit({ params }: IngredientEditProps) {
       <p className="text-foreground font-bold text-lg md:text-xl">
         Modifica ingrediente
       </p>
-      <IngredientForm initialData={ingredient} restaurantId={restaurantId} />
+      <IngredientForm
+        initialData={ingredient}
+        restaurantId={restaurantId}
+        ingredientCategories={ingredientCategories}
+      />
     </div>
   );
 }

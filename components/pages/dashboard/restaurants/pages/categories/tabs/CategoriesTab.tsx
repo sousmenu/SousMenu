@@ -11,7 +11,7 @@ import CategoriesTable from "../tables/CategoriesTable";
 
 interface CategoriesTabProps {
   categories: Category[];
-  type: "dish" | "drink";
+  type: "dish" | "drink" | "ingredient";
 }
 
 export default function CategoriesTab({

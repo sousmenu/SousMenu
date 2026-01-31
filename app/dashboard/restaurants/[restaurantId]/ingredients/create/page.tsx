@@ -1,5 +1,6 @@
 import { IngredientForm } from "@/components/pages/dashboard/restaurants/pages/ingredients/forms/IngredientForm";
 import { canAccessRestaurant } from "@/services/auth";
+import { fetchCategories } from "@/services/categories";
 import { redirect } from "next/navigation";
 
 interface IngredientsCreateProps {
@@ -14,12 +15,20 @@ export default async function IngredientsCreate({
   const user = await canAccessRestaurant(restaurantId);
   if (!user) redirect("/login");
 
+  const ingredientCategories = await fetchCategories(
+    restaurantId,
+    "ingredient",
+  );
+
   return (
     <div className="flex flex-col gap-4">
       <p className="text-foreground font-bold text-lg md:text-xl">
         Nuovo ingrediente
       </p>
-      <IngredientForm restaurantId={restaurantId} />
+      <IngredientForm
+        restaurantId={restaurantId}
+        ingredientCategories={ingredientCategories}
+      />
     </div>
   );
 }

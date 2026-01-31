@@ -67,7 +67,7 @@ export async function updateCategory(
 export async function deleteCategory(
   id: string,
   restaurantId: string,
-  type: "dish" | "drink",
+  type: "dish" | "drink" | "ingredient",
 ) {
   try {
     await ensureRestaurantAccess(restaurantId);

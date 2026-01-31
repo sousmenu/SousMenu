@@ -4,7 +4,7 @@ import { ObjectId } from "mongodb";
 
 export async function fetchCategories(
   restaurantId: string,
-  type: "dish" | "drink",
+  type: "dish" | "drink" | "ingredient",
 ): Promise<Category[]> {
   if (!ObjectId.isValid(restaurantId)) return [];
 
@@ -27,7 +27,7 @@ export async function fetchCategories(
 export async function fetchCategoryById(
   id: string,
   restaurantId: string,
-  type: "dish" | "drink",
+  type: "dish" | "drink" | "ingredient",
 ): Promise<Category | null> {
   if (!ObjectId.isValid(restaurantId)) return null;
 

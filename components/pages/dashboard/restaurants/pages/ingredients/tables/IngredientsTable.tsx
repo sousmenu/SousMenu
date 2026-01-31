@@ -1,7 +1,7 @@
 "use client";
 
-import { ALLERGENS, INGREDIENT_CATEGORIES } from "@/utils/constants";
-import { Ingredient } from "@/utils/types";
+import { ALLERGENS } from "@/utils/constants";
+import { Category, Ingredient } from "@/utils/types";
 import { Button } from "@heroui/button";
 import {
   Table,
@@ -19,18 +19,24 @@ import Link from "next/link";
 import StatusChip from "@/components/UI/chips/StatusChip";
 import StatusCircle from "@/components/UI/chips/StatusCircle";
 import { usePathname } from "next/navigation";
+import { createIngredientCategoriesMap } from "@/utils/helpers";
 
 interface IngredientsTableProps {
   ingredients: Ingredient[];
+  ingredientCategories: Category[];
 }
 
 export default function IngredientsTable({
   ingredients,
+  ingredientCategories,
 }: IngredientsTableProps) {
   const pathname = usePathname();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [selectedIngredient, setSelectedIngredient] =
     useState<Ingredient | null>(null);
+
+  const ingredientCategoriesMap =
+    createIngredientCategoriesMap(ingredientCategories);
 
   const handleDeleteClick = (ingredient: Ingredient) => {
     setSelectedIngredient(ingredient);
@@ -57,7 +63,7 @@ export default function IngredientsTable({
                 </div>
               </TableCell>
               <TableCell className="hidden lg:table-cell">
-                {INGREDIENT_CATEGORIES.get(ingredient.category)}
+                {ingredientCategoriesMap[ingredient.category]?.name || "[N.D]"}
               </TableCell>
               <TableCell className="hidden md:table-cell">
                 {ingredient.allergens

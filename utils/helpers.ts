@@ -26,3 +26,14 @@ export function createDishCategoriesMap(dishCategories: Category[]) {
 
   return dishCategoriesMap;
 }
+
+export function createIngredientCategoriesMap(
+  ingredientCategories: Category[],
+) {
+  const ingredientCategoriesMap: Record<string, Category> = {};
+  ingredientCategories.forEach((ingredientCategory) => {
+    ingredientCategoriesMap[ingredientCategory._id] = ingredientCategory;
+  });
+
+  return ingredientCategoriesMap;
+}
