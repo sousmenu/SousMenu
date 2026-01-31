@@ -23,7 +23,7 @@ export default function Features() {
   return (
     <div
       id="features"
-      className="flex flex-col md:flex-row min-h-screen md:h-[calc(100vh-80px)] w-full items-center justify-center gap-8 md:w-7/8 mx-auto pt-8 scroll-mt-8"
+      className="flex flex-col-reverse md:flex-row min-h-screen md:h-[calc(100vh-80px)] w-full items-center justify-center gap-8 md:w-7/8 mx-auto pt-8 scroll-mt-8"
     >
       <div className="flex items-start justify-start relative h-screen md:h-[85%] w-9/10 md:w-4/10">
         <Image
@@ -40,7 +40,7 @@ export default function Features() {
         </h1>
         <div className="flex flex-col h-full">
           {STEPS.map((step) => (
-            <div className="flex justify-between items-center border-b border-default py-8 gap-4">
+            <div key={step.id} className="flex justify-between items-center border-b border-default py-8 gap-4">
               <div className="flex flex-col gap-1">
                 <p className="text-2xl font-semibold">{step.title}</p>
                 <p>{step.message}</p>

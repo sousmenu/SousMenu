@@ -18,7 +18,7 @@ export default async function Login() {
       <LoginForm />
       <div className="hidden md:flex relative h-full md:mx-8 lg:mx-16 z-30">
         <Image
-          src="/hero_image.png"
+          src="/features_image.svg"
           alt="Hero image"
           fill
           className="object-contain mx-auto"
