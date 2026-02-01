@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function Hero() {
   return (
-    <div className="flex flex-col md:flex-row min-h-[calc(100vh-80px)] md:h-[calc(100vh-80px)] w-full items-center justify-center gap-8 md:w-7/8 mx-auto">
+    <div className="flex bg-blue-500 flex-col md:flex-row min-h-[calc(100vh-80px)] md:h-[calc(100vh-80px)] w-full items-center justify-center gap-8 md:w-7/8 md:mx-auto">
       <div className="mx-4 mt-8 md:mx-0 md:mt-0 md:w-6/10 flex flex-col gap-4 justify-center md:h-full">
         <h1 className="text-3xl md:text-6xl font-bold text-center md:text-left">
           Il tuo{" "}
@@ -35,11 +35,11 @@ export default function Hero() {
           </Link>
         </div>
       </div>
-      <div className="relative flex h-screen md:h-[90%] w-9/10 md:w-3/10">
+      <div className="relative flex h-[100dvh] md:h-[90%] w-9/10 md:w-3/10">
         <Image
           src="/hero_image.svg"
           fill
-          className="object-contain object-right"
+          className="object-contain object-center md:object-right"
           alt="hero_image"
           priority
         />

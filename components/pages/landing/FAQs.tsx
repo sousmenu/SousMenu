@@ -44,8 +44,8 @@ const QUESTIONS = [
 
 export default function FAQs() {
   return (
-    <div id="faqs" className="px-4 mt-8 flex flex-col gap-8">
-      <p className="text-center text-2xl md:text-3xl xl:text-4xl">
+    <div id="faqs" className="px-4 mt-8 flex flex-col gap-8 bg-green-500">
+      <p className="text-center font-bold text-2xl md:text-3xl xl:text-4xl">
         Le risposte alle domande più comuni
       </p>
       <div className="flex flex-col gap-2 w-full items-center">

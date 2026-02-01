@@ -15,16 +15,22 @@ export default function Header() {
       </div>
       <div className="hidden lg:flex justify-center gap-4">
         <Link
+          href="#how_it_works"
+          className="text-foreground/80 font-medium hover:text-primary transition-colors"
+        >
+          Come funziona
+        </Link>
+        <Link
           href="#features"
           className="text-foreground/80 font-medium hover:text-primary transition-colors"
         >
-          Funzionalità
+          Cosa puoi fare
         </Link>
         <Link
           href="#faqs"
           className="text-foreground/80 font-medium hover:text-primary transition-colors"
         >
-          FAQs
+          Domande frequenti
         </Link>
       </div>
       <div className="flex justify-end">
