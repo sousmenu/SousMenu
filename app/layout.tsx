@@ -38,7 +38,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="it">
-      <body className={`${montserrat.variable} antialiased md:w-7/8 mx-auto`}>
+      <body className={`${montserrat.variable} antialiased`}>
         <Providers>{children}</Providers>
       </body>
     </html>
