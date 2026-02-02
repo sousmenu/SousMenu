@@ -23,15 +23,16 @@ export default function HowItWorks() {
   return (
     <div
       id="how_it_works"
-      className="h-svh mt-8 flex flex-col gap-4 mx-4 lg:flex-row-reverse lg:justify-between lg:items-center"
+      className="pt-16 px-4 flex flex-col gap-8 lg:flex-row md:gap-16 md:h-svh lg:justify-between lg:items-center"
     >
-      <div className="flex flex-col gap-4 lg:w-6/10">
+      <div className="flex flex-col gap-4 lg:pl-4 lg:w-7/10">
         <div className="flex flex-col gap-2">
-          <p className="font-bold text-2xl md:text-3xl xl:text-4xl">
+          <p className="font-bold text-2xl md:text-3xl">
             Digitalizza il tuo menu in soli tre step
           </p>
           <p className="text-sm md:text-base">
-            Scopri quali sono i tre passaggi semplici per portare il tuo menu online.
+            Scopri quali sono i tre passaggi semplici per portare il tuo menu
+            online.
           </p>
         </div>
         <div className="flex flex-col">
@@ -41,20 +42,22 @@ export default function HowItWorks() {
               className={`flex justify-between gap-4 items-center ${index == 1 && "border-y"} border-default py-4`}
             >
               <div>
-                <p className="font-semibold text-lg">{step.title}</p>
-                <p className="text-sm">{step.message}</p>
+                <p className="font-semibold text-lg md:text-xl">{step.title}</p>
+                <p className="text-sm md:text-base">{step.message}</p>
               </div>
-              <p className="font-bold text-foreground/40 text-lg">{step.id}</p>
+              <p className="font-bold text-foreground/40 text-xl md:text-3xl">
+                {step.id}
+              </p>
             </div>
           ))}
         </div>
       </div>
-      <div className="relative w-2/10 flex-1 h-full">
+      <div className="hidden md:block relative flex-1 h-full">
         <Image
           alt="how_it_works_image"
           src="landing/how_it_works_image.svg"
           fill
-          className="object-contain object-top"
+          className="object-fill md:object-bottom"
         />
       </div>
     </div>

@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function Hero() {
   return (
-    <div className="min-h-[calc(100svh-104px)] mt-8 flex flex-col gap-8 md:min-h-[calc(100svh-112px)] lg:min-h-[calc(125svh)]">
+    <div className="min-h-[calc(100svh-104px)] pt-8 flex flex-col gap-8 md:min-h-[calc(100svh-112px)] lg:min-h-[calc(125svh)]">
       <div className="flex flex-col gap-4">
         <h1 className="text-center font-bold text-3xl mx-4 md:text-5xl lg:text-7xl">
           Il tuo{" "}
@@ -41,7 +41,7 @@ export default function Hero() {
           alt="hero_image"
           src="landing/hero_image.svg"
           fill
-          className="object-contain object-center"
+          className="object-contain object-bottom"
         />
       </div>
     </div>
