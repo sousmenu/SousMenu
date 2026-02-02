@@ -23,35 +23,39 @@ export default function HowItWorks() {
   return (
     <div
       id="how_it_works"
-      className="flex bg-yellow-500 flex-col-reverse md:flex-row min-h-screen md:h-[calc(100vh-80px)] w-full items-center justify-center gap-8 md:w-7/8 mx-auto pt-8 scroll-mt-8"
+      className="h-svh mt-8 flex flex-col gap-4 mx-4 lg:flex-row-reverse lg:justify-between lg:items-center"
     >
-      <div className="flex items-start justify-start relative h-screen md:h-[85%] w-9/10 md:w-4/10">
-        <Image
-          src="/hero_image.svg"
-          fill
-          className="object-contain object-left"
-          alt="hero_image"
-          priority
-        />
-      </div>
-      <div className="mx-4 mt-8 md:mx-0 md:mt-0 md:w-5/10 flex flex-col gap-4 justify-center">
-        <h1 className="text-3xl md:text-5xl font-bold text-center md:text-left">
-          Digitalizza il tuo menu in meno di 24 ore
-        </h1>
-        <div className="flex flex-col h-full">
+      <div className="flex flex-col gap-4 lg:w-6/10">
+        <div className="flex flex-col gap-2">
+          <p className="font-bold text-2xl md:text-3xl xl:text-4xl">
+            Digitalizza il tuo menu in soli tre step
+          </p>
+          <p className="text-sm md:text-base">
+            Scopri quali sono i tre passaggi semplici per portare il tuo menu online.
+          </p>
+        </div>
+        <div className="flex flex-col">
           {STEPS.map((step, index) => (
             <div
               key={step.id}
-              className={`flex justify-between items-center ${index == 1 && "border-y"} border-default py-8 gap-4`}
+              className={`flex justify-between gap-4 items-center ${index == 1 && "border-y"} border-default py-4`}
             >
-              <div className="flex flex-col gap-1">
-                <p className="text-2xl font-semibold">{step.title}</p>
-                <p>{step.message}</p>
+              <div>
+                <p className="font-semibold text-lg">{step.title}</p>
+                <p className="text-sm">{step.message}</p>
               </div>
-              <p className="font-bold text-4xl text-foreground/40">{step.id}</p>
+              <p className="font-bold text-foreground/40 text-lg">{step.id}</p>
             </div>
           ))}
         </div>
+      </div>
+      <div className="relative w-2/10 flex-1 h-full">
+        <Image
+          alt="how_it_works_image"
+          src="landing/how_it_works_image.svg"
+          fill
+          className="object-contain object-top"
+        />
       </div>
     </div>
   );
