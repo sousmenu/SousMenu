@@ -9,9 +9,26 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "SousMenu",
+  title: "SousMenu – Il tuo menu, sempre sotto controllo.",
   description:
-    "Gestisci i menu dei tuoi ristoranti in modo semplice ed efficiente.",
+    "SousMenu è l’assistente digitale per gestire e aggiornare menu in tempo reale. Prezzi, piatti e disponibilità sempre corretti, ovunque vengano visualizzati.",
+
+  openGraph: {
+    title: "SousMenu – Il tuo menu, sempre sotto controllo.",
+    description:
+      "SousMenu è l’assistente digitale per gestire e aggiornare menu in tempo reale. Prezzi, piatti e disponibilità sempre corretti, ovunque vengano visualizzati.",
+    url: "https://sousmenu.it",
+    siteName: "SousMenu",
+    locale: "it_IT",
+    type: "website",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "SousMenu – Il tuo menu, sempre sotto controllo.",
+    description:
+      "SousMenu è l’assistente digitale per gestire e aggiornare menu in tempo reale. Prezzi, piatti e disponibilità sempre corretti, ovunque vengano visualizzati.",
+  },
 };
 
 export default function RootLayout({
