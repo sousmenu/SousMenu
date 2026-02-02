@@ -9,7 +9,7 @@ export default function manifest(): MetadataRoute.Manifest {
     start_url: "/dashboard/restaurants",
     display: "standalone",
     background_color: "#ffffff",
-    theme_color: "#f16d34",
+    theme_color: "#ffffff",
     icons: [
       {
         src: "/manifest/icon-192x192.png",
