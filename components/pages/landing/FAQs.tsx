@@ -45,15 +45,15 @@ const QUESTIONS = [
 export default function FAQs() {
   return (
     <div id="faqs" className="pt-16 flex flex-col gap-4 mx-4">
-      <div className="flex flex-col gap-2">
-        <p className="font-bold text-2xl md:text-3xl xl:text-4xl md:text-center">
+      <div className="flex flex-col gap-1">
+        <p className="text-center font-bold text-2xl md:text-4xl">
           Le risposte alle domande più comuni
         </p>
-        <p className="text-sm md:text-center md:text-base">
-          Tutto quello che devi sapere su SousMenu, in modo semplice e veloce.
+        <p className="text-center text-sm md:text-lg md:mx-40 lg:mx-100">
+          Abbiamo raccolto le domande che ci vengono fatte più spesso per aiutarti a chiarire ogni dubbio in pochi secondi.
         </p>
       </div>
-      <div className="flex flex-col gap-4 w-full items-center">
+      <div className="flex flex-col gap-2 w-full items-center">
         {QUESTIONS.map((question) => (
           <FAQ key={question.id} question={question} />
         ))}

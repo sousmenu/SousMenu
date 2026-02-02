@@ -23,14 +23,14 @@ export default function HowItWorks() {
   return (
     <div
       id="how_it_works"
-      className="pt-16 px-4 flex flex-col gap-8 lg:flex-row md:gap-16 md:h-svh lg:justify-between lg:items-center"
+      className="pt-16 flex flex-col md:flex-row md:gap-16 md:h-svh md:justify-between md:items-center md:w-7/8 md:mx-auto"
     >
-      <div className="flex flex-col gap-4 lg:pl-4 lg:w-7/10">
-        <div className="flex flex-col gap-2">
-          <p className="font-bold text-2xl md:text-3xl">
+      <div className="flex flex-col px-4 md:gap-4 md:px-0 md:w-[75%]">
+        <div className="flex flex-col gap-1">
+          <p className="font-bold text-2xl md:text-4xl">
             Digitalizza il tuo menu in soli tre step
           </p>
-          <p className="text-sm md:text-base">
+          <p className="text-sm md:text-lg">
             Scopri quali sono i tre passaggi semplici per portare il tuo menu
             online.
           </p>
@@ -39,13 +39,13 @@ export default function HowItWorks() {
           {STEPS.map((step, index) => (
             <div
               key={step.id}
-              className={`flex justify-between gap-4 items-center ${index == 1 && "border-y"} border-default py-4`}
+              className={`flex justify-between gap-4 items-center ${index == 1 && "border-y"} border-default py-4 ${index == 2 && "pb-0"}`}
             >
               <div>
-                <p className="font-semibold text-lg md:text-xl">{step.title}</p>
+                <p className="font-semibold text-lg md:text-2xl">{step.title}</p>
                 <p className="text-sm md:text-base">{step.message}</p>
               </div>
-              <p className="font-bold text-foreground/40 text-xl md:text-3xl">
+              <p className="font-bold text-foreground/40 text-3xl md:text-5xl">
                 {step.id}
               </p>
             </div>
