@@ -48,7 +48,7 @@ export default function DishesTable({
       <Table aria-label="Dishes table">
         <TableHeader>
           <TableColumn>Nome</TableColumn>
-          <TableColumn>Categoria</TableColumn>
+          <TableColumn className="hidden md:table-cell">Categoria</TableColumn>
           <TableColumn className="hidden md:table-cell">
             Descrizione
           </TableColumn>
@@ -70,7 +70,7 @@ export default function DishesTable({
                   {dish.name}
                 </div>
               </TableCell>
-              <TableCell>
+              <TableCell className="hidden md:table-cell">
                 {dishCategoriesMap[dish.category]?.name || "[N.D]"}
               </TableCell>
               <TableCell className="hidden md:table-cell">

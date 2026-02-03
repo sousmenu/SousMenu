@@ -44,14 +44,18 @@ export default function CategoriesTable({
       <Table aria-label="Categories table">
         <TableHeader>
           <TableColumn>Nome</TableColumn>
-          <TableColumn>Descrizione</TableColumn>
+          <TableColumn className="hidden md:table-cell">
+            Descrizione
+          </TableColumn>
           <TableColumn align="end">Azioni</TableColumn>
         </TableHeader>
         <TableBody emptyContent="Nessuna categoria trovata">
           {categories.map((category) => (
             <TableRow key={category._id}>
               <TableCell>{category.name}</TableCell>
-              <TableCell>{category.description}</TableCell>
+              <TableCell className="hidden md:table-cell">
+                {category.description}
+              </TableCell>
               <TableCell>
                 <div className="flex gap-2 justify-end">
                   <Button
