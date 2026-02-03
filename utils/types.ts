@@ -9,11 +9,16 @@ export type Ingredient = {
   restaurantId: string | ObjectId;
 };
 
+export type Price = {
+  label: string;
+  value: number;
+};
+
 export type Dish = {
   _id: string;
   name: string;
   ingredients: string[];
-  price: number;
+  prices: Price[];
   category: string;
   description: string;
   status: boolean;

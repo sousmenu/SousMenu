@@ -16,7 +16,10 @@ export async function createDish(
     const db = await getDatabase();
     await db.collection("products").insertOne({
       ...dish,
-      price: Number(dish.price),
+      prices: dish.prices.map((price) => ({
+        label: price.label,
+        value: Number(price.value),
+      })),
       restaurantId: new ObjectId(restaurantId),
       createdAt: new Date(),
       type: "dish",
@@ -51,7 +54,10 @@ export async function updateDish(
       {
         $set: {
           ...dish,
-          price: Number(dish.price),
+          prices: dish.prices.map((price) => ({
+            label: price.label,
+            value: Number(price.value),
+          })),
           updatedAt: new Date(),
         },
       },

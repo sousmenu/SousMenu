@@ -1,15 +1,15 @@
 "use client";
 
-import { useForm, Controller } from "react-hook-form";
+import { useForm, Controller, useFieldArray } from "react-hook-form";
 import { Button } from "@heroui/button";
 import { Input, Textarea } from "@heroui/input";
 import { Select, SelectItem } from "@heroui/select";
 import { NumberInput } from "@heroui/number-input";
 import { Switch } from "@heroui/switch";
 import { IngredientsSelector } from "./IngredientsSelector";
-import { Dish, Category, Ingredient } from "@/utils/types";
+import { Dish, Category, Ingredient, Price } from "@/utils/types";
 import { useRouter } from "next/navigation";
-import { Check, X } from "lucide-react";
+import { Check, Trash2, X } from "lucide-react";
 import { createDish, updateDish } from "@/actions/dishes";
 
 type FormValues = {
@@ -18,7 +18,7 @@ type FormValues = {
   ingredients: string[];
   description: string;
   status: boolean;
-  price: number;
+  prices: Price[];
 };
 
 interface DishFormProps {
@@ -46,8 +46,13 @@ export function DishForm({
       description: initialData?.description ?? "",
       status: initialData?.status ?? true,
       ingredients: initialData?.ingredients,
-      price: initialData?.price ?? 0,
+      prices: initialData?.prices ?? [{ label: "", value: 0 }],
     },
+  });
+
+  const { fields, append, remove } = useFieldArray({
+    control,
+    name: "prices",
   });
 
   async function onSubmit(data: FormValues) {
@@ -181,45 +186,76 @@ export function DishForm({
           )}
         />
       </div>
-      <Controller
-        control={control}
-        name="price"
-        render={({
-          field: { name, value, onChange, onBlur, ref },
-          fieldState: { invalid, error },
-        }) => (
-          <NumberInput
-            ref={ref}
-            isRequired
-            minValue={0}
-            errorMessage={error?.message}
-            validationBehavior="aria" // Let React Hook Form handle validation instead of the browser.
-            isInvalid={invalid}
-            label="Prezzo"
-            name={name}
-            value={value}
-            onBlur={onBlur}
-            onChange={onChange}
-            startContent={
-              <div className="pointer-events-none flex items-center">
-                <span className="text-foreground text-small">€</span>
+      <div className="flex flex-col gap-2">
+        <div className="flex justify-between items-center lg:w-96">
+          <p className="text-sm">Prezzi</p>
+          <p
+            onClick={() => append({ label: "", value: 0 })}
+            className="text-sm underline hover:text-primary transition-colors cursor-pointer"
+          >
+            Aggiungi
+          </p>
+        </div>
+        {fields.map((field, index) => (
+          <div key={field.id} className="flex lg:w-96 items-stretch">
+            <div className="flex flex-col flex-1">
+              <Controller
+                control={control}
+                name={`prices.${index}.value`}
+                rules={{ required: "Prezzo obbligatorio" }}
+                render={({ field, fieldState }) => (
+                  <NumberInput
+                    {...field}
+                    minValue={0}
+                    label="Prezzo"
+                    isRequired
+                    isInvalid={fieldState.invalid}
+                    validationBehavior="aria"
+                    startContent={
+                      <div className="pointer-events-none flex items-center">
+                        <span className="text-foreground text-small">€</span>
+                      </div>
+                    }
+                    classNames={{
+                      inputWrapper: `border border-default rounded-none rounded-tl-xl ${index == 0 && "rounded-tr-xl"} shadow-none`,
+                      base: "w-full",
+                    }}
+                  />
+                )}
+              />
+              <Controller
+                control={control}
+                name={`prices.${index}.label`}
+                rules={
+                  index > 0 ? { required: "Nota obbligatoria" } : undefined
+                }
+                render={({ field, fieldState }) => (
+                  <Input
+                    {...field}
+                    label="Nota"
+                    validationBehavior="aria"
+                    isInvalid={fieldState.invalid}
+                    isRequired={index > 0}
+                    placeholder="Inserisci una nota"
+                    classNames={{
+                      base: "w-full",
+                      inputWrapper: `border border-default border-t-0 rounded-none rounded-bl-xl ${index == 0 && "rounded-br-xl"} shadow-none`,
+                    }}
+                  />
+                )}
+              />
+            </div>
+            {index > 0 && (
+              <div
+                onClick={() => remove(index)}
+                className="flex items-center px-4 bg-content2 rounded-r-xl border border-default border-l-0 cursor-pointer hover:bg-content/80 transition-colors"
+              >
+                <Trash2 size={16} />
               </div>
-            }
-            classNames={{
-              inputWrapper: [
-                "bg-content2",
-                "border",
-                "border-default",
-                "rounded-xl",
-              ],
-              base: ["w-full", "lg:w-96"],
-            }}
-            labelPlacement="outside-top"
-            placeholder="Inserisci il prezzo del piatto"
-          />
-        )}
-        rules={{ required: "Il prezzo è obbligatorio" }}
-      />
+            )}
+          </div>
+        ))}
+      </div>
       <Controller
         name="ingredients"
         control={control}
