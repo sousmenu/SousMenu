@@ -4,6 +4,7 @@ import { Category } from "@/utils/types";
 import { Tab, Tabs } from "@heroui/tabs";
 import { Apple, Beer, Utensils } from "lucide-react";
 import CategoriesTab from "./tabs/CategoriesTab";
+import { Key, useState } from "react";
 
 interface CategoriesViewProps {
   dishCategories: Category[];
@@ -16,6 +17,19 @@ export default function CategoriesView({
   drinkCategories,
   ingredientCategories,
 }: CategoriesViewProps) {
+  const [activeTab, setActiveTab] = useState(() => {
+    if (typeof window === "undefined") return "dishes";
+    
+    return localStorage.getItem("categoriesTab") || "dishes";
+  });
+
+  function handleSelectionChange(key: Key) {
+    const tabKey = String(key);
+
+    setActiveTab(tabKey);
+    localStorage.setItem("categoriesTab", tabKey);
+  }
+
   return (
     <Tabs
       aria-label="Categories tabs"
@@ -23,6 +37,8 @@ export default function CategoriesView({
       radius="lg"
       color="primary"
       classNames={{ tabList: "w-full md:w-min", panel: "py-0" }}
+      selectedKey={activeTab}
+      onSelectionChange={handleSelectionChange}
     >
       <Tab
         key="dishes"
