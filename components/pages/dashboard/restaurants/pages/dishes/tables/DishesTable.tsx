@@ -50,6 +50,9 @@ export default function DishesTable({
           <TableColumn>Nome</TableColumn>
           <TableColumn>Categoria</TableColumn>
           <TableColumn className="hidden md:table-cell">
+            Descrizione
+          </TableColumn>
+          <TableColumn className="hidden md:table-cell">
             Ingredienti
           </TableColumn>
           <TableColumn className="hidden md:table-cell">Stato</TableColumn>
@@ -69,6 +72,9 @@ export default function DishesTable({
               </TableCell>
               <TableCell>
                 {dishCategoriesMap[dish.category]?.name || "[N.D]"}
+              </TableCell>
+              <TableCell className="hidden md:table-cell">
+                {dish.description}
               </TableCell>
               <TableCell className="hidden md:table-cell">
                 {dish.ingredients

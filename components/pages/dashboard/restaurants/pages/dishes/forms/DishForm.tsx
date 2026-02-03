@@ -2,7 +2,7 @@
 
 import { useForm, Controller } from "react-hook-form";
 import { Button } from "@heroui/button";
-import { Input } from "@heroui/input";
+import { Input, Textarea } from "@heroui/input";
 import { Select, SelectItem } from "@heroui/select";
 import { NumberInput } from "@heroui/number-input";
 import { Switch } from "@heroui/switch";
@@ -16,6 +16,7 @@ type FormValues = {
   name: string;
   category: string;
   ingredients: string[];
+  description: string;
   status: boolean;
   price: number;
 };
@@ -40,6 +41,7 @@ export function DishForm({
     defaultValues: {
       name: initialData?.name ?? "",
       category: initialData?.category ?? "",
+      description: initialData?.description ?? "",
       status: initialData?.status ?? true,
       ingredients: initialData?.ingredients,
       price: initialData?.price ?? 0,
@@ -125,6 +127,24 @@ export function DishForm({
               <SelectItem key={category.key}>{category.label}</SelectItem>
             )}
           </Select>
+        )}
+      />
+      <Controller
+        control={control}
+        name="description"
+        render={({ field, fieldState: { invalid, error } }) => (
+          <Textarea
+            {...field}
+            label="Descrizione"
+            labelPlacement="outside"
+            placeholder="Inserisci la descrizione del piatto"
+            isInvalid={invalid}
+            errorMessage={error?.message}
+            classNames={{
+              base: "w-full lg:w-96",
+              inputWrapper: "rounded-xl border border-default",
+            }}
+          />
         )}
       />
       <div className="flex flex-col gap-2">
