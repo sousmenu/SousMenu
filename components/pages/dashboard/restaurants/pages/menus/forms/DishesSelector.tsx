@@ -16,6 +16,7 @@ export function DishesSelector({ dishCategories, dishes, value = [], onChange }:
         acc[category] = [];
       }
       acc[category].push(dish);
+      
       return acc;
     },
     {} as { [key: string]: Dish[] },

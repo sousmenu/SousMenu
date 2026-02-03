@@ -15,11 +15,13 @@ export default async function DishEdit({ params }: DishEditProps) {
   const user = await canAccessRestaurant(restaurantId);
   if (!user) redirect("/login");
 
-  const [dish, dishCategories, ingredients] = await Promise.all([
-    fetchDishById(dishId, restaurantId),
-    fetchCategories(restaurantId, "dish"),
-    fetchIngredients(restaurantId),
-  ]);
+  const [dish, dishCategories, ingredientCategories, ingredients] =
+    await Promise.all([
+      fetchDishById(dishId, restaurantId),
+      fetchCategories(restaurantId, "dish"),
+      fetchCategories(restaurantId, "ingredient"),
+      fetchIngredients(restaurantId),
+    ]);
   if (!dish) {
     notFound();
   }
@@ -31,6 +33,7 @@ export default async function DishEdit({ params }: DishEditProps) {
       </p>
       <DishForm
         initialData={dish}
+        ingredientCategories={ingredientCategories}
         dishCategories={dishCategories}
         ingredients={ingredients}
         restaurantId={restaurantId}

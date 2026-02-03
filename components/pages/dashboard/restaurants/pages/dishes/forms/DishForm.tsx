@@ -22,6 +22,7 @@ type FormValues = {
 };
 
 interface DishFormProps {
+  ingredientCategories: Category[];
   dishCategories: Category[];
   ingredients: Ingredient[];
   initialData?: Dish;
@@ -29,6 +30,7 @@ interface DishFormProps {
 }
 
 export function DishForm({
+  ingredientCategories,
   dishCategories,
   ingredients,
   initialData,
@@ -224,6 +226,7 @@ export function DishForm({
         defaultValue={[]}
         render={({ field }) => (
           <IngredientsSelector
+            ingredientCategories={ingredientCategories}
             ingredients={ingredients}
             value={field.value}
             onChange={field.onChange}
