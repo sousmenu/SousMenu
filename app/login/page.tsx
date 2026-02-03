@@ -14,15 +14,19 @@ export default async function Login() {
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 justify-center items-center h-screen gap-16">
-      <LoginForm />
-      <div className="hidden md:flex relative h-full md:mx-8 lg:mx-16 z-30">
-        <Image
-          src="/features_image.svg"
-          alt="Hero image"
-          fill
-          className="object-contain mx-auto"
-        />
+    <div className="grid grid-cols-1 h-screen bg-background md:grid-cols-2">
+      <div className="hidden bg-content2 md:flex items-center justify-center">
+        <div className="relative w-full h-full mx-16">
+          <Image
+            src="/landing/hero_image.svg"
+            alt="Hero image"
+            fill
+            className="object-contain"
+          />
+        </div>
+      </div>
+      <div className="flex-1 flex flex-col justify-center px-4 md:px-16 border-l border-default">
+        <LoginForm />
       </div>
     </div>
   );

@@ -47,11 +47,11 @@ export default function LoginForm() {
   }
 
   return (
-    <div className="mx-4 md:mx-8 lg:mx-16 p-4 md:p-8 rounded-xl isolate aspect-video bg-background/20 shadow-lg ring-1 ring-black/5 z-30">
-      <Link href="/" className="text-sm flex items-center gap-2">
+    <>
+      <Link href="/" className="text-sm flex items-center gap-1">
         <ArrowLeft className="size-4" /> Torna alla home
       </Link>
-      <div className="my-6 flex flex-col">
+      <div className="flex flex-col my-4">
         <p className="font-bold text-2xl md:text-3xl">Accedi</p>
         <p className="text-sm">Accedi per gestire i tuoi menu</p>
       </div>
@@ -77,7 +77,7 @@ export default function LoginForm() {
               validationBehavior="aria"
               classNames={{
                 inputWrapper: [
-                  "bg-background",
+                  "bg-content2",
                   "border",
                   "border-default",
                   "rounded-t-xl rounded-b-none",
@@ -117,7 +117,7 @@ export default function LoginForm() {
               validationBehavior="aria"
               classNames={{
                 inputWrapper: [
-                  "bg-background",
+                  "bg-content2",
                   "border",
                   "border-default",
                   "rounded-b-xl rounded-t-none",
@@ -151,10 +151,10 @@ export default function LoginForm() {
       </form>
       <p className="text-xs md:text-sm text-center mt-4">
         Non hai un account?{" "}
-        <Link href="mailto" className="underline">
+        <Link href="mailto:sousmenu@gmail.com" className="underline text-primary">
           Contattaci
         </Link>
       </p>
-    </div>
+    </>
   );
 }
