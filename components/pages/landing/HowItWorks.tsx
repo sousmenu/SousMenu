@@ -54,7 +54,7 @@ export default function HowItWorks() {
       </div>
       <div className="hidden md:block relative flex-1 h-full">
         <Image
-          alt="how_it_works_image"
+          alt="How it works image"
           src="landing/how_it_works_image.svg"
           fill
           className="object-fill md:object-bottom"

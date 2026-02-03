@@ -38,7 +38,7 @@ export default function Hero() {
       </div>
       <div className="relative w-[calc(100%-16px)] flex-1">
         <Image
-          alt="hero_image"
+          alt="Hero image"
           src="landing/hero_image.svg"
           fill
           className="object-contain object-bottom"

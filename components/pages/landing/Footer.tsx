@@ -8,7 +8,7 @@ export default function Footer() {
         <div className="relative w-28 h-7 md:w-30 md:h-7">
           <Image
             src="/logo-with-text.png"
-            alt="logo_with_text"
+            alt="Logo with text"
             fill
             priority
             className="object-contain"
