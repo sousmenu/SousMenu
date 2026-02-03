@@ -48,11 +48,11 @@ export default function RegisterForm() {
   }
 
   return (
-    <div className="mx-4 md:mx-8 lg:mx-16 p-4 md:p-8 rounded-xl isolate aspect-video bg-background/20 shadow-lg ring-1 ring-black/5 z-30">
+    <>
       <Link href="/" className="text-sm flex items-center gap-2">
         <ArrowLeft className="size-4" /> Torna alla home
       </Link>
-      <div className="my-6 flex flex-col">
+      <div className="flex flex-col my-4">
         <p className="font-bold text-2xl md:text-3xl">Crea un account</p>
         <p className="text-sm">Registrati per iniziare a gestire i tuoi menu</p>
       </div>
@@ -77,7 +77,7 @@ export default function RegisterForm() {
               validationBehavior="aria"
               classNames={{
                 inputWrapper: [
-                  "bg-background",
+                  "bg-content2",
                   "border",
                   "border-default",
                   "rounded-t-xl rounded-b-none",
@@ -113,7 +113,7 @@ export default function RegisterForm() {
               validationBehavior="aria"
               classNames={{
                 inputWrapper: [
-                  "bg-background",
+                  "bg-content2",
                   "border",
                   "border-default",
                   "rounded-none",
@@ -153,7 +153,7 @@ export default function RegisterForm() {
               validationBehavior="aria"
               classNames={{
                 inputWrapper: [
-                  "bg-background",
+                  "bg-content2",
                   "border",
                   "border-default",
                   "rounded-b-xl rounded-t-none",
@@ -185,6 +185,6 @@ export default function RegisterForm() {
           Registrati
         </Button>
       </form>
-    </div>
+    </>
   );
 }
