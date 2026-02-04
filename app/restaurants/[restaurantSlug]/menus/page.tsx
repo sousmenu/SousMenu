@@ -18,7 +18,7 @@ export default async function RestaurantMenus({
   const menus = await fetchMenus(restaurant._id);
 
   return (
-    <div className="flex flex-col gap-4 bg-background p-4 flex-1 md:mt-8 md:rounded-t-2xl md:border md:border-default">
+    <div className="bg-content2 md:pt-8">
       <MenusView restaurant={restaurant} menus={menus} />
     </div>
   );

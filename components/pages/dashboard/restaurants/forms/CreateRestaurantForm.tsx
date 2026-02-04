@@ -2,13 +2,14 @@
 
 import { useForm, Controller } from "react-hook-form";
 import { Button } from "@heroui/button";
-import { Input } from "@heroui/input";
+import { Input, Textarea } from "@heroui/input";
 import { createRestaurants } from "@/actions/restaurants";
 import { useState } from "react";
 
 type FormValues = {
   name: string;
   address: string;
+  description: string;
 };
 
 interface CreateRestaurantFormProps {
@@ -83,6 +84,24 @@ export function CreateRestaurantForm({ onClose }: CreateRestaurantFormProps) {
                 "rounded-xl",
               ],
               base: ["w-full"],
+            }}
+          />
+        )}
+      />
+      <Controller
+        control={control}
+        name="description"
+        render={({ field, fieldState: { invalid, error } }) => (
+          <Textarea
+            {...field}
+            label="Descrizione"
+            labelPlacement="outside"
+            placeholder="Inserisci la descrizione del ristorante"
+            isInvalid={invalid}
+            errorMessage={error?.message}
+            classNames={{
+              base: "w-full",
+              inputWrapper: "rounded-xl border border-default",
             }}
           />
         )}

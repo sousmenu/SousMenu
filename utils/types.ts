@@ -48,6 +48,7 @@ export type Menu = {
 export type Restaurant = {
   _id: string;
   name: string;
+  description: string;
   address: string;
   allowedUsers: string[];
   createdAt: Date;

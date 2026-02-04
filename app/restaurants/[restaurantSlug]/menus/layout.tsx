@@ -3,9 +3,5 @@ export default function RegisterLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return (
-    <div className="min-h-svh flex mx-auto md:w-[65%] lg:w-[45%]">
-      {children}
-    </div>
-  );
+  return <div>{children}</div>;
 }
