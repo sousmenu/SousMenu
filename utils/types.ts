@@ -26,6 +26,17 @@ export type Dish = {
   type: "dish";
 };
 
+export type Drink = {
+  _id: string;
+  name: string;
+  prices: Price[];
+  category: string;
+  description: string;
+  status: boolean;
+  restaurantId: string | ObjectId;
+  type: "drink";
+};
+
 export type Menu = {
   _id: string;
   name: string;

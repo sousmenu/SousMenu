@@ -37,3 +37,12 @@ export function createIngredientCategoriesMap(
 
   return ingredientCategoriesMap;
 }
+
+export function createDrinkCategoriesMap(drinkCategories: Category[]) {
+  const drinkCategoriesMap: Record<string, Category> = {};
+  drinkCategories.forEach((drinkCategory) => {
+    drinkCategoriesMap[drinkCategory._id] = drinkCategory;
+  });
+
+  return drinkCategoriesMap;
+}
