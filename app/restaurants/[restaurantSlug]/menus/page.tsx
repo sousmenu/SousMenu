@@ -1,4 +1,4 @@
-import { getDatabase } from "@/lib/mongodb";
+import MenusView from "@/components/pages/restaurants/menus/MenusView";
 import { fetchMenus } from "@/services/menus";
 import { fetchRestaurantBySlug } from "@/services/restaurants";
 import { redirect } from "next/navigation";
@@ -12,18 +12,14 @@ export default async function RestaurantMenus({
 }: RestaurantMenusProps) {
   const { restaurantSlug } = await params;
 
-  const db = await getDatabase();
   const restaurant = await fetchRestaurantBySlug(restaurantSlug);
-
   if (!restaurant) redirect("/");
 
   const menus = await fetchMenus(restaurant._id);
 
   return (
-    <div className="flex flex-col gap-4 bg-background p-4">
-      <p className="text-foreground font-bold text-lg md:text-xl">
-        {restaurant.name}
-      </p>
+    <div className="flex flex-col gap-4 bg-background p-4 flex-1 md:mt-8 md:rounded-t-2xl md:border md:border-default">
+      <MenusView restaurant={restaurant} menus={menus} />
     </div>
   );
 }
