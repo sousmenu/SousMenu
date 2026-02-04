@@ -85,7 +85,7 @@ export async function deleteDish(id: string, restaurantId: string) {
       type: "dish",
     });
 
-    revalidatePath(`/dashboard/restaurants/${restaurantId}/ingredients`);
+    revalidatePath(`/dashboard/restaurants/${restaurantId}/dishes`);
     return { success: true };
   } catch (error: any) {
     console.error("Delete error:", error);
