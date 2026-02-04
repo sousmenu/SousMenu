@@ -23,3 +23,17 @@ export async function fetchRestaurants(): Promise<Restaurant[]> {
     _id: doc._id.toString(),
   }));
 }
+
+export async function fetchRestaurantBySlug(
+  slug: string,
+): Promise<Restaurant | null> {
+  const db = await getDatabase();
+
+  const restaurant = await db
+    .collection<Restaurant>("restaurants")
+    .findOne({ slug: slug });
+
+  if (!restaurant) return null;
+
+  return { ...restaurant, _id: restaurant._id.toString() };
+}
