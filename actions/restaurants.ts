@@ -6,6 +6,26 @@ import { Restaurant } from "@/utils/types";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 
+function slugify(name: string) {
+  return name
+    .toLowerCase()
+    .replace(/\s+/g, "-")
+    .replace(/[^a-z0-9\-]/g, "");
+}
+
+async function generateUniqueSlug(db: any, name: string) {
+  let baseSlug = slugify(name);
+  let slug = baseSlug;
+  let counter = 1;
+
+  while (await db.collection("restaurants").findOne({ slug })) {
+    counter++;
+    slug = `${baseSlug}-${counter}`;
+  }
+
+  return slug;
+}
+
 export async function createRestaurants(
   restaurant: Omit<
     Restaurant,
@@ -24,10 +44,14 @@ export async function createRestaurants(
         error: "Accesso negato",
       };
 
+    const slug = await generateUniqueSlug(db, restaurant.name);
+
     await db.collection("restaurants").insertOne({
       ...restaurant,
+      slug,
       allowedUsers: [session.user.id],
       createdAt: new Date(),
+      updatedAt: new Date(),
     });
 
     revalidatePath("/dashboard/restaurants");
