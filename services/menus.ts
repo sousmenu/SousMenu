@@ -1,8 +1,11 @@
 import { getDatabase } from "@/lib/mongodb";
 import { Menu } from "@/utils/types";
-import { ObjectId } from "mongodb";
+import { Filter, ObjectId } from "mongodb";
 
-export async function fetchMenus(restaurantId: string): Promise<Menu[]> {
+export async function fetchMenus(
+  restaurantId: string,
+  filter: Filter<Menu> = {},
+): Promise<Menu[]> {
   if (!ObjectId.isValid(restaurantId)) return [];
 
   const db = await getDatabase();
@@ -10,6 +13,7 @@ export async function fetchMenus(restaurantId: string): Promise<Menu[]> {
     .collection<Menu>("menus")
     .find({
       restaurantId: new ObjectId(restaurantId),
+      ...filter,
     })
     .toArray();
 

@@ -15,7 +15,7 @@ export default async function RestaurantMenus({
   const restaurant = await fetchRestaurantBySlug(restaurantSlug);
   if (!restaurant) redirect("/");
 
-  const menus = await fetchMenus(restaurant._id);
+  const menus = await fetchMenus(restaurant._id, { status: true });
 
   return (
     <div className="bg-content2 md:pt-8">
