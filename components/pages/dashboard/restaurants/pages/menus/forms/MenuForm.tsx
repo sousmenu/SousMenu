@@ -140,7 +140,7 @@ export function MenuForm({
         color="primary"
         className="w-full md:w-min self-end"
       >
-        Crea menu
+        {isEditMode ? "Modifica menu" : "Crea menu"}
       </Button>
     </form>
   );
