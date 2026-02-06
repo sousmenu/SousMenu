@@ -15,7 +15,7 @@ export type Price = {
 };
 
 export type Dish = {
-  _id: string | ObjectId;
+  _id: string;
   name: string;
   ingredients: string[];
   prices: Price[];
@@ -37,16 +37,18 @@ export type Drink = {
   type: "drink";
 };
 
+export type Product = Dish | Drink | Service | Extra;
+
 export type Menu = {
   _id: string;
   name: string;
-  dishes: string[];
+  products: string[];
   status: boolean;
   restaurantId: string | ObjectId;
 };
 
-export type MenuDetailed = Menu & {
-  dishes: Dish[];
+export type MenuDetailed = Omit<Menu, "products"> & {
+  products: Product[];
   ingredients: Ingredient[];
 };
 

@@ -1,5 +1,5 @@
 import { getDatabase } from "@/lib/mongodb";
-import { Dish, Category } from "@/utils/types";
+import { Dish } from "@/utils/types";
 import { ObjectId } from "mongodb";
 
 export async function fetchDishes(restaurantId: string): Promise<Dish[]> {

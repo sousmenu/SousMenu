@@ -15,8 +15,8 @@ export default async function MenuEdit({ params }: MenuEditProps) {
   const user = await canAccessRestaurant(restaurantId);
   if (!user) redirect("/login");
 
-  const [dishCategories, dishes, menu] = await Promise.all([
-    fetchCategories(restaurantId, "dish"),
+  const [categories, dishes, menu] = await Promise.all([
+    fetchCategories(restaurantId),
     fetchDishes(restaurantId),
     fetchMenuById(menuId, restaurantId),
   ]);
@@ -30,8 +30,8 @@ export default async function MenuEdit({ params }: MenuEditProps) {
         Modifica menu
       </p>
       <MenuForm
-        dishCategories={dishCategories}
-        dishes={dishes}
+        categories={categories}
+        products={dishes}
         initialData={menu}
         restaurantId={restaurantId}
       />

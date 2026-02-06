@@ -17,12 +17,8 @@ import Link from "next/link";
 import { useDisclosure } from "@heroui/modal";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import {
-  createDishCategoriesMap,
-  createDrinkCategoriesMap,
-  createIngredientsMap,
-} from "@/utils/helpers";
 import DeleteDrinkModal from "../modals/DeleteDrinkModal";
+import { createCategoriesMap } from "@/utils/helpers";
 
 interface DrinksTableProps {
   drinks: Drink[];
@@ -37,7 +33,7 @@ export default function DrinksTable({
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [selectedDrink, setSelectedDrink] = useState<Drink | null>(null);
 
-  const drinkCategoriesMap = createDrinkCategoriesMap(drinkCategories);
+  const drinkCategoriesMap = createCategoriesMap(drinkCategories);
 
   const handleDeleteClick = (drink: Drink) => {
     setSelectedDrink(drink);

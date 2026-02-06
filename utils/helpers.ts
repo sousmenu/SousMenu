@@ -1,4 +1,4 @@
-import { Dish, Category, Ingredient } from "./types";
+import { Category, Ingredient, Product } from "./types";
 
 export function createIngredientsMap(ingredients: Ingredient[]) {
   const ingredientsMap: Record<string, Ingredient> = {};
@@ -9,40 +9,20 @@ export function createIngredientsMap(ingredients: Ingredient[]) {
   return ingredientsMap;
 }
 
-export function createDishesMap(dishes: Dish[]) {
-  const dishesMap: Record<string, Dish> = {};
-  dishes.forEach((dish) => {
-    dishesMap[dish._id] = dish;
+export function createProductsMap(products: Product[]) {
+  const productsMap: Record<string, Product> = {};
+  products.forEach((product) => {
+    productsMap[product._id] = product;
   });
 
-  return dishesMap;
+  return productsMap;
 }
 
-export function createDishCategoriesMap(dishCategories: Category[]) {
-  const dishCategoriesMap: Record<string, Category> = {};
-  dishCategories.forEach((dishCategory) => {
-    dishCategoriesMap[dishCategory._id] = dishCategory;
+export function createCategoriesMap(categories: Category[]) {
+  const categoriesMap: Record<string, Category> = {};
+  categories.forEach((category) => {
+    categoriesMap[category._id] = category;
   });
 
-  return dishCategoriesMap;
-}
-
-export function createIngredientCategoriesMap(
-  ingredientCategories: Category[],
-) {
-  const ingredientCategoriesMap: Record<string, Category> = {};
-  ingredientCategories.forEach((ingredientCategory) => {
-    ingredientCategoriesMap[ingredientCategory._id] = ingredientCategory;
-  });
-
-  return ingredientCategoriesMap;
-}
-
-export function createDrinkCategoriesMap(drinkCategories: Category[]) {
-  const drinkCategoriesMap: Record<string, Category> = {};
-  drinkCategories.forEach((drinkCategory) => {
-    drinkCategoriesMap[drinkCategory._id] = drinkCategory;
-  });
-
-  return drinkCategoriesMap;
+  return categoriesMap;
 }

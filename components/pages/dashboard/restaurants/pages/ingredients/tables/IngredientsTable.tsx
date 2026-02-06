@@ -19,7 +19,7 @@ import Link from "next/link";
 import StatusChip from "@/components/UI/chips/StatusChip";
 import StatusCircle from "@/components/UI/chips/StatusCircle";
 import { usePathname } from "next/navigation";
-import { createIngredientCategoriesMap } from "@/utils/helpers";
+import { createCategoriesMap } from "@/utils/helpers";
 
 interface IngredientsTableProps {
   ingredients: Ingredient[];
@@ -35,8 +35,7 @@ export default function IngredientsTable({
   const [selectedIngredient, setSelectedIngredient] =
     useState<Ingredient | null>(null);
 
-  const ingredientCategoriesMap =
-    createIngredientCategoriesMap(ingredientCategories);
+  const ingredientCategoriesMap = createCategoriesMap(ingredientCategories);
 
   const handleDeleteClick = (ingredient: Ingredient) => {
     setSelectedIngredient(ingredient);

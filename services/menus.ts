@@ -94,19 +94,5 @@ export async function fetchMenuDetailed(menuId: string, restaurantId: string) {
 
   if (!menu) return null;
 
-  return {
-    ...menu,
-    _id: menu._id.toString(),
-    restaurantId: menu.restaurantId.toString(),
-    dishes: menu.dishes.map((dish: any) => ({
-      ...dish,
-      _id: dish._id.toString(),
-      restaurantId: dish.restaurantId.toString(),
-      ingredients: dish.ingredients.map((ing: any) => ({
-        ...ing,
-        _id: ing._id.toString(),
-        restaurantId: ing.restaurantId.toString(),
-      })),
-    })),
-  } as MenuDetailed;
+  return null;
 }

@@ -4,7 +4,7 @@ import { ObjectId } from "mongodb";
 
 export async function fetchCategories(
   restaurantId: string,
-  type: "dish" | "drink" | "ingredient",
+  type?: "dish" | "drink" | "ingredient",
 ): Promise<Category[]> {
   if (!ObjectId.isValid(restaurantId)) return [];
 
@@ -13,7 +13,7 @@ export async function fetchCategories(
     .collection<Category>("categories")
     .find({
       restaurantId: new ObjectId(restaurantId),
-      type: type,
+      ...(type && { type }), // Add type only if type is defined
     })
     .toArray();
 

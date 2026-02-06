@@ -18,7 +18,7 @@ import DeleteMenuModal from "../modals/DeleteMenuModal";
 import { useDisclosure } from "@heroui/modal";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { createDishesMap } from "@/utils/helpers";
+import { createProductsMap } from "@/utils/helpers";
 
 interface MenusTableProps {
   menus: Menu[];
@@ -30,7 +30,7 @@ export default function MenusTable({ menus, dishes }: MenusTableProps) {
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [selectedMenu, setSelectedMenu] = useState<Menu | null>(null);
 
-  const dishesMap = createDishesMap(dishes);
+  const dishesMap = createProductsMap(dishes);
 
   const handleDeleteClick = (menu: Menu) => {
     setSelectedMenu(menu);
@@ -56,8 +56,8 @@ export default function MenusTable({ menus, dishes }: MenusTableProps) {
                 </div>
               </TableCell>
               <TableCell className="hidden md:table-cell">
-                {menu.dishes
-                  .map((dish) => dishesMap[dish]?.name || "[N.D]")
+                {menu.products
+                  .map((product) => dishesMap[product]?.name || "[N.D]")
                   .join(", ")}
               </TableCell>
               <TableCell className="hidden md:table-cell">

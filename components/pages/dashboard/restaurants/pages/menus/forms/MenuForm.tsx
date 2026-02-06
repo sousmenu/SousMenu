@@ -13,19 +13,19 @@ import { Check, X } from "lucide-react";
 type FormValues = {
   name: string;
   status: boolean;
-  dishes: string[];
+  products: string[];
 };
 
 interface MenuFormProps {
-  dishCategories: Category[];
-  dishes: Dish[];
+  categories: Category[];
+  products: Dish[];
   initialData?: Menu;
   restaurantId: string;
 }
 
 export function MenuForm({
-  dishCategories,
-  dishes,
+  categories,
+  products,
   initialData,
   restaurantId,
 }: MenuFormProps) {
@@ -36,7 +36,7 @@ export function MenuForm({
     defaultValues: {
       name: initialData?.name ?? "",
       status: initialData?.status ?? true,
-      dishes: initialData?.dishes,
+      products: initialData?.products,
     },
   });
 
@@ -123,13 +123,13 @@ export function MenuForm({
         />
       </div>
       <Controller
-        name="dishes"
+        name="products"
         control={control}
         defaultValue={[]}
         render={({ field }) => (
           <DishesSelector
-            dishes={dishes}
-            dishCategories={dishCategories}
+            dishes={products}
+            dishCategories={categories}
             value={field.value}
             onChange={field.onChange}
           />
