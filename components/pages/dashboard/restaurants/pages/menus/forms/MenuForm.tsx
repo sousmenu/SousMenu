@@ -3,8 +3,8 @@
 import { useForm, Controller } from "react-hook-form";
 import { Button } from "@heroui/button";
 import { Input } from "@heroui/input";
-import { DishesSelector } from "./DishesSelector";
-import { Dish, Category, Menu } from "@/utils/types";
+import { ProductsSelector } from "./ProductsSelector";
+import { Category, Menu, Product } from "@/utils/types";
 import { useRouter } from "next/navigation";
 import { createMenu, updateMenu } from "@/actions/menus";
 import { Switch } from "@heroui/switch";
@@ -18,7 +18,7 @@ type FormValues = {
 
 interface MenuFormProps {
   categories: Category[];
-  products: Dish[];
+  products: Product[];
   initialData?: Menu;
   restaurantId: string;
 }
@@ -52,6 +52,7 @@ export function MenuForm({
       console.error("Errore durante il salvataggio", error);
     }
   }
+
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
@@ -127,9 +128,9 @@ export function MenuForm({
         control={control}
         defaultValue={[]}
         render={({ field }) => (
-          <DishesSelector
-            dishes={products}
-            dishCategories={categories}
+          <ProductsSelector
+            products={products}
+            categories={categories}
             value={field.value}
             onChange={field.onChange}
           />

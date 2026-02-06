@@ -2,7 +2,7 @@
 
 import StatusChip from "@/components/UI/chips/StatusChip";
 import StatusCircle from "@/components/UI/chips/StatusCircle";
-import { Dish, Menu } from "@/utils/types";
+import { Menu, Product } from "@/utils/types";
 import { Button } from "@heroui/button";
 import {
   Table,
@@ -22,15 +22,15 @@ import { createProductsMap } from "@/utils/helpers";
 
 interface MenusTableProps {
   menus: Menu[];
-  dishes: Dish[];
+  products: Product[];
 }
 
-export default function MenusTable({ menus, dishes }: MenusTableProps) {
+export default function MenusTable({ menus, products }: MenusTableProps) {
   const pathname = usePathname();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [selectedMenu, setSelectedMenu] = useState<Menu | null>(null);
 
-  const dishesMap = createProductsMap(dishes);
+  const productsMap = createProductsMap(products);
 
   const handleDeleteClick = (menu: Menu) => {
     setSelectedMenu(menu);
@@ -57,7 +57,7 @@ export default function MenusTable({ menus, dishes }: MenusTableProps) {
               </TableCell>
               <TableCell className="hidden md:table-cell">
                 {menu.products
-                  .map((product) => dishesMap[product]?.name || "[N.D]")
+                  .map((product) => productsMap[product]?.name || "[N.D]")
                   .join(", ")}
               </TableCell>
               <TableCell className="hidden md:table-cell">

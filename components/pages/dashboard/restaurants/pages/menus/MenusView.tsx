@@ -5,16 +5,16 @@ import { Button } from "@heroui/button";
 import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { Dish, Menu } from "@/utils/types";
+import { Menu, Product } from "@/utils/types";
 import MenusTable from "./tables/MenusTable";
 import { usePathname } from "next/navigation";
 
 interface MenusViewProps {
   menus: Menu[];
-  dishes: Dish[];
+  products: Product[];
 }
 
-export default function MenusView({ menus, dishes }: MenusViewProps) {
+export default function MenusView({ menus, products }: MenusViewProps) {
   const pathname = usePathname();
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -40,7 +40,7 @@ export default function MenusView({ menus, dishes }: MenusViewProps) {
           <Plus />
         </Button>
       </div>
-      <MenusTable menus={filteredMenus} dishes={dishes} />
+      <MenusTable menus={filteredMenus} products={products} />
     </>
   );
 }

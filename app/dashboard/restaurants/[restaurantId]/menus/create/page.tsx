@@ -15,9 +15,9 @@ export default async function MenusCreate({ params }: MenusCreateProps) {
   const user = await canAccessRestaurant(restaurantId);
   if (!user) redirect("/login");
 
-  const [categories, dishes] = await Promise.all([
+  const [categories, products] = await Promise.all([
     fetchCategories(restaurantId),
-    fetchDishes(restaurantId),
+    fetchProducts(restaurantId),
   ]);
 
   return (
@@ -25,7 +25,7 @@ export default async function MenusCreate({ params }: MenusCreateProps) {
       <p className="text-foreground font-bold text-lg md:text-xl">Nuovo Menu</p>
       <MenuForm
         categories={categories}
-        products={dishes}
+        products={products}
         restaurantId={restaurantId}
       />
     </div>

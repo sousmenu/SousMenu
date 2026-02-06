@@ -1,8 +1,8 @@
 import { MenuForm } from "@/components/pages/dashboard/restaurants/pages/menus/forms/MenuForm";
 import { canAccessRestaurant } from "@/services/auth";
 import { fetchCategories } from "@/services/categories";
-import { fetchDishes } from "@/services/dishes";
 import { fetchMenuById } from "@/services/menus";
+import { fetchProducts } from "@/services/products";
 import { notFound, redirect } from "next/navigation";
 
 interface MenuEditProps {
@@ -15,9 +15,9 @@ export default async function MenuEdit({ params }: MenuEditProps) {
   const user = await canAccessRestaurant(restaurantId);
   if (!user) redirect("/login");
 
-  const [categories, dishes, menu] = await Promise.all([
+  const [categories, products, menu] = await Promise.all([
     fetchCategories(restaurantId),
-    fetchDishes(restaurantId),
+    fetchProducts(restaurantId),
     fetchMenuById(menuId, restaurantId),
   ]);
   if (!menu) {
@@ -31,7 +31,7 @@ export default async function MenuEdit({ params }: MenuEditProps) {
       </p>
       <MenuForm
         categories={categories}
-        products={dishes}
+        products={products}
         initialData={menu}
         restaurantId={restaurantId}
       />

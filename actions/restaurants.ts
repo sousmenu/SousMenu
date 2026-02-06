@@ -29,7 +29,7 @@ async function generateUniqueSlug(db: any, name: string) {
 export async function createRestaurants(
   restaurant: Omit<
     Restaurant,
-    "_id" | "allowedUsers" | "createdAt" | "updatedAt"
+    "_id" | "allowedUsers" | "createdAt" | "updatedAt" | "slug"
   >,
 ) {
   try {
