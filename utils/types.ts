@@ -26,6 +26,8 @@ export type Dish = {
   status: boolean;
   restaurantId: string | ObjectId;
   type: "dish";
+  createdAt: Date;
+  updatedAt?: Date;
 };
 
 export type Drink = {

@@ -1,44 +1,33 @@
 import { getDatabase } from "@/lib/mongodb";
-import { Dish } from "@/utils/types";
 import { ObjectId } from "mongodb";
+import { Dish } from "@/utils/types";
+import { DishDocument } from "@/types/documents";
+import { mapDishDocumentToModel } from "@/utils/mappers";
 
 export async function fetchDishes(restaurantId: string): Promise<Dish[]> {
   if (!ObjectId.isValid(restaurantId)) return [];
 
   const db = await getDatabase();
-  const dishes = await db
-    .collection<Dish>("products")
-    .find({
-      restaurantId: new ObjectId(restaurantId),
-      type: "dish",
-    })
+  const docs = await db
+    .collection<DishDocument>("products")
+    .find({ restaurantId: new ObjectId(restaurantId), type: "dish" })
     .toArray();
 
-  return dishes.map((doc: Dish) => ({
-    ...doc,
-    _id: doc._id.toString(),
-    restaurantId: doc.restaurantId.toString(),
-  }));
+  return docs.map(mapDishDocumentToModel);
 }
 
 export async function fetchDishById(
   id: string,
   restaurantId: string,
 ): Promise<Dish | null> {
-  if (!ObjectId.isValid(restaurantId)) return null;
+  if (!ObjectId.isValid(id) || !ObjectId.isValid(restaurantId)) return null;
 
   const db = await getDatabase();
-  const doc = await db.collection("products").findOne({
+  const doc = await db.collection<DishDocument>("products").findOne({
     _id: new ObjectId(id),
     restaurantId: new ObjectId(restaurantId),
     type: "dish",
   });
 
-  if (!doc) return null;
-
-  return {
-    ...doc,
-    _id: doc._id.toString(),
-    restaurantId: doc.restaurantId.toString(),
-  } as Dish;
+  return doc ? mapDishDocumentToModel(doc) : null;
 }
