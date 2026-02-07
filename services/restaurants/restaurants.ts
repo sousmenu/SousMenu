@@ -1,7 +1,9 @@
 import { getDatabase } from "@/lib/mongodb";
-import { Restaurant } from "@/utils/types";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
+import { RestaurantDocument } from "@/types/documents";
+import { mapRestaurantDocumentToModel } from "@/utils/mappers";
+import { Restaurant } from "@/utils/types";
 
 export async function fetchRestaurants(): Promise<Restaurant[]> {
   const session = await auth.api.getSession({
@@ -13,15 +15,12 @@ export async function fetchRestaurants(): Promise<Restaurant[]> {
   const db = await getDatabase();
   const isAdmin = session.user.role === "admin";
 
-  const restaurants = await db
-    .collection<Restaurant>("restaurants")
+  const docs = await db
+    .collection<RestaurantDocument>("restaurants")
     .find(!isAdmin ? { allowedUsers: session.user.id } : {})
     .toArray();
 
-  return restaurants.map((doc: any) => ({
-    ...doc,
-    _id: doc._id.toString(),
-  }));
+  return docs.map(mapRestaurantDocumentToModel);
 }
 
 export async function fetchRestaurantBySlug(
@@ -29,11 +28,11 @@ export async function fetchRestaurantBySlug(
 ): Promise<Restaurant | null> {
   const db = await getDatabase();
 
-  const restaurant = await db
-    .collection<Restaurant>("restaurants")
-    .findOne({ slug: slug });
+  const doc = await db
+    .collection<RestaurantDocument>("restaurants")
+    .findOne({ slug });
 
-  if (!restaurant) return null;
+  if (!doc) return null;
 
-  return { ...restaurant, _id: restaurant._id.toString() };
+  return mapRestaurantDocumentToModel(doc);
 }

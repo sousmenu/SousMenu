@@ -3,8 +3,8 @@
 import { useForm, Controller } from "react-hook-form";
 import { Button } from "@heroui/button";
 import { Input, Textarea } from "@heroui/input";
-import { createRestaurants } from "@/actions/restaurants/restaurants";
 import { useState } from "react";
+import { createRestaurant } from "@/actions/restaurants/restaurants";
 
 type FormValues = {
   name: string;
@@ -23,7 +23,7 @@ export function CreateRestaurantForm({ onClose }: CreateRestaurantFormProps) {
   async function onSubmit(data: FormValues) {
     setIsLoading(true);
     try {
-      const result = await createRestaurants(data);
+      const result = await createRestaurant(data);
       if (result.success) {
         onClose();
       }

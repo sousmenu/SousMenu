@@ -1,5 +1,16 @@
 import { ObjectId } from "mongodb";
 
+export type RestaurantDocument = {
+  _id?: ObjectId;
+  name: string;
+  description: string;
+  slug: string;
+  address: string;
+  allowedUsers: string[];
+  createdAt: Date;
+  updatedAt?: Date;
+};
+
 export type MenuDocument = {
   _id?: ObjectId;
   name: string;
