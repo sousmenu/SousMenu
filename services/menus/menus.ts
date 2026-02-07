@@ -1,7 +1,10 @@
 import { getDatabase } from "@/lib/mongodb";
-import { MenuDocument } from "@/types/documents";
-import { mapMenuDocumentToModel } from "@/utils/mappers";
-import { Menu } from "@/types/models";
+import { MenuDocument, ProductDocument } from "@/types/documents";
+import { Menu, MenuDetailed } from "@/types/models";
+import {
+  mapMenuDetailedDocumentToModel,
+  mapMenuDocumentToModel,
+} from "@/utils/mappers";
 import { Filter, ObjectId } from "mongodb";
 
 export async function fetchMenus(
@@ -40,6 +43,37 @@ export async function fetchMenuById(
   return mapMenuDocumentToModel(doc);
 }
 
-export async function fetchMenuDetailed(menuId: string, restaurantId: string) {
-  return null;
+export async function fetchMenuDetailed(
+  menuId: string,
+  restaurantId: string,
+): Promise<MenuDetailed | null> {
+  if (!ObjectId.isValid(menuId) || !ObjectId.isValid(restaurantId)) return null;
+
+  const db = await getDatabase();
+
+  const [menu] = await db
+    .collection<MenuDocument>("menus")
+    .aggregate<MenuDocument & { products: ProductDocument[] }>([
+      {
+        $match: {
+          _id: new ObjectId(menuId),
+          restaurantId: new ObjectId(restaurantId),
+        },
+      },
+      {
+        $lookup: {
+          from: "products",
+          let: { productIds: "$products" },
+          pipeline: [{ $match: { $expr: { $in: ["$_id", "$$productIds"] } } }],
+          as: "products",
+        },
+      },
+    ])
+    .toArray();
+
+  if (!menu) return null;
+
+  const productDocs = menu.products as ProductDocument[];
+
+  return mapMenuDetailedDocumentToModel(menu, productDocs);
 }

@@ -19,7 +19,7 @@ export default async function RestaurantMenu({ params }: RestaurantMenuProps) {
 
   return (
     <div className="bg-content2 md:pt-8">
-      <MenuView restaurant={restaurant} menu={menu} />
+      <MenuView menu={menu} />
     </div>
   );
 }

@@ -9,8 +9,6 @@ export type Restaurant = {
   updatedAt?: Date;
 };
 
-export type Product = Dish | Drink | Service | Extra;
-
 export type Menu = {
   _id: string;
   name: string;
@@ -21,10 +19,16 @@ export type Menu = {
   updatedAt?: Date;
 };
 
+export type MenuDetailed = Omit<Menu, "products"> & {
+  products: Product[];
+};
+
 export type Price = {
   label: string;
   value: number;
 };
+
+export type Product = Dish | Drink | Service | Extra;
 
 export type Dish = {
   _id: string;
@@ -97,9 +101,4 @@ export type Category = {
   type: CategoryType;
   createdAt: Date;
   updatedAt?: Date;
-};
-
-export type MenuDetailed = Omit<Menu, "products"> & {
-  products: Product[];
-  ingredients: Ingredient[];
 };
