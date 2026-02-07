@@ -1,5 +1,6 @@
 import {
   CategoryDocument,
+  DrinkDocument,
   ExtraDocument,
   IngredientDocument,
   MenuDocument,
@@ -9,6 +10,7 @@ import {
 import {
   Category,
   CategoryType,
+  Drink,
   Extra,
   Ingredient,
   Menu,
@@ -87,6 +89,57 @@ export function mapMenuModelToUpdate(
     name: menu.name,
     products: menu.products.map((p) => new ObjectId(p)),
     status: menu.status,
+    updatedAt: new Date(),
+  };
+}
+
+export function mapDrinkDocumentToModel(doc: DrinkDocument): Drink {
+  return {
+    _id: doc._id.toString(),
+    restaurantId: doc.restaurantId.toString(),
+    name: doc.name,
+    prices: doc.prices.map((p) => ({ label: p.label, value: p.value })),
+    category: doc.category,
+    description: doc.description,
+    status: doc.status,
+    type: doc.type,
+    createdAt: doc.createdAt,
+    updatedAt: doc.updatedAt,
+  };
+}
+
+export function mapDrinkModelToDocument(
+  drink: Omit<Drink, "_id" | "restaurantId" | "type">,
+  restaurantId: string,
+): DrinkDocument {
+  return {
+    _id: new ObjectId(),
+    restaurantId: new ObjectId(restaurantId),
+    name: drink.name,
+    prices: drink.prices.map((p) => ({
+      label: p.label,
+      value: Number(p.value),
+    })),
+    category: drink.category,
+    description: drink.description,
+    status: drink.status,
+    type: "drink",
+    createdAt: new Date(),
+  };
+}
+
+export function mapDrinkModelToUpdate(
+  drink: Omit<Drink, "_id" | "restaurantId" | "type">,
+): Partial<DrinkDocument> {
+  return {
+    name: drink.name,
+    prices: drink.prices.map((p) => ({
+      label: p.label,
+      value: Number(p.value),
+    })),
+    category: drink.category,
+    description: drink.description,
+    status: drink.status,
     updatedAt: new Date(),
   };
 }

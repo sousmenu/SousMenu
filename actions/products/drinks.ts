@@ -5,34 +5,29 @@ import { ObjectId } from "mongodb";
 import { revalidatePath } from "next/cache";
 import { ensureRestaurantAccess } from "@/services/auth/auth";
 import { Drink } from "@/utils/types";
+import { DrinkDocument } from "@/types/documents";
+import {
+  mapDrinkModelToDocument,
+  mapDrinkModelToUpdate,
+} from "@/utils/mappers";
 
 export async function createDrink(
   drink: Omit<Drink, "_id" | "restaurantId" | "type">,
   restaurantId: string,
 ) {
   try {
-    const user = await ensureRestaurantAccess(restaurantId);
+    await ensureRestaurantAccess(restaurantId);
 
     const db = await getDatabase();
-    await db.collection("products").insertOne({
-      ...drink,
-      prices: drink.prices.map((price) => ({
-        label: price.label,
-        value: Number(price.value),
-      })),
-      restaurantId: new ObjectId(restaurantId),
-      createdAt: new Date(),
-      type: "drink",
-    });
+    const document = mapDrinkModelToDocument(drink, restaurantId);
+
+    await db.collection<DrinkDocument>("products").insertOne(document);
 
     revalidatePath(`/dashboard/restaurants/${restaurantId}/drinks`);
     return { success: true };
   } catch (error: any) {
-    console.error("Create error:", error);
-    return {
-      success: false,
-      error: error.message,
-    };
+    console.error("Create drink error:", error);
+    return { success: false, error: error.message };
   }
 }
 
@@ -42,35 +37,27 @@ export async function updateDrink(
   restaurantId: string,
 ) {
   try {
-    const user = await ensureRestaurantAccess(restaurantId);
+    await ensureRestaurantAccess(restaurantId);
+
+    if (!ObjectId.isValid(id)) return { success: false, error: "Invalid id" };
 
     const db = await getDatabase();
-    await db.collection("products").updateOne(
+    const update = mapDrinkModelToUpdate(drink);
+
+    await db.collection<DrinkDocument>("products").updateOne(
       {
         _id: new ObjectId(id),
         restaurantId: new ObjectId(restaurantId),
         type: "drink",
       },
-      {
-        $set: {
-          ...drink,
-          prices: drink.prices.map((price) => ({
-            label: price.label,
-            value: Number(price.value),
-          })),
-          updatedAt: new Date(),
-        },
-      },
+      { $set: update },
     );
 
     revalidatePath(`/dashboard/restaurants/${restaurantId}/drinks`);
     return { success: true };
   } catch (error: any) {
-    console.error("Update error:", error);
-    return {
-      success: false,
-      error: error.message,
-    };
+    console.error("Update drink error:", error);
+    return { success: false, error: error.message };
   }
 }
 
@@ -78,8 +65,10 @@ export async function deleteDrink(id: string, restaurantId: string) {
   try {
     await ensureRestaurantAccess(restaurantId);
 
+    if (!ObjectId.isValid(id)) return { success: false, error: "Invalid id" };
+
     const db = await getDatabase();
-    await db.collection("products").deleteOne({
+    await db.collection<DrinkDocument>("products").deleteOne({
       _id: new ObjectId(id),
       restaurantId: new ObjectId(restaurantId),
       type: "drink",
@@ -88,10 +77,7 @@ export async function deleteDrink(id: string, restaurantId: string) {
     revalidatePath(`/dashboard/restaurants/${restaurantId}/drinks`);
     return { success: true };
   } catch (error: any) {
-    console.error("Delete error:", error);
-    return {
-      success: false,
-      error: error.message,
-    };
+    console.error("Delete drink error:", error);
+    return { success: false, error: error.message };
   }
 }
