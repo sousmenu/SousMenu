@@ -1,4 +1,4 @@
-import { Restaurant } from "@/utils/types";
+import { Restaurant } from "@/types/models";
 import { Avatar } from "@heroui/avatar";
 
 interface RestaurantInfoProps {

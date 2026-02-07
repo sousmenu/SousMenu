@@ -1,4 +1,4 @@
-import { Dish, Category, Product, Drink, Extra, Service } from "@/utils/types";
+import { Dish, Category, Product, Drink, Extra, Service } from "@/types/models";
 
 type ProductsSelectorProps = {
   categories: Category[];

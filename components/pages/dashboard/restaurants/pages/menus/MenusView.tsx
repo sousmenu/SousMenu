@@ -5,7 +5,7 @@ import { Button } from "@heroui/button";
 import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { Menu, Product } from "@/utils/types";
+import { Menu, Product } from "@/types/models";
 import MenusTable from "./tables/MenusTable";
 import { usePathname } from "next/navigation";
 

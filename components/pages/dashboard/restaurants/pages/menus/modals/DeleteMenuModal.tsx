@@ -1,5 +1,5 @@
 import { deleteMenu } from "@/actions/menus/menus";
-import { Menu } from "@/utils/types";
+import { Menu } from "@/types/models";
 import { Modal, ModalBody, ModalContent, ModalFooter } from "@heroui/modal";
 import { Button } from "@heroui/button";
 import { useState } from "react";

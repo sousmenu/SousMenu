@@ -6,7 +6,7 @@ import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
 import { RestaurantDocument } from "@/types/documents";
 import { slugify } from "@/utils/helpers";
-import { Restaurant } from "@/utils/types";
+import { Restaurant } from "@/types/models";
 import { mapRestaurantModelToDocument } from "@/utils/mappers";
 
 async function generateUniqueSlug(db: any, name: string) {

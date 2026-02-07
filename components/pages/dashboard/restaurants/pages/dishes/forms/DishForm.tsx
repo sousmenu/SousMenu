@@ -7,7 +7,7 @@ import { Select, SelectItem } from "@heroui/select";
 import { NumberInput } from "@heroui/number-input";
 import { Switch } from "@heroui/switch";
 import { IngredientsSelector } from "./IngredientsSelector";
-import { Dish, Category, Ingredient, Price } from "@/utils/types";
+import { Dish, Category, Ingredient, Price } from "@/types/models";
 import { useRouter } from "next/navigation";
 import { Check, Trash2, X } from "lucide-react";
 import { createDish, updateDish } from "@/actions/products/dishes";

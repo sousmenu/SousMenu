@@ -1,7 +1,7 @@
 import { getDatabase } from "@/lib/mongodb";
 import { MenuDocument } from "@/types/documents";
 import { mapMenuDocumentToModel } from "@/utils/mappers";
-import { Menu } from "@/utils/types";
+import { Menu } from "@/types/models";
 import { Filter, ObjectId } from "mongodb";
 
 export async function fetchMenus(

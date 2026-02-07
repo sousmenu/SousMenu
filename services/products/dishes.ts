@@ -1,6 +1,6 @@
 import { getDatabase } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
-import { Dish } from "@/utils/types";
+import { Dish } from "@/types/models";
 import { DishDocument } from "@/types/documents";
 import { mapDishDocumentToModel } from "@/utils/mappers";
 

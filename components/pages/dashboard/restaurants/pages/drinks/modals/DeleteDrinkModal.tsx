@@ -1,4 +1,4 @@
-import { Drink } from "@/utils/types";
+import { Drink } from "@/types/models";
 import { Modal, ModalBody, ModalContent, ModalFooter } from "@heroui/modal";
 import { Button } from "@heroui/button";
 import { useState } from "react";

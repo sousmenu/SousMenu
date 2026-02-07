@@ -2,7 +2,7 @@
 
 import StatusChip from "@/components/UI/chips/StatusChip";
 import StatusCircle from "@/components/UI/chips/StatusCircle";
-import { Dish, Category, Ingredient, Drink } from "@/utils/types";
+import { Dish, Category, Ingredient, Drink } from "@/types/models";
 import { Button } from "@heroui/button";
 import {
   Table,

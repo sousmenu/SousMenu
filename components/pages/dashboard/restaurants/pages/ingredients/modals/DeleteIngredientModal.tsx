@@ -1,5 +1,5 @@
 import { deleteIngredient } from "@/actions/ingredients/ingredients";
-import { Ingredient } from "@/utils/types";
+import { Ingredient } from "@/types/models";
 import { Modal, ModalBody, ModalContent, ModalFooter } from "@heroui/modal";
 import { Button } from "@heroui/button";
 import { useState } from "react";

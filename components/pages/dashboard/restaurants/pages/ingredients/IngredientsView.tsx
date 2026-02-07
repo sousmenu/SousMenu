@@ -6,7 +6,7 @@ import { Plus } from "lucide-react";
 import Link from "next/link";
 import IngredientsTable from "./tables/IngredientsTable";
 import { useState } from "react";
-import { Category, Ingredient } from "@/utils/types";
+import { Category, Ingredient } from "@/types/models";
 import { usePathname } from "next/navigation";
 
 interface IngredientsViewProps {

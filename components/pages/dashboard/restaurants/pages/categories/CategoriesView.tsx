@@ -1,6 +1,6 @@
 "use client";
 
-import { Category } from "@/utils/types";
+import { Category } from "@/types/models";
 import { Tab, Tabs } from "@heroui/tabs";
 import { Apple, Beer, Utensils } from "lucide-react";
 import CategoriesTab from "./tabs/CategoriesTab";

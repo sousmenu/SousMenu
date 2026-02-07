@@ -1,4 +1,4 @@
-import { Category } from "@/utils/types";
+import { Category } from "@/types/models";
 import { Modal, ModalBody, ModalContent, ModalFooter } from "@heroui/modal";
 import { Button } from "@heroui/button";
 import { useState } from "react";

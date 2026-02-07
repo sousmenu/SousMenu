@@ -1,4 +1,4 @@
-import { MenuDetailed, Restaurant } from "@/utils/types";
+import { MenuDetailed, Restaurant } from "@/types/models";
 import Header from "../../Header";
 
 interface MenuViewProps {

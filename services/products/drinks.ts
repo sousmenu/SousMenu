@@ -1,6 +1,6 @@
 import { getDatabase } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
-import { Drink } from "@/utils/types";
+import { Drink } from "@/types/models";
 import { DrinkDocument } from "@/types/documents";
 import { mapDrinkDocumentToModel } from "@/utils/mappers";
 

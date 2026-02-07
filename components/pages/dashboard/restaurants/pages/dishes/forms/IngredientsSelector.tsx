@@ -1,4 +1,4 @@
-import { Category, Ingredient } from "@/utils/types";
+import { Category, Ingredient } from "@/types/models";
 
 type IngredientsSelectorProps = {
   ingredientCategories: Category[];

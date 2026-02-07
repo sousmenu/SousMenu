@@ -1,10 +1,20 @@
-import { ObjectId } from "mongodb";
-
-export type Ingredient = {
+export type Restaurant = {
   _id: string;
   name: string;
-  category: string;
-  allergens: number[];
+  description: string;
+  slug: string;
+  address: string;
+  allowedUsers: string[];
+  createdAt: Date;
+  updatedAt?: Date;
+};
+
+export type Product = Dish | Drink | Service | Extra;
+
+export type Menu = {
+  _id: string;
+  name: string;
+  products: string[];
   status: boolean;
   restaurantId: string;
   createdAt: Date;
@@ -24,7 +34,7 @@ export type Dish = {
   category: string;
   description: string;
   status: boolean;
-  restaurantId: string | ObjectId;
+  restaurantId: string;
   type: "dish";
   createdAt: Date;
   updatedAt?: Date;
@@ -37,36 +47,20 @@ export type Drink = {
   category: string;
   description: string;
   status: boolean;
-  restaurantId: string | ObjectId;
+  restaurantId: string;
   type: "drink";
   createdAt: Date;
   updatedAt?: Date;
 };
 
-export type Product = Dish | Drink | Service | Extra;
-
-export type Menu = {
+export type Extra = {
   _id: string;
-  name: string;
-  products: string[];
-  status: boolean;
   restaurantId: string;
-  createdAt: Date;
-  updatedAt?: Date;
-};
-
-export type MenuDetailed = Omit<Menu, "products"> & {
-  products: Product[];
-  ingredients: Ingredient[];
-};
-
-export type Restaurant = {
-  _id: string;
   name: string;
-  description: string;
-  slug: string;
-  address: string;
-  allowedUsers: string[];
+  description?: string;
+  price: number;
+  status: boolean;
+  type: "extra";
   createdAt: Date;
   updatedAt?: Date;
 };
@@ -83,14 +77,13 @@ export type Service = {
   updatedAt?: Date;
 };
 
-export type Extra = {
+export type Ingredient = {
   _id: string;
-  restaurantId: string | ObjectId;
   name: string;
-  description?: string;
-  price: number;
+  category: string;
+  allergens: number[];
   status: boolean;
-  type: "extra";
+  restaurantId: string;
   createdAt: Date;
   updatedAt?: Date;
 };
@@ -104,4 +97,9 @@ export type Category = {
   type: CategoryType;
   createdAt: Date;
   updatedAt?: Date;
+};
+
+export type MenuDetailed = Omit<Menu, "products"> & {
+  products: Product[];
+  ingredients: Ingredient[];
 };

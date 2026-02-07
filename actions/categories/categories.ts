@@ -4,7 +4,7 @@ import { getDatabase } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
 import { revalidatePath } from "next/cache";
 import { ensureRestaurantAccess } from "@/services/auth/auth";
-import { Category, CategoryType } from "@/utils/types";
+import { Category, CategoryType } from "@/types/models";
 import { CategoryDocument } from "@/types/documents";
 import {
   mapCategoryModelToDocument,
@@ -12,7 +12,7 @@ import {
 } from "@/utils/mappers";
 
 export async function createCategory(
-  category: Omit<Category, "_id" | "restaurantId">,
+  category: Omit<Category, "_id" | "restaurantId" | "createdAt" | "updatedAt">,
   restaurantId: string,
   type: CategoryType,
 ) {
@@ -35,7 +35,10 @@ export async function createCategory(
 
 export async function updateCategory(
   id: string,
-  category: Omit<Category, "_id" | "restaurantId" | "type">,
+  category: Omit<
+    Category,
+    "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt"
+  >,
   restaurantId: string,
 ) {
   try {

@@ -1,6 +1,6 @@
 "use client";
 
-import { Restaurant } from "@/utils/types";
+import { Restaurant } from "@/types/models";
 import { addToast } from "@heroui/toast";
 import { Button } from "@heroui/button";
 import { Share } from "lucide-react";

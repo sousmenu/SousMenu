@@ -1,7 +1,7 @@
 "use client";
 
 import { ALLERGENS } from "@/utils/constants";
-import { Category, Ingredient } from "@/utils/types";
+import { Category, Ingredient } from "@/types/models";
 import { Button } from "@heroui/button";
 import {
   Table,

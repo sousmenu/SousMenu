@@ -5,6 +5,7 @@ import {
   ExtraDocument,
   IngredientDocument,
   MenuDocument,
+  ProductDocument,
   RestaurantDocument,
   ServiceDocument,
 } from "@/types/documents";
@@ -16,9 +17,10 @@ import {
   Extra,
   Ingredient,
   Menu,
+  Product,
   Restaurant,
   Service,
-} from "./types";
+} from "../types/models";
 import { ObjectId } from "mongodb";
 
 export function mapRestaurantDocumentToModel(
@@ -70,7 +72,7 @@ export function mapMenuDocumentToModel(doc: MenuDocument): Menu {
 }
 
 export function mapMenuModelToDocument(
-  menu: Omit<Menu, "_id" | "restaurantId">,
+  menu: Omit<Menu, "_id" | "restaurantId" | "createdAt" | "updatedAt">,
   restaurantId: string,
 ): Omit<MenuDocument, "_id"> {
   return {
@@ -83,7 +85,7 @@ export function mapMenuModelToDocument(
 }
 
 export function mapMenuModelToUpdate(
-  menu: Omit<Menu, "_id" | "restaurantId">,
+  menu: Omit<Menu, "_id" | "restaurantId" | "createdAt" | "updatedAt">,
 ): Pick<MenuDocument, "name" | "products" | "status"> & {
   updatedAt: Date;
 } {
@@ -91,6 +93,57 @@ export function mapMenuModelToUpdate(
     name: menu.name,
     products: menu.products.map((p) => new ObjectId(p)),
     status: menu.status,
+    updatedAt: new Date(),
+  };
+}
+
+export function mapProductDocumentToModel(doc: ProductDocument): Product {
+  const base = {
+    ...doc,
+    _id: doc._id.toString(),
+    restaurantId: doc.restaurantId.toString(),
+  };
+
+  switch (doc.type) {
+    case "dish":
+      return {
+        ...base,
+        ingredients: doc.ingredients?.map((id) => id.toString()) || [],
+      } as Dish;
+
+    case "drink":
+      return {
+        ...base,
+        prices: doc.prices || [],
+      } as Drink;
+
+    case "service":
+      return base as Service;
+
+    case "extra":
+      return base as Extra;
+
+    default:
+      throw new Error("Unknown product type");
+  }
+}
+
+export function mapProductModelToDocument(
+  product: Omit<Product, "_id" | "restaurantId">,
+  restaurantId: string,
+): ProductDocument {
+  return {
+    ...product,
+    restaurantId: new ObjectId(restaurantId),
+    createdAt: new Date(),
+  } as ProductDocument;
+}
+
+export function mapProductModelToUpdate(
+  product: Omit<Product, "_id" | "restaurantId">,
+) {
+  return {
+    ...product,
     updatedAt: new Date(),
   };
 }
@@ -112,7 +165,7 @@ export function mapDishDocumentToModel(doc: DishDocument): Dish {
 }
 
 export function mapDishModelToDocument(
-  dish: Omit<Dish, "_id" | "restaurantId" | "type">,
+  dish: Omit<Dish, "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt">,
   restaurantId: string,
 ): DishDocument {
   return {
@@ -133,7 +186,7 @@ export function mapDishModelToDocument(
 }
 
 export function mapDishModelToUpdate(
-  dish: Omit<Dish, "_id" | "restaurantId" | "type">,
+  dish: Omit<Dish, "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt">,
 ): Partial<DishDocument> {
   return {
     name: dish.name,
@@ -165,7 +218,10 @@ export function mapDrinkDocumentToModel(doc: DrinkDocument): Drink {
 }
 
 export function mapDrinkModelToDocument(
-  drink: Omit<Drink, "_id" | "restaurantId" | "type">,
+  drink: Omit<
+    Drink,
+    "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt"
+  >,
   restaurantId: string,
 ): DrinkDocument {
   return {
@@ -185,7 +241,10 @@ export function mapDrinkModelToDocument(
 }
 
 export function mapDrinkModelToUpdate(
-  drink: Omit<Drink, "_id" | "restaurantId" | "type">,
+  drink: Omit<
+    Drink,
+    "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt"
+  >,
 ): Partial<DrinkDocument> {
   return {
     name: drink.name,
@@ -215,7 +274,10 @@ export function mapExtraDocumentToModel(doc: ExtraDocument): Extra {
 }
 
 export function mapExtraModelToDocument(
-  extra: Omit<Extra, "_id" | "restaurantId" | "type">,
+  extra: Omit<
+    Extra,
+    "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt"
+  >,
   restaurantId: string,
 ): ExtraDocument {
   return {
@@ -231,7 +293,10 @@ export function mapExtraModelToDocument(
 }
 
 export function mapExtraModelToUpdate(
-  extra: Omit<Extra, "_id" | "restaurantId" | "type">,
+  extra: Omit<
+    Extra,
+    "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt"
+  >,
 ): Partial<ExtraDocument> {
   return {
     name: extra.name,
@@ -257,7 +322,10 @@ export function mapServiceDocumentToModel(doc: ServiceDocument): Service {
 }
 
 export function mapServiceModelToDocument(
-  service: Omit<Service, "_id" | "restaurantId" | "type">,
+  service: Omit<
+    Service,
+    "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt"
+  >,
   restaurantId: string,
 ): ServiceDocument {
   return {
@@ -273,7 +341,10 @@ export function mapServiceModelToDocument(
 }
 
 export function mapServiceModelToUpdate(
-  service: Omit<Service, "_id" | "restaurantId" | "type">,
+  service: Omit<
+    Service,
+    "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt"
+  >,
 ): Partial<ServiceDocument> {
   return {
     name: service.name,
@@ -300,7 +371,10 @@ export function mapIngredientDocumentToModel(
 }
 
 export function mapIngredientModelToDocument(
-  ingredient: Omit<Ingredient, "_id" | "restaurantId">,
+  ingredient: Omit<
+    Ingredient,
+    "_id" | "restaurantId" | "createdAt" | "updatedAt"
+  >,
   restaurantId: string,
 ): IngredientDocument {
   return {
@@ -314,7 +388,10 @@ export function mapIngredientModelToDocument(
 }
 
 export function mapIngredientModelToUpdate(
-  ingredient: Omit<Ingredient, "_id" | "restaurantId">,
+  ingredient: Omit<
+    Ingredient,
+    "_id" | "restaurantId" | "createdAt" | "updatedAt"
+  >,
 ): Partial<IngredientDocument> {
   return {
     name: ingredient.name,
@@ -338,7 +415,7 @@ export function mapCategoryDocumentToModel(doc: CategoryDocument): Category {
 }
 
 export function mapCategoryModelToDocument(
-  category: Omit<Category, "_id" | "restaurantId">,
+  category: Omit<Category, "_id" | "restaurantId" | "createdAt" | "updatedAt">,
   restaurantId: string,
   type: CategoryType,
 ): CategoryDocument {
@@ -353,7 +430,10 @@ export function mapCategoryModelToDocument(
 }
 
 export function mapCategoryModelToUpdate(
-  category: Omit<Category, "_id" | "restaurantId" | "type">,
+  category: Omit<
+    Category,
+    "_id" | "restaurantId" | "type" | "updatedAt" | "createdAt"
+  >,
 ): Partial<CategoryDocument> {
   return {
     name: category.name,

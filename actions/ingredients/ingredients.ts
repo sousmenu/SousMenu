@@ -5,14 +5,17 @@ import { ObjectId } from "mongodb";
 import { IngredientDocument } from "@/types/documents";
 import { revalidatePath } from "next/cache";
 import { ensureRestaurantAccess } from "@/services/auth/auth";
-import { Ingredient } from "@/utils/types";
+import { Ingredient } from "@/types/models";
 import {
   mapIngredientModelToDocument,
   mapIngredientModelToUpdate,
 } from "@/utils/mappers";
 
 export async function createIngredient(
-  ingredient: Omit<Ingredient, "_id" | "restaurantId">,
+  ingredient: Omit<
+    Ingredient,
+    "_id" | "restaurantId" | "createdAt" | "updatedAt"
+  >,
   restaurantId: string,
 ) {
   try {
@@ -39,7 +42,10 @@ export async function createIngredient(
 
 export async function updateIngredient(
   id: string,
-  ingredient: Omit<Ingredient, "_id" | "restaurantId">,
+  ingredient: Omit<
+    Ingredient,
+    "_id" | "restaurantId" | "createdAt" | "updatedAt"
+  >,
   restaurantId: string,
 ) {
   try {

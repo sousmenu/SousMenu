@@ -4,7 +4,7 @@ import { getDatabase } from "@/lib/mongodb";
 import { revalidatePath } from "next/cache";
 import { ObjectId } from "mongodb";
 import { ensureRestaurantAccess } from "@/services/auth/auth";
-import { Extra } from "@/utils/types";
+import { Extra } from "@/types/models";
 import { ExtraDocument } from "@/types/documents";
 import {
   mapExtraModelToDocument,
@@ -12,7 +12,7 @@ import {
 } from "@/utils/mappers";
 
 export async function createExtra(
-  extra: Omit<Extra, "_id" | "restaurantId" | "type">,
+  extra: Omit<Extra, "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt">,
   restaurantId: string,
 ) {
   try {
@@ -33,7 +33,7 @@ export async function createExtra(
 
 export async function updateExtra(
   id: string,
-  extra: Omit<Extra, "_id" | "restaurantId" | "type">,
+  extra: Omit<Extra, "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt">,
   restaurantId: string,
 ) {
   try {

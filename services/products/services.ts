@@ -1,6 +1,6 @@
 import { getDatabase } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
-import { Service } from "@/utils/types";
+import { Service } from "@/types/models";
 import { ServiceDocument } from "@/types/documents";
 import { mapServiceDocumentToModel } from "@/utils/mappers";
 

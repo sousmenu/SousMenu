@@ -1,6 +1,6 @@
 import { getDatabase } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
-import { Category } from "@/utils/types";
+import { Category } from "@/types/models";
 import { CategoryDocument } from "@/types/documents";
 import { mapCategoryDocumentToModel } from "@/utils/mappers";
 

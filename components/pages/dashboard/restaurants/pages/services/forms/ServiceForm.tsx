@@ -9,7 +9,7 @@ import { Switch } from "@heroui/switch";
 import { useRouter } from "next/navigation";
 import { Check, X } from "lucide-react";
 import { createService, updateService } from "@/actions/products/services";
-import { Service } from "@/utils/types";
+import { Service } from "@/types/models";
 
 type FormValues = {
   name: string;

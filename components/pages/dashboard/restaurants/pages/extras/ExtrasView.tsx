@@ -5,7 +5,7 @@ import { Button } from "@heroui/button";
 import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { Extra } from "@/utils/types";
+import { Extra } from "@/types/models";
 import { usePathname } from "next/navigation";
 import ExtrasTable from "./tables/ExtrasTable";
 

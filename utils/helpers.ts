@@ -1,4 +1,4 @@
-import { Category, Ingredient, Product } from "./types";
+import { Category, Ingredient, Product } from "../types/models";
 
 export function createIngredientsMap(ingredients: Ingredient[]) {
   const ingredientsMap: Record<string, Ingredient> = {};

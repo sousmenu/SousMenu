@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu } from "@/utils/types";
+import { Menu } from "@/types/models";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 

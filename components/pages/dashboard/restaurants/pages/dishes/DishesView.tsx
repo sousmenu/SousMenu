@@ -5,7 +5,7 @@ import { Button } from "@heroui/button";
 import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { Dish, Category, Ingredient } from "@/utils/types";
+import { Dish, Category, Ingredient } from "@/types/models";
 import DishesTable from "./tables/DishesTable";
 import { usePathname } from "next/navigation";
 

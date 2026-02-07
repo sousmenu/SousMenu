@@ -1,7 +1,7 @@
 import { getDatabase } from "@/lib/mongodb";
 import { IngredientDocument } from "@/types/documents";
 import { mapIngredientDocumentToModel } from "@/utils/mappers";
-import { Ingredient } from "@/utils/types";
+import { Ingredient } from "@/types/models";
 import { ObjectId } from "mongodb";
 
 export async function fetchIngredients(

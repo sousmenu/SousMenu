@@ -4,7 +4,7 @@ import { getDatabase } from "@/lib/mongodb";
 import { revalidatePath } from "next/cache";
 import { ObjectId } from "mongodb";
 import { ensureRestaurantAccess } from "@/services/auth/auth";
-import { Service } from "@/utils/types";
+import { Service } from "@/types/models";
 import { ServiceDocument } from "@/types/documents";
 import {
   mapServiceModelToDocument,
@@ -12,7 +12,10 @@ import {
 } from "@/utils/mappers";
 
 export async function createService(
-  service: Omit<Service, "_id" | "restaurantId" | "type">,
+  service: Omit<
+    Service,
+    "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt"
+  >,
   restaurantId: string,
 ) {
   try {
@@ -34,7 +37,10 @@ export async function createService(
 
 export async function updateService(
   id: string,
-  service: Omit<Service, "_id" | "restaurantId" | "type">,
+  service: Omit<
+    Service,
+    "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt"
+  >,
   restaurantId: string,
 ) {
   try {

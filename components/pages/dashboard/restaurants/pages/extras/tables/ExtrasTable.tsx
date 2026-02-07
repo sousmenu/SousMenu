@@ -2,7 +2,7 @@
 
 import StatusChip from "@/components/UI/chips/StatusChip";
 import StatusCircle from "@/components/UI/chips/StatusCircle";
-import { Extra } from "@/utils/types";
+import { Extra } from "@/types/models";
 import { Button } from "@heroui/button";
 import {
   Table,

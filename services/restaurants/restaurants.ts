@@ -3,7 +3,7 @@ import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { RestaurantDocument } from "@/types/documents";
 import { mapRestaurantDocumentToModel } from "@/utils/mappers";
-import { Restaurant } from "@/utils/types";
+import { Restaurant } from "@/types/models";
 
 export async function fetchRestaurants(): Promise<Restaurant[]> {
   const session = await auth.api.getSession({

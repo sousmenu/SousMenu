@@ -4,7 +4,7 @@ import { getDatabase } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
 import { revalidatePath } from "next/cache";
 import { ensureRestaurantAccess } from "@/services/auth/auth";
-import { Drink } from "@/utils/types";
+import { Drink } from "@/types/models";
 import { DrinkDocument } from "@/types/documents";
 import {
   mapDrinkModelToDocument,
@@ -12,7 +12,7 @@ import {
 } from "@/utils/mappers";
 
 export async function createDrink(
-  drink: Omit<Drink, "_id" | "restaurantId" | "type">,
+  drink: Omit<Drink, "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt">,
   restaurantId: string,
 ) {
   try {
@@ -33,7 +33,7 @@ export async function createDrink(
 
 export async function updateDrink(
   id: string,
-  drink: Omit<Drink, "_id" | "restaurantId" | "type">,
+  drink: Omit<Drink, "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt">,
   restaurantId: string,
 ) {
   try {

@@ -1,4 +1,4 @@
-import { CategoryType, Price } from "@/utils/types";
+import { CategoryType, Price } from "@/types/models";
 import { ObjectId } from "mongodb";
 
 export type RestaurantDocument = {
@@ -20,6 +20,21 @@ export type MenuDocument = {
   restaurantId: ObjectId;
   createdAt: Date;
   updatedAt?: Date;
+};
+
+export type ProductDocument = {
+  _id: ObjectId;
+  restaurantId: ObjectId;
+  type: "dish" | "drink" | "service" | "extra";
+  name: string;
+  description?: string;
+  prices?: { label: string; value: number }[];
+  category?: string;
+  price?: number;
+  status: boolean;
+  createdAt: Date;
+  updatedAt?: Date;
+  ingredients?: ObjectId[];
 };
 
 export type DishDocument = {

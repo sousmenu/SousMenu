@@ -4,12 +4,12 @@ import { getDatabase } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
 import { revalidatePath } from "next/cache";
 import { ensureRestaurantAccess } from "@/services/auth/auth";
-import { Dish } from "@/utils/types";
+import { Dish } from "@/types/models";
 import { DishDocument } from "@/types/documents";
 import { mapDishModelToDocument, mapDishModelToUpdate } from "@/utils/mappers";
 
 export async function createDish(
-  dish: Omit<Dish, "_id" | "restaurantId" | "type">,
+  dish: Omit<Dish, "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt">,
   restaurantId: string,
 ) {
   try {
@@ -30,7 +30,7 @@ export async function createDish(
 
 export async function updateDish(
   id: string,
-  dish: Omit<Dish, "_id" | "restaurantId" | "type">,
+  dish: Omit<Dish, "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt">,
   restaurantId: string,
 ) {
   try {

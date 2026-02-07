@@ -1,6 +1,6 @@
 import { getDatabase } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
-import { Extra } from "@/utils/types";
+import { Extra } from "@/types/models";
 import { ExtraDocument } from "@/types/documents";
 import { mapExtraDocumentToModel } from "@/utils/mappers";
 

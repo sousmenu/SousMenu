@@ -6,7 +6,7 @@ import { Button } from "@heroui/button";
 import { Plus } from "lucide-react";
 import { useDisclosure } from "@heroui/react";
 import CreateRestaurantModal from "./modals/CreateRestaurantModal";
-import { Restaurant } from "@/utils/types";
+import { Restaurant } from "@/types/models";
 import RestaurantsGrid from "./RestaurantsGrid";
 
 interface RestaurantsViewProps {

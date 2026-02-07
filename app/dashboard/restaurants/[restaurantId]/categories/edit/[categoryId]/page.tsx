@@ -1,4 +1,4 @@
-import { CategoriesForm } from "@/components/pages/dashboard/restaurants/pages/categories/forms/CategoryForm";
+import { CategoryForm } from "@/components/pages/dashboard/restaurants/pages/categories/forms/CategoryForm";
 import { canAccessRestaurant } from "@/services/auth/auth";
 import { fetchCategoryById } from "@/services/categories/categories";
 import { notFound, redirect } from "next/navigation";
@@ -34,7 +34,7 @@ export default async function CategoryEdit({
       <p className="text-foreground font-bold text-lg md:text-xl">
         Modifica categoria
       </p>
-      <CategoriesForm
+      <CategoryForm
         initialData={category}
         restaurantId={restaurantId}
         type={currentType}

@@ -4,7 +4,7 @@ import { useForm, Controller } from "react-hook-form";
 import { Button } from "@heroui/button";
 import { Input, Textarea } from "@heroui/input";
 import { useRouter } from "next/navigation";
-import { Category, CategoryType } from "@/utils/types";
+import { Category, CategoryType } from "@/types/models";
 import {
   createCategory,
   updateCategory,

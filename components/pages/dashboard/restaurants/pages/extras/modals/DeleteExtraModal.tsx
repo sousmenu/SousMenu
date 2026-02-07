@@ -1,4 +1,4 @@
-import { Extra } from "@/utils/types";
+import { Extra } from "@/types/models";
 import { Modal, ModalBody, ModalContent, ModalFooter } from "@heroui/modal";
 import { Button } from "@heroui/button";
 import { useState } from "react";

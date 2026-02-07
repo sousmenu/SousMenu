@@ -1,4 +1,4 @@
-import { Menu, Restaurant } from "@/utils/types";
+import { Menu, Restaurant } from "@/types/models";
 import Header from "./Header";
 import RestaurantInfo from "./RestaurantInfo";
 import MenusList from "./MenusList";
