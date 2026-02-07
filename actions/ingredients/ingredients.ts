@@ -2,32 +2,38 @@
 
 import { getDatabase } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
-import { Ingredient } from "@/utils/types";
+import { IngredientDocument } from "@/types/documents";
 import { revalidatePath } from "next/cache";
 import { ensureRestaurantAccess } from "@/services/auth/auth";
+import { Ingredient } from "@/utils/types";
+import {
+  mapIngredientModelToDocument,
+  mapIngredientModelToUpdate,
+} from "@/utils/mappers";
 
 export async function createIngredient(
   ingredient: Omit<Ingredient, "_id" | "restaurantId">,
   restaurantId: string,
 ) {
   try {
-    const user = await ensureRestaurantAccess(restaurantId);
+    await ensureRestaurantAccess(restaurantId);
 
     const db = await getDatabase();
-    await db.collection("ingredients").insertOne({
-      ...ingredient,
-      restaurantId: new ObjectId(restaurantId),
-      createdAt: new Date(),
-    });
+
+    const ingredientDocument = mapIngredientModelToDocument(
+      ingredient,
+      restaurantId,
+    );
+
+    await db
+      .collection<IngredientDocument>("ingredients")
+      .insertOne(ingredientDocument);
 
     revalidatePath(`/dashboard/restaurants/${restaurantId}/ingredients`);
     return { success: true };
   } catch (error: any) {
     console.error("Create error:", error);
-    return {
-      success: false,
-      error: error.message,
-    };
+    return { success: false, error: error.message };
   }
 }
 
@@ -37,30 +43,29 @@ export async function updateIngredient(
   restaurantId: string,
 ) {
   try {
-    const user = await ensureRestaurantAccess(restaurantId);
+    await ensureRestaurantAccess(restaurantId);
+
+    if (!ObjectId.isValid(id)) {
+      return { success: false, error: "Invalid id" };
+    }
 
     const db = await getDatabase();
-    await db.collection("ingredients").updateOne(
+
+    const update = mapIngredientModelToUpdate(ingredient);
+
+    await db.collection<IngredientDocument>("ingredients").updateOne(
       {
         _id: new ObjectId(id),
         restaurantId: new ObjectId(restaurantId),
       },
-      {
-        $set: {
-          ...ingredient,
-          updatedAt: new Date(),
-        },
-      },
+      { $set: update },
     );
 
     revalidatePath(`/dashboard/restaurants/${restaurantId}/ingredients`);
     return { success: true };
   } catch (error: any) {
     console.error("Update error:", error);
-    return {
-      success: false,
-      error: error.message,
-    };
+    return { success: false, error: error.message };
   }
 }
 
@@ -68,11 +73,18 @@ export async function deleteIngredient(id: string, restaurantId: string) {
   try {
     await ensureRestaurantAccess(restaurantId);
 
+    if (!ObjectId.isValid(id)) {
+      return { success: false, error: "Invalid id" };
+    }
+
     const db = await getDatabase();
-    await db.collection("ingredients").deleteOne({
-      _id: new ObjectId(id),
-      restaurantId: new ObjectId(restaurantId),
-    });
+
+    const result = await db
+      .collection<IngredientDocument>("ingredients")
+      .deleteOne({
+        _id: new ObjectId(id),
+        restaurantId: new ObjectId(restaurantId),
+      });
 
     revalidatePath(`/dashboard/restaurants/${restaurantId}/ingredients`);
     return { success: true };

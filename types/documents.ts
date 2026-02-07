@@ -9,3 +9,14 @@ export type MenuDocument = {
   createdAt: Date;
   updatedAt?: Date;
 };
+
+export type IngredientDocument = {
+  _id?: ObjectId;
+  name: string;
+  category: ObjectId;
+  allergens: number[];
+  status: boolean;
+  restaurantId: ObjectId;
+  createdAt: Date;
+  updatedAt?: Date;
+};

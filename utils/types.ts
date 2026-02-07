@@ -6,7 +6,7 @@ export type Ingredient = {
   category: string;
   allergens: number[];
   status: boolean;
-  restaurantId: string | ObjectId;
+  restaurantId: string;
 };
 
 export type Price = {
