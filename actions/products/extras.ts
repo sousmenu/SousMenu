@@ -1,35 +1,33 @@
 "use server";
 
 import { getDatabase } from "@/lib/mongodb";
-import { ObjectId } from "mongodb";
-import { Extra } from "@/utils/types";
 import { revalidatePath } from "next/cache";
+import { ObjectId } from "mongodb";
 import { ensureRestaurantAccess } from "@/services/auth/auth";
+import { Extra } from "@/utils/types";
+import { ExtraDocument } from "@/types/documents";
+import {
+  mapExtraModelToDocument,
+  mapExtraModelToUpdate,
+} from "@/utils/mappers";
 
 export async function createExtra(
   extra: Omit<Extra, "_id" | "restaurantId" | "type">,
   restaurantId: string,
 ) {
   try {
-    const user = await ensureRestaurantAccess(restaurantId);
+    await ensureRestaurantAccess(restaurantId);
 
     const db = await getDatabase();
-    await db.collection("products").insertOne({
-      ...extra,
-      price: Number(extra.price),
-      restaurantId: new ObjectId(restaurantId),
-      createdAt: new Date(),
-      type: "extra",
-    });
+    const document = mapExtraModelToDocument(extra, restaurantId);
+
+    await db.collection<ExtraDocument>("products").insertOne(document);
 
     revalidatePath(`/dashboard/restaurants/${restaurantId}/extras`);
     return { success: true };
   } catch (error: any) {
-    console.error("Create error:", error);
-    return {
-      success: false,
-      error: error.message,
-    };
+    console.error("Create extra error:", error);
+    return { success: false, error: error.message };
   }
 }
 
@@ -39,32 +37,29 @@ export async function updateExtra(
   restaurantId: string,
 ) {
   try {
-    const user = await ensureRestaurantAccess(restaurantId);
+    await ensureRestaurantAccess(restaurantId);
+
+    if (!ObjectId.isValid(id)) {
+      return { success: false, error: "Invalid extra id" };
+    }
 
     const db = await getDatabase();
-    await db.collection("products").updateOne(
+    const update = mapExtraModelToUpdate(extra);
+
+    await db.collection<ExtraDocument>("products").updateOne(
       {
         _id: new ObjectId(id),
         restaurantId: new ObjectId(restaurantId),
         type: "extra",
       },
-      {
-        $set: {
-          ...extra,
-          price: Number(extra.price),
-          updatedAt: new Date(),
-        },
-      },
+      { $set: update },
     );
 
     revalidatePath(`/dashboard/restaurants/${restaurantId}/extras`);
     return { success: true };
   } catch (error: any) {
-    console.error("Update error:", error);
-    return {
-      success: false,
-      error: error.message,
-    };
+    console.error("Update extra error:", error);
+    return { success: false, error: error.message };
   }
 }
 
@@ -72,8 +67,12 @@ export async function deleteExtra(id: string, restaurantId: string) {
   try {
     await ensureRestaurantAccess(restaurantId);
 
+    if (!ObjectId.isValid(id)) {
+      return { success: false, error: "Invalid extra id" };
+    }
+
     const db = await getDatabase();
-    await db.collection("products").deleteOne({
+    await db.collection<ExtraDocument>("products").deleteOne({
       _id: new ObjectId(id),
       restaurantId: new ObjectId(restaurantId),
       type: "extra",
@@ -82,10 +81,7 @@ export async function deleteExtra(id: string, restaurantId: string) {
     revalidatePath(`/dashboard/restaurants/${restaurantId}/extras`);
     return { success: true };
   } catch (error: any) {
-    console.error("Delete error:", error);
-    return {
-      success: false,
-      error: error.message,
-    };
+    console.error("Delete extra error:", error);
+    return { success: false, error: error.message };
   }
 }

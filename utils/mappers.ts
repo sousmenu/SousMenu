@@ -1,11 +1,20 @@
 import {
   CategoryDocument,
+  ExtraDocument,
   IngredientDocument,
   MenuDocument,
   RestaurantDocument,
   ServiceDocument,
 } from "@/types/documents";
-import { Category, CategoryType, Ingredient, Menu, Restaurant, Service } from "./types";
+import {
+  Category,
+  CategoryType,
+  Extra,
+  Ingredient,
+  Menu,
+  Restaurant,
+  Service,
+} from "./types";
 import { ObjectId } from "mongodb";
 
 export function mapRestaurantDocumentToModel(
@@ -51,6 +60,8 @@ export function mapMenuDocumentToModel(doc: MenuDocument): Menu {
     products: doc.products.map((p) => p.toString()),
     status: doc.status,
     restaurantId: doc.restaurantId.toString(),
+    createdAt: doc.createdAt,
+    updatedAt: doc.updatedAt,
   };
 }
 
@@ -80,6 +91,48 @@ export function mapMenuModelToUpdate(
   };
 }
 
+export function mapExtraDocumentToModel(doc: ExtraDocument): Extra {
+  return {
+    _id: doc._id.toString(),
+    restaurantId: doc.restaurantId.toString(),
+    name: doc.name,
+    description: doc.description,
+    price: doc.price,
+    status: doc.status,
+    type: doc.type,
+    createdAt: doc.createdAt,
+    updatedAt: doc.updatedAt,
+  };
+}
+
+export function mapExtraModelToDocument(
+  extra: Omit<Extra, "_id" | "restaurantId" | "type">,
+  restaurantId: string,
+): ExtraDocument {
+  return {
+    _id: new ObjectId(),
+    restaurantId: new ObjectId(restaurantId),
+    name: extra.name,
+    description: extra.description,
+    price: Number(extra.price),
+    status: extra.status,
+    type: "extra",
+    createdAt: new Date(),
+  };
+}
+
+export function mapExtraModelToUpdate(
+  extra: Omit<Extra, "_id" | "restaurantId" | "type">,
+): Partial<ExtraDocument> {
+  return {
+    name: extra.name,
+    description: extra.description,
+    price: Number(extra.price),
+    status: extra.status,
+    updatedAt: new Date(),
+  };
+}
+
 export function mapServiceDocumentToModel(doc: ServiceDocument): Service {
   return {
     _id: doc._id.toString(),
@@ -89,6 +142,8 @@ export function mapServiceDocumentToModel(doc: ServiceDocument): Service {
     price: doc.price,
     status: doc.status,
     type: doc.type,
+    createdAt: doc.createdAt,
+    updatedAt: doc.updatedAt,
   };
 }
 
@@ -130,6 +185,8 @@ export function mapIngredientDocumentToModel(
     allergens: doc.allergens,
     status: doc.status,
     restaurantId: doc.restaurantId.toString(),
+    createdAt: doc.createdAt,
+    updatedAt: doc.updatedAt,
   };
 }
 
@@ -166,6 +223,8 @@ export function mapCategoryDocumentToModel(doc: CategoryDocument): Category {
     name: doc.name,
     description: doc.description,
     type: doc.type,
+    createdAt: doc.createdAt,
+    updatedAt: doc.updatedAt,
   };
 }
 

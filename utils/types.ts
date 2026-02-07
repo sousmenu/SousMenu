@@ -87,6 +87,8 @@ export type Extra = {
   price: number;
   status: boolean;
   type: "extra";
+  createdAt: Date;
+  updatedAt?: Date;
 };
 
 export type CategoryType = "dish" | "drink" | "ingredient";
