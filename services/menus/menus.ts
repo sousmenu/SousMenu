@@ -1,98 +1,45 @@
 import { getDatabase } from "@/lib/mongodb";
-import { Dish, Ingredient, Menu, MenuDetailed } from "@/utils/types";
+import { MenuDocument } from "@/types/documents";
+import { mapMenuDocumentToModel } from "@/utils/mappers";
+import { Menu } from "@/utils/types";
 import { Filter, ObjectId } from "mongodb";
 
 export async function fetchMenus(
   restaurantId: string,
-  filter: Filter<Menu> = {},
+  filter: Filter<MenuDocument> = {},
 ): Promise<Menu[]> {
   if (!ObjectId.isValid(restaurantId)) return [];
 
   const db = await getDatabase();
   const menus = await db
-    .collection<Menu>("menus")
+    .collection<MenuDocument>("menus")
     .find({
       restaurantId: new ObjectId(restaurantId),
       ...filter,
     })
     .toArray();
 
-  return menus.map((doc: Menu) => ({
-    ...doc,
-    _id: doc._id.toString(),
-    restaurantId: doc.restaurantId.toString(),
-  }));
+  return menus.map((doc) => mapMenuDocumentToModel(doc));
 }
 
 export async function fetchMenuById(
   id: string,
   restaurantId: string,
 ): Promise<Menu | null> {
-  if (!ObjectId.isValid(restaurantId)) return null;
+  if (!ObjectId.isValid(id) || !ObjectId.isValid(restaurantId)) return null;
 
   const db = await getDatabase();
-  const doc = await db.collection("menus").findOne({
+
+  const doc = await db.collection<MenuDocument>("menus").findOne({
     _id: new ObjectId(id),
     restaurantId: new ObjectId(restaurantId),
   });
 
   if (!doc) return null;
 
-  return {
-    ...doc,
-    _id: doc._id.toString(),
-    restaurantId: doc.restaurantId.toString(),
-  } as Menu;
+  return mapMenuDocumentToModel(doc);
 }
 
 export async function fetchMenuDetailed(menuId: string, restaurantId: string) {
-  if (!ObjectId.isValid(menuId) || !ObjectId.isValid(restaurantId)) {
-    return null;
-  }
-
-  const db = await getDatabase();
-
-  const [menu] = await db
-    .collection("menus")
-    .aggregate([
-      {
-        $match: {
-          _id: new ObjectId(menuId),
-          restaurantId: new ObjectId(restaurantId),
-        },
-      },
-      {
-        $lookup: {
-          from: "products",
-          let: { productIds: "$dishes" },
-          pipeline: [
-            {
-              $match: {
-                $expr: { $in: ["$_id", "$$productIds"] },
-              },
-            },
-            {
-              $lookup: {
-                from: "ingredients",
-                let: { ingredientIds: "$ingredients" },
-                pipeline: [
-                  {
-                    $match: {
-                      $expr: { $in: ["$_id", "$$ingredientIds"] },
-                    },
-                  },
-                ],
-                as: "ingredients",
-              },
-            },
-          ],
-          as: "dishes",
-        },
-      },
-    ])
-    .toArray();
-
-  if (!menu) return null;
-
   return null;
 }

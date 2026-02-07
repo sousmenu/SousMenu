@@ -42,7 +42,7 @@ export default function MenusTable({ menus, products }: MenusTableProps) {
       <Table aria-label="Menus table">
         <TableHeader>
           <TableColumn>Nome</TableColumn>
-          <TableColumn className="hidden md:table-cell">Piatti</TableColumn>
+          <TableColumn className="hidden md:table-cell">Prodotti</TableColumn>
           <TableColumn className="hidden md:table-cell">Stato</TableColumn>
           <TableColumn align="end">Azioni</TableColumn>
         </TableHeader>

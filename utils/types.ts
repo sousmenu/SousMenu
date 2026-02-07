@@ -44,7 +44,7 @@ export type Menu = {
   name: string;
   products: string[];
   status: boolean;
-  restaurantId: string | ObjectId;
+  restaurantId: string;
 };
 
 export type MenuDetailed = Omit<Menu, "products"> & {

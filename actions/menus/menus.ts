@@ -2,6 +2,8 @@
 
 import { getDatabase } from "@/lib/mongodb";
 import { ensureRestaurantAccess } from "@/services/auth/auth";
+import { MenuDocument } from "@/types/documents";
+import { mapMenuModelToDocument, mapMenuModelToUpdate } from "@/utils/mappers";
 import { Menu } from "@/utils/types";
 import { ObjectId } from "mongodb";
 import { revalidatePath } from "next/cache";
@@ -11,14 +13,12 @@ export async function createMenu(
   restaurantId: string,
 ) {
   try {
-    const user = await ensureRestaurantAccess(restaurantId);
+    await ensureRestaurantAccess(restaurantId);
+
+    const menuDocument = mapMenuModelToDocument(menu, restaurantId);
 
     const db = await getDatabase();
-    await db.collection("menus").insertOne({
-      ...menu,
-      restaurantId: new ObjectId(restaurantId),
-      createdAt: new Date(),
-    });
+    await db.collection<MenuDocument>("menus").insertOne(menuDocument);
 
     revalidatePath(`/dashboard/restaurants/${restaurantId}/menus`);
     return { success: true };
@@ -37,16 +37,22 @@ export async function updateMenu(
   restaurantId: string,
 ) {
   try {
-    const user = await ensureRestaurantAccess(restaurantId);
+    await ensureRestaurantAccess(restaurantId);
+
+    if (!ObjectId.isValid(id) || !ObjectId.isValid(restaurantId)) {
+      return { success: false, error: "Invalid id" };
+    }
+
+    const update = mapMenuModelToUpdate(menu);
 
     const db = await getDatabase();
-    await db.collection("menus").updateOne(
-      { _id: new ObjectId(id), restaurantId: new ObjectId(restaurantId) },
+    await db.collection<MenuDocument>("menus").updateOne(
       {
-        $set: {
-          ...menu,
-          updatedAt: new Date(),
-        },
+        _id: new ObjectId(id),
+        restaurantId: new ObjectId(restaurantId),
+      },
+      {
+        $set: update,
       },
     );
 
@@ -65,8 +71,13 @@ export async function deleteMenu(id: string, restaurantId: string) {
   try {
     await ensureRestaurantAccess(restaurantId);
 
+    if (!ObjectId.isValid(id) || !ObjectId.isValid(restaurantId)) {
+      return { success: false, error: "Invalid id" };
+    }
+
     const db = await getDatabase();
-    await db.collection("menus").deleteOne({
+
+    const result = await db.collection<MenuDocument>("menus").deleteOne({
       _id: new ObjectId(id),
       restaurantId: new ObjectId(restaurantId),
     });
