@@ -1,35 +1,34 @@
 "use server";
 
 import { getDatabase } from "@/lib/mongodb";
-import { ObjectId } from "mongodb";
-import { Dish, Service } from "@/utils/types";
 import { revalidatePath } from "next/cache";
+import { ObjectId } from "mongodb";
 import { ensureRestaurantAccess } from "@/services/auth/auth";
+import { Service } from "@/utils/types";
+import { ServiceDocument } from "@/types/documents";
+import {
+  mapServiceModelToDocument,
+  mapServiceModelToUpdate,
+} from "@/utils/mappers";
 
 export async function createService(
   service: Omit<Service, "_id" | "restaurantId" | "type">,
   restaurantId: string,
 ) {
   try {
-    const user = await ensureRestaurantAccess(restaurantId);
+    await ensureRestaurantAccess(restaurantId);
 
     const db = await getDatabase();
-    await db.collection("products").insertOne({
-      ...service,
-      price: Number(service.price),
-      restaurantId: new ObjectId(restaurantId),
-      createdAt: new Date(),
-      type: "service",
-    });
+
+    const document = mapServiceModelToDocument(service, restaurantId);
+
+    await db.collection<ServiceDocument>("products").insertOne(document);
 
     revalidatePath(`/dashboard/restaurants/${restaurantId}/services`);
     return { success: true };
   } catch (error: any) {
-    console.error("Create error:", error);
-    return {
-      success: false,
-      error: error.message,
-    };
+    console.error("Create service error:", error);
+    return { success: false, error: error.message };
   }
 }
 
@@ -39,32 +38,30 @@ export async function updateService(
   restaurantId: string,
 ) {
   try {
-    const user = await ensureRestaurantAccess(restaurantId);
+    await ensureRestaurantAccess(restaurantId);
+
+    if (!ObjectId.isValid(id)) {
+      return { success: false, error: "Invalid service id" };
+    }
 
     const db = await getDatabase();
-    await db.collection("products").updateOne(
+
+    const update = mapServiceModelToUpdate(service);
+
+    await db.collection<ServiceDocument>("products").updateOne(
       {
         _id: new ObjectId(id),
         restaurantId: new ObjectId(restaurantId),
         type: "service",
       },
-      {
-        $set: {
-          ...service,
-          price: Number(service.price),
-          updatedAt: new Date(),
-        },
-      },
+      { $set: update },
     );
 
     revalidatePath(`/dashboard/restaurants/${restaurantId}/services`);
     return { success: true };
   } catch (error: any) {
-    console.error("Update error:", error);
-    return {
-      success: false,
-      error: error.message,
-    };
+    console.error("Update service error:", error);
+    return { success: false, error: error.message };
   }
 }
 
@@ -72,8 +69,13 @@ export async function deleteService(id: string, restaurantId: string) {
   try {
     await ensureRestaurantAccess(restaurantId);
 
+    if (!ObjectId.isValid(id)) {
+      return { success: false, error: "Invalid service id" };
+    }
+
     const db = await getDatabase();
-    await db.collection("products").deleteOne({
+
+    await db.collection<ServiceDocument>("products").deleteOne({
       _id: new ObjectId(id),
       restaurantId: new ObjectId(restaurantId),
       type: "service",
@@ -82,10 +84,7 @@ export async function deleteService(id: string, restaurantId: string) {
     revalidatePath(`/dashboard/restaurants/${restaurantId}/services`);
     return { success: true };
   } catch (error: any) {
-    console.error("Delete error:", error);
-    return {
-      success: false,
-      error: error.message,
-    };
+    console.error("Delete service error:", error);
+    return { success: false, error: error.message };
   }
 }

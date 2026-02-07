@@ -7,6 +7,8 @@ export type Ingredient = {
   allergens: number[];
   status: boolean;
   restaurantId: string;
+  createdAt: Date;
+  updatedAt?: Date;
 };
 
 export type Price = {
@@ -45,6 +47,8 @@ export type Menu = {
   products: string[];
   status: boolean;
   restaurantId: string;
+  createdAt: Date;
+  updatedAt?: Date;
 };
 
 export type MenuDetailed = Omit<Menu, "products"> & {
@@ -65,12 +69,14 @@ export type Restaurant = {
 
 export type Service = {
   _id: string;
-  restaurantId: string | ObjectId;
+  restaurantId: string;
   name: string;
   description?: string;
   price: number;
   status: boolean;
   type: "service";
+  createdAt: Date;
+  updatedAt?: Date;
 };
 
 export type Extra = {
@@ -90,4 +96,6 @@ export type Category = {
   name: string;
   description?: string;
   type: CategoryType;
+  createdAt: Date;
+  updatedAt?: Date;
 };

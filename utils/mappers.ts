@@ -3,8 +3,9 @@ import {
   IngredientDocument,
   MenuDocument,
   RestaurantDocument,
+  ServiceDocument,
 } from "@/types/documents";
-import { Category, CategoryType, Ingredient, Menu, Restaurant } from "./types";
+import { Category, CategoryType, Ingredient, Menu, Restaurant, Service } from "./types";
 import { ObjectId } from "mongodb";
 
 export function mapRestaurantDocumentToModel(
@@ -75,6 +76,46 @@ export function mapMenuModelToUpdate(
     name: menu.name,
     products: menu.products.map((p) => new ObjectId(p)),
     status: menu.status,
+    updatedAt: new Date(),
+  };
+}
+
+export function mapServiceDocumentToModel(doc: ServiceDocument): Service {
+  return {
+    _id: doc._id.toString(),
+    restaurantId: doc.restaurantId.toString(),
+    name: doc.name,
+    description: doc.description,
+    price: doc.price,
+    status: doc.status,
+    type: doc.type,
+  };
+}
+
+export function mapServiceModelToDocument(
+  service: Omit<Service, "_id" | "restaurantId" | "type">,
+  restaurantId: string,
+): ServiceDocument {
+  return {
+    _id: new ObjectId(),
+    restaurantId: new ObjectId(restaurantId),
+    name: service.name,
+    description: service.description,
+    price: Number(service.price),
+    status: service.status,
+    type: "service",
+    createdAt: new Date(),
+  };
+}
+
+export function mapServiceModelToUpdate(
+  service: Omit<Service, "_id" | "restaurantId" | "type">,
+): Partial<ServiceDocument> {
+  return {
+    name: service.name,
+    description: service.description,
+    price: Number(service.price),
+    status: service.status,
     updatedAt: new Date(),
   };
 }

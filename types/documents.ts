@@ -22,6 +22,18 @@ export type MenuDocument = {
   updatedAt?: Date;
 };
 
+export type ServiceDocument = {
+  _id: ObjectId;
+  restaurantId: ObjectId;
+  name: string;
+  description?: string;
+  price: number;
+  status: boolean;
+  type: "service";
+  createdAt: Date;
+  updatedAt?: Date;
+};
+
 export type IngredientDocument = {
   _id?: ObjectId;
   name: string;

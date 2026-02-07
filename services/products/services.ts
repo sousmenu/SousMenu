@@ -1,44 +1,38 @@
 import { getDatabase } from "@/lib/mongodb";
-import { Service } from "@/utils/types";
 import { ObjectId } from "mongodb";
+import { Service } from "@/utils/types";
+import { ServiceDocument } from "@/types/documents";
+import { mapServiceDocumentToModel } from "@/utils/mappers";
 
 export async function fetchServices(restaurantId: string): Promise<Service[]> {
   if (!ObjectId.isValid(restaurantId)) return [];
 
   const db = await getDatabase();
-  const services = await db
-    .collection<Service>("products")
+
+  const docs = await db
+    .collection<ServiceDocument>("products")
     .find({
       restaurantId: new ObjectId(restaurantId),
       type: "service",
     })
     .toArray();
 
-  return services.map((doc: Service) => ({
-    ...doc,
-    _id: doc._id.toString(),
-    restaurantId: doc.restaurantId.toString(),
-  }));
+  return docs.map(mapServiceDocumentToModel);
 }
 
 export async function fetchServiceById(
   id: string,
   restaurantId: string,
 ): Promise<Service | null> {
-  if (!ObjectId.isValid(restaurantId)) return null;
+  if (!ObjectId.isValid(id) || !ObjectId.isValid(restaurantId)) return null;
 
   const db = await getDatabase();
-  const service = await db.collection("products").findOne({
+
+  const doc = await db.collection<ServiceDocument>("products").findOne({
     _id: new ObjectId(id),
     restaurantId: new ObjectId(restaurantId),
     type: "service",
   });
 
-  if (!service) return null;
-
-  return {
-    ...service,
-    _id: service._id.toString(),
-    restaurantId: service.restaurantId.toString(),
-  } as Service;
+  return doc ? mapServiceDocumentToModel(doc) : null;
 }
