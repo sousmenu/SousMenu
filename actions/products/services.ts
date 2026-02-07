@@ -2,12 +2,12 @@
 
 import { getDatabase } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
-import { Extra } from "@/utils/types";
+import { Dish, Service } from "@/utils/types";
 import { revalidatePath } from "next/cache";
-import { ensureRestaurantAccess } from "@/services/auth";
+import { ensureRestaurantAccess } from "@/services/auth/auth";
 
-export async function createExtra(
-  extra: Omit<Extra, "_id" | "restaurantId" | "type">,
+export async function createService(
+  service: Omit<Service, "_id" | "restaurantId" | "type">,
   restaurantId: string,
 ) {
   try {
@@ -15,14 +15,14 @@ export async function createExtra(
 
     const db = await getDatabase();
     await db.collection("products").insertOne({
-      ...extra,
-      price: Number(extra.price),
+      ...service,
+      price: Number(service.price),
       restaurantId: new ObjectId(restaurantId),
       createdAt: new Date(),
-      type: "extra",
+      type: "service",
     });
 
-    revalidatePath(`/dashboard/restaurants/${restaurantId}/extras`);
+    revalidatePath(`/dashboard/restaurants/${restaurantId}/services`);
     return { success: true };
   } catch (error: any) {
     console.error("Create error:", error);
@@ -33,9 +33,9 @@ export async function createExtra(
   }
 }
 
-export async function updateExtra(
+export async function updateService(
   id: string,
-  extra: Omit<Extra, "_id" | "restaurantId" | "type">,
+  service: Omit<Service, "_id" | "restaurantId" | "type">,
   restaurantId: string,
 ) {
   try {
@@ -46,18 +46,18 @@ export async function updateExtra(
       {
         _id: new ObjectId(id),
         restaurantId: new ObjectId(restaurantId),
-        type: "extra",
+        type: "service",
       },
       {
         $set: {
-          ...extra,
-          price: Number(extra.price),
+          ...service,
+          price: Number(service.price),
           updatedAt: new Date(),
         },
       },
     );
 
-    revalidatePath(`/dashboard/restaurants/${restaurantId}/extras`);
+    revalidatePath(`/dashboard/restaurants/${restaurantId}/services`);
     return { success: true };
   } catch (error: any) {
     console.error("Update error:", error);
@@ -68,7 +68,7 @@ export async function updateExtra(
   }
 }
 
-export async function deleteExtra(id: string, restaurantId: string) {
+export async function deleteService(id: string, restaurantId: string) {
   try {
     await ensureRestaurantAccess(restaurantId);
 
@@ -76,10 +76,10 @@ export async function deleteExtra(id: string, restaurantId: string) {
     await db.collection("products").deleteOne({
       _id: new ObjectId(id),
       restaurantId: new ObjectId(restaurantId),
-      type: "extra",
+      type: "service",
     });
 
-    revalidatePath(`/dashboard/restaurants/${restaurantId}/extras`);
+    revalidatePath(`/dashboard/restaurants/${restaurantId}/services`);
     return { success: true };
   } catch (error: any) {
     console.error("Delete error:", error);

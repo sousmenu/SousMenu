@@ -1,6 +1,6 @@
 import { DrinkForm } from "@/components/pages/dashboard/restaurants/pages/drinks/forms/DrinkForm";
-import { canAccessRestaurant } from "@/services/auth";
-import { fetchCategories } from "@/services/categories";
+import { canAccessRestaurant } from "@/services/auth/auth";
+import { fetchCategories } from "@/services/categories/categories";
 import { redirect } from "next/navigation";
 
 interface DrinksCreateProps {

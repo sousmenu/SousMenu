@@ -3,7 +3,7 @@
 import { useForm, Controller } from "react-hook-form";
 import { Button } from "@heroui/button";
 import { Input, Textarea } from "@heroui/input";
-import { createRestaurants } from "@/actions/restaurants";
+import { createRestaurants } from "@/actions/restaurants/restaurants";
 import { useState } from "react";
 
 type FormValues = {

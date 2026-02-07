@@ -1,6 +1,6 @@
 import { IngredientForm } from "@/components/pages/dashboard/restaurants/pages/ingredients/forms/IngredientForm";
-import { canAccessRestaurant } from "@/services/auth";
-import { fetchCategories } from "@/services/categories";
+import { canAccessRestaurant } from "@/services/auth/auth";
+import { fetchCategories } from "@/services/categories/categories";
 import { redirect } from "next/navigation";
 
 interface IngredientsCreateProps {

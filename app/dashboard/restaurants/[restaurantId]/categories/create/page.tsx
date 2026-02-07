@@ -1,5 +1,5 @@
 import { CategoriesForm } from "@/components/pages/dashboard/restaurants/pages/categories/forms/CategoriesForm";
-import { canAccessRestaurant } from "@/services/auth";
+import { canAccessRestaurant } from "@/services/auth/auth";
 import { redirect } from "next/navigation";
 
 interface CategoriesCreateProps {

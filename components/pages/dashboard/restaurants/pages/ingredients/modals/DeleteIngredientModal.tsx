@@ -1,4 +1,4 @@
-import { deleteIngredient } from "@/actions/ingredients";
+import { deleteIngredient } from "@/actions/ingredients/ingredients";
 import { Ingredient } from "@/utils/types";
 import { Modal, ModalBody, ModalContent, ModalFooter } from "@heroui/modal";
 import { Button } from "@heroui/button";

@@ -1,4 +1,4 @@
-import { deleteMenu } from "@/actions/menus";
+import { deleteMenu } from "@/actions/menus/menus";
 import { Menu } from "@/utils/types";
 import { Modal, ModalBody, ModalContent, ModalFooter } from "@heroui/modal";
 import { Button } from "@heroui/button";

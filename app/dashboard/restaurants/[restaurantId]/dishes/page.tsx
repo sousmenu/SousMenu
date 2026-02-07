@@ -1,8 +1,8 @@
 import DishesView from "@/components/pages/dashboard/restaurants/pages/dishes/DishesView";
-import { canAccessRestaurant } from "@/services/auth";
-import { fetchCategories } from "@/services/categories";
-import { fetchDishes } from "@/services/dishes";
-import { fetchIngredients } from "@/services/ingredients";
+import { canAccessRestaurant } from "@/services/auth/auth";
+import { fetchCategories } from "@/services/categories/categories";
+import { fetchDishes } from "@/services/products/dishes";
+import { fetchIngredients } from "@/services/ingredients/ingredients";
 import { redirect } from "next/navigation";
 
 interface DishesProps {

@@ -8,7 +8,7 @@ import { Switch } from "@heroui/switch";
 import { useRouter } from "next/navigation";
 import { Check, X } from "lucide-react";
 import { Extra } from "@/utils/types";
-import { createExtra, updateExtra } from "@/actions/extras";
+import { createExtra, updateExtra } from "@/actions/products/extras";
 
 type FormValues = {
   name: string;

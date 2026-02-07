@@ -1,7 +1,7 @@
 import { IngredientForm } from "@/components/pages/dashboard/restaurants/pages/ingredients/forms/IngredientForm";
-import { canAccessRestaurant } from "@/services/auth";
-import { fetchCategories } from "@/services/categories";
-import { fetchIngredientById } from "@/services/ingredients";
+import { canAccessRestaurant } from "@/services/auth/auth";
+import { fetchCategories } from "@/services/categories/categories";
+import { fetchIngredientById } from "@/services/ingredients/ingredients";
 import { notFound, redirect } from "next/navigation";
 
 interface IngredientEditProps {

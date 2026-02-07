@@ -9,7 +9,7 @@ import { Switch } from "@heroui/switch";
 import { Category, Drink, Price } from "@/utils/types";
 import { useRouter } from "next/navigation";
 import { Check, Trash2, X } from "lucide-react";
-import { createDrink, updateDrink } from "@/actions/drinks";
+import { createDrink, updateDrink } from "@/actions/products/drinks";
 
 type FormValues = {
   name: string;

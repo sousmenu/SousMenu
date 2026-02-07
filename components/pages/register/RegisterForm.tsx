@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Button } from "@heroui/button";
 import { ArrowLeft, Eye, EyeClosed } from "lucide-react";
 import { useState, useTransition } from "react";
-import { signUp } from "@/actions/auth";
+import { signUp } from "@/actions/auth/auth";
 import { addToast } from "@heroui/react";
 
 type FormValues = {

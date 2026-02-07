@@ -3,7 +3,7 @@ import { Modal, ModalBody, ModalContent, ModalFooter } from "@heroui/modal";
 import { Button } from "@heroui/button";
 import { useState } from "react";
 import { useParams } from "next/navigation";
-import { deleteService } from "@/actions/services";
+import { deleteService } from "@/actions/products/services";
 
 interface DeleteServiceModalProps {
   isOpen: boolean;

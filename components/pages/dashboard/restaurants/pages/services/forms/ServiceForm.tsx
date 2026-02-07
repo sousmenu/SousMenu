@@ -8,7 +8,7 @@ import { NumberInput } from "@heroui/number-input";
 import { Switch } from "@heroui/switch";
 import { useRouter } from "next/navigation";
 import { Check, X } from "lucide-react";
-import { createService, updateService } from "@/actions/services";
+import { createService, updateService } from "@/actions/products/services";
 import { Service } from "@/utils/types";
 
 type FormValues = {

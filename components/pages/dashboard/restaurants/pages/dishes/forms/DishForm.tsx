@@ -10,7 +10,7 @@ import { IngredientsSelector } from "./IngredientsSelector";
 import { Dish, Category, Ingredient, Price } from "@/utils/types";
 import { useRouter } from "next/navigation";
 import { Check, Trash2, X } from "lucide-react";
-import { createDish, updateDish } from "@/actions/dishes";
+import { createDish, updateDish } from "@/actions/products/dishes";
 
 type FormValues = {
   name: string;

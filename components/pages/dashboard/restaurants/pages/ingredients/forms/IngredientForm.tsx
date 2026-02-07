@@ -7,7 +7,7 @@ import { Select, SelectItem } from "@heroui/select";
 import { Switch } from "@heroui/switch";
 import { Check, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { createIngredient, updateIngredient } from "@/actions/ingredients";
+import { createIngredient, updateIngredient } from "@/actions/ingredients/ingredients";
 import { Category, Ingredient } from "@/utils/types";
 import { AllergensSelector } from "./AllergensSelector";
 

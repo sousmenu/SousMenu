@@ -1,6 +1,6 @@
 import { ServiceForm } from "@/components/pages/dashboard/restaurants/pages/services/forms/ServiceForm";
-import { canAccessRestaurant } from "@/services/auth";
-import { fetchServiceById } from "@/services/services";
+import { canAccessRestaurant } from "@/services/auth/auth";
+import { fetchServiceById } from "@/services/products/services";
 import { notFound, redirect } from "next/navigation";
 
 interface ServiceEditProps {

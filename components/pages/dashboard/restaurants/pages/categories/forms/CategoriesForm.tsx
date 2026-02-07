@@ -5,7 +5,7 @@ import { Button } from "@heroui/button";
 import { Input, Textarea } from "@heroui/input";
 import { useRouter } from "next/navigation";
 import { Category } from "@/utils/types";
-import { createCategory, updateCategory } from "@/actions/categories";
+import { createCategory, updateCategory } from "@/actions/categories/categories";
 import { Select, SelectItem } from "@heroui/select";
 
 type FormValues = {

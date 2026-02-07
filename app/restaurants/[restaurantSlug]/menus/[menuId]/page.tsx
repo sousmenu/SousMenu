@@ -1,7 +1,7 @@
 import MenusView from "@/components/pages/restaurants/menus/MenusView";
 import MenuView from "@/components/pages/restaurants/menus/pages/menu/MenuView";
-import { fetchMenuById, fetchMenuDetailed, fetchMenus } from "@/services/menus";
-import { fetchRestaurantBySlug } from "@/services/restaurants";
+import { fetchMenuById, fetchMenuDetailed, fetchMenus } from "@/services/menus/menus";
+import { fetchRestaurantBySlug } from "@/services/restaurants/restaurants";
 import { redirect } from "next/navigation";
 
 interface RestaurantMenuProps {

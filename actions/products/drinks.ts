@@ -1,26 +1,31 @@
 "use server";
 
 import { getDatabase } from "@/lib/mongodb";
-import { ensureRestaurantAccess } from "@/services/auth";
-import { Menu } from "@/utils/types";
 import { ObjectId } from "mongodb";
 import { revalidatePath } from "next/cache";
+import { ensureRestaurantAccess } from "@/services/auth/auth";
+import { Drink } from "@/utils/types";
 
-export async function createMenu(
-  menu: Omit<Menu, "_id" | "restaurantId">,
+export async function createDrink(
+  drink: Omit<Drink, "_id" | "restaurantId" | "type">,
   restaurantId: string,
 ) {
   try {
     const user = await ensureRestaurantAccess(restaurantId);
 
     const db = await getDatabase();
-    await db.collection("menus").insertOne({
-      ...menu,
+    await db.collection("products").insertOne({
+      ...drink,
+      prices: drink.prices.map((price) => ({
+        label: price.label,
+        value: Number(price.value),
+      })),
       restaurantId: new ObjectId(restaurantId),
       createdAt: new Date(),
+      type: "drink",
     });
 
-    revalidatePath(`/dashboard/restaurants/${restaurantId}/menus`);
+    revalidatePath(`/dashboard/restaurants/${restaurantId}/drinks`);
     return { success: true };
   } catch (error: any) {
     console.error("Create error:", error);
@@ -31,26 +36,34 @@ export async function createMenu(
   }
 }
 
-export async function updateMenu(
+export async function updateDrink(
   id: string,
-  menu: Omit<Menu, "_id" | "restaurantId">,
+  drink: Omit<Drink, "_id" | "restaurantId" | "type">,
   restaurantId: string,
 ) {
   try {
     const user = await ensureRestaurantAccess(restaurantId);
 
     const db = await getDatabase();
-    await db.collection("menus").updateOne(
-      { _id: new ObjectId(id), restaurantId: new ObjectId(restaurantId) },
+    await db.collection("products").updateOne(
+      {
+        _id: new ObjectId(id),
+        restaurantId: new ObjectId(restaurantId),
+        type: "drink",
+      },
       {
         $set: {
-          ...menu,
+          ...drink,
+          prices: drink.prices.map((price) => ({
+            label: price.label,
+            value: Number(price.value),
+          })),
           updatedAt: new Date(),
         },
       },
     );
 
-    revalidatePath(`/dashboard/restaurants/${restaurantId}/menus`);
+    revalidatePath(`/dashboard/restaurants/${restaurantId}/drinks`);
     return { success: true };
   } catch (error: any) {
     console.error("Update error:", error);
@@ -61,17 +74,18 @@ export async function updateMenu(
   }
 }
 
-export async function deleteMenu(id: string, restaurantId: string) {
+export async function deleteDrink(id: string, restaurantId: string) {
   try {
     await ensureRestaurantAccess(restaurantId);
 
     const db = await getDatabase();
-    await db.collection("menus").deleteOne({
+    await db.collection("products").deleteOne({
       _id: new ObjectId(id),
       restaurantId: new ObjectId(restaurantId),
+      type: "drink",
     });
 
-    revalidatePath(`/dashboard/restaurants/${restaurantId}/menus`);
+    revalidatePath(`/dashboard/restaurants/${restaurantId}/drinks`);
     return { success: true };
   } catch (error: any) {
     console.error("Delete error:", error);

@@ -6,7 +6,7 @@ import { Input } from "@heroui/input";
 import { ProductsSelector } from "./ProductsSelector";
 import { Category, Menu, Product } from "@/utils/types";
 import { useRouter } from "next/navigation";
-import { createMenu, updateMenu } from "@/actions/menus";
+import { createMenu, updateMenu } from "@/actions/menus/menus";
 import { Switch } from "@heroui/switch";
 import { Check, X } from "lucide-react";
 

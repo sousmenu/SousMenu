@@ -1,8 +1,8 @@
 import { MenuForm } from "@/components/pages/dashboard/restaurants/pages/menus/forms/MenuForm";
-import { canAccessRestaurant } from "@/services/auth";
-import { fetchCategories } from "@/services/categories";
-import { fetchMenuById } from "@/services/menus";
-import { fetchProducts } from "@/services/products";
+import { canAccessRestaurant } from "@/services/auth/auth";
+import { fetchCategories } from "@/services/categories/categories";
+import { fetchMenuById } from "@/services/menus/menus";
+import { fetchProducts } from "@/services/products/products";
 import { notFound, redirect } from "next/navigation";
 
 interface MenuEditProps {

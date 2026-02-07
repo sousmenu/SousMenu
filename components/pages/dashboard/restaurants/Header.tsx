@@ -3,7 +3,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@heroui/popover";
 import { Button } from "@heroui/button";
 import Image from "next/image";
 import { LogOut } from "lucide-react";
-import { signOut } from "@/actions/auth";
+import { signOut } from "@/actions/auth/auth";
 import { User } from "better-auth";
 
 interface HeaderProps {

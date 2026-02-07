@@ -1,5 +1,5 @@
 import { ExtraForm } from "@/components/pages/dashboard/restaurants/pages/extras/forms/ExtraForm";
-import { canAccessRestaurant } from "@/services/auth";
+import { canAccessRestaurant } from "@/services/auth/auth";
 import { redirect } from "next/navigation";
 
 interface ExtraCreateProps {

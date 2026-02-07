@@ -1,6 +1,6 @@
 import { CategoriesForm } from "@/components/pages/dashboard/restaurants/pages/categories/forms/CategoriesForm";
-import { canAccessRestaurant } from "@/services/auth";
-import { fetchCategoryById } from "@/services/categories";
+import { canAccessRestaurant } from "@/services/auth/auth";
+import { fetchCategoryById } from "@/services/categories/categories";
 import { notFound, redirect } from "next/navigation";
 
 interface CategoryEditProps {

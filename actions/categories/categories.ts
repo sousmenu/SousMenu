@@ -2,27 +2,25 @@
 
 import { getDatabase } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
-import { Dish, Service } from "@/utils/types";
 import { revalidatePath } from "next/cache";
-import { ensureRestaurantAccess } from "@/services/auth";
+import { ensureRestaurantAccess } from "@/services/auth/auth";
+import { Category } from "@/utils/types";
 
-export async function createService(
-  service: Omit<Service, "_id" | "restaurantId" | "type">,
+export async function createCategory(
+  category: Omit<Category, "_id" | "restaurantId" | "type">,
   restaurantId: string,
 ) {
   try {
     const user = await ensureRestaurantAccess(restaurantId);
 
     const db = await getDatabase();
-    await db.collection("products").insertOne({
-      ...service,
-      price: Number(service.price),
+    await db.collection("categories").insertOne({
+      ...category,
       restaurantId: new ObjectId(restaurantId),
       createdAt: new Date(),
-      type: "service",
     });
 
-    revalidatePath(`/dashboard/restaurants/${restaurantId}/services`);
+    revalidatePath(`/dashboard/restaurants/${restaurantId}/categories`);
     return { success: true };
   } catch (error: any) {
     console.error("Create error:", error);
@@ -33,31 +31,29 @@ export async function createService(
   }
 }
 
-export async function updateService(
+export async function updateCategory(
   id: string,
-  service: Omit<Service, "_id" | "restaurantId" | "type">,
+  category: Omit<Category, "_id" | "restaurantId" | "type">,
   restaurantId: string,
 ) {
   try {
     const user = await ensureRestaurantAccess(restaurantId);
 
     const db = await getDatabase();
-    await db.collection("products").updateOne(
+    await db.collection("categories").updateOne(
       {
         _id: new ObjectId(id),
         restaurantId: new ObjectId(restaurantId),
-        type: "service",
       },
       {
         $set: {
-          ...service,
-          price: Number(service.price),
+          ...category,
           updatedAt: new Date(),
         },
       },
     );
 
-    revalidatePath(`/dashboard/restaurants/${restaurantId}/services`);
+    revalidatePath(`/dashboard/restaurants/${restaurantId}/categories`);
     return { success: true };
   } catch (error: any) {
     console.error("Update error:", error);
@@ -68,18 +64,22 @@ export async function updateService(
   }
 }
 
-export async function deleteService(id: string, restaurantId: string) {
+export async function deleteCategory(
+  id: string,
+  restaurantId: string,
+  type: "dish" | "drink" | "ingredient",
+) {
   try {
     await ensureRestaurantAccess(restaurantId);
 
     const db = await getDatabase();
-    await db.collection("products").deleteOne({
+    await db.collection("categories").deleteOne({
       _id: new ObjectId(id),
       restaurantId: new ObjectId(restaurantId),
-      type: "service",
+      type: type,
     });
 
-    revalidatePath(`/dashboard/restaurants/${restaurantId}/services`);
+    revalidatePath(`/dashboard/restaurants/${restaurantId}/categories`);
     return { success: true };
   } catch (error: any) {
     console.error("Delete error:", error);
