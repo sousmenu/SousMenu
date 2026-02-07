@@ -1,4 +1,4 @@
-import { CategoriesForm } from "@/components/pages/dashboard/restaurants/pages/categories/forms/CategoriesForm";
+import { CategoryForm } from "@/components/pages/dashboard/restaurants/pages/categories/forms/CategoryForm";
 import { canAccessRestaurant } from "@/services/auth/auth";
 import { redirect } from "next/navigation";
 
@@ -26,7 +26,7 @@ export default async function CategoriesCreate({
       <p className="text-foreground font-bold text-lg md:text-xl">
         Nuova categoria
       </p>
-      <CategoriesForm restaurantId={restaurantId} type={currentType} />
+      <CategoryForm restaurantId={restaurantId} type={currentType} />
     </div>
   );
 }

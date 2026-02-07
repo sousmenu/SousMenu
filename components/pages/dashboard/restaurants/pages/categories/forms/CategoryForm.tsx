@@ -4,27 +4,30 @@ import { useForm, Controller } from "react-hook-form";
 import { Button } from "@heroui/button";
 import { Input, Textarea } from "@heroui/input";
 import { useRouter } from "next/navigation";
-import { Category } from "@/utils/types";
-import { createCategory, updateCategory } from "@/actions/categories/categories";
+import { Category, CategoryType } from "@/utils/types";
+import {
+  createCategory,
+  updateCategory,
+} from "@/actions/categories/categories";
 import { Select, SelectItem } from "@heroui/select";
 
 type FormValues = {
   name: string;
-  type: string;
+  type: CategoryType;
   description?: string;
 };
 
-interface CategoriesFormProps {
+interface CategoryFormProps {
   initialData?: Category;
   restaurantId: string;
   type: "dish" | "drink" | "ingredient";
 }
 
-export function CategoriesForm({
+export function CategoryForm({
   initialData,
   restaurantId,
   type,
-}: CategoriesFormProps) {
+}: CategoryFormProps) {
   const router = useRouter();
   const isEditMode = !!initialData;
 
@@ -40,7 +43,7 @@ export function CategoriesForm({
     try {
       const result = isEditMode
         ? await updateCategory(initialData._id, data, restaurantId)
-        : await createCategory(data, restaurantId);
+        : await createCategory(data, restaurantId, type);
       if (result.success) {
         router.back();
       }

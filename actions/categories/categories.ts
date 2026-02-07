@@ -4,30 +4,32 @@ import { getDatabase } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
 import { revalidatePath } from "next/cache";
 import { ensureRestaurantAccess } from "@/services/auth/auth";
-import { Category } from "@/utils/types";
+import { Category, CategoryType } from "@/utils/types";
+import { CategoryDocument } from "@/types/documents";
+import {
+  mapCategoryModelToDocument,
+  mapCategoryModelToUpdate,
+} from "@/utils/mappers";
 
 export async function createCategory(
-  category: Omit<Category, "_id" | "restaurantId" | "type">,
+  category: Omit<Category, "_id" | "restaurantId">,
   restaurantId: string,
+  type: CategoryType,
 ) {
   try {
-    const user = await ensureRestaurantAccess(restaurantId);
+    await ensureRestaurantAccess(restaurantId);
 
     const db = await getDatabase();
-    await db.collection("categories").insertOne({
-      ...category,
-      restaurantId: new ObjectId(restaurantId),
-      createdAt: new Date(),
-    });
+
+    const document = mapCategoryModelToDocument(category, restaurantId, type);
+
+    await db.collection<CategoryDocument>("categories").insertOne(document);
 
     revalidatePath(`/dashboard/restaurants/${restaurantId}/categories`);
     return { success: true };
   } catch (error: any) {
-    console.error("Create error:", error);
-    return {
-      success: false,
-      error: error.message,
-    };
+    console.error("Create category error:", error);
+    return { success: false, error: error.message };
   }
 }
 
@@ -37,55 +39,55 @@ export async function updateCategory(
   restaurantId: string,
 ) {
   try {
-    const user = await ensureRestaurantAccess(restaurantId);
+    await ensureRestaurantAccess(restaurantId);
+
+    if (!ObjectId.isValid(id)) {
+      return { success: false, error: "Invalid category id" };
+    }
 
     const db = await getDatabase();
-    await db.collection("categories").updateOne(
+    const update = mapCategoryModelToUpdate(category);
+
+    await db.collection<CategoryDocument>("categories").updateOne(
       {
         _id: new ObjectId(id),
         restaurantId: new ObjectId(restaurantId),
       },
-      {
-        $set: {
-          ...category,
-          updatedAt: new Date(),
-        },
-      },
+      { $set: update },
     );
 
     revalidatePath(`/dashboard/restaurants/${restaurantId}/categories`);
     return { success: true };
   } catch (error: any) {
-    console.error("Update error:", error);
-    return {
-      success: false,
-      error: error.message,
-    };
+    console.error("Update category error:", error);
+    return { success: false, error: error.message };
   }
 }
 
 export async function deleteCategory(
   id: string,
   restaurantId: string,
-  type: "dish" | "drink" | "ingredient",
+  type: CategoryType,
 ) {
   try {
     await ensureRestaurantAccess(restaurantId);
 
+    if (!ObjectId.isValid(id)) {
+      return { success: false, error: "Invalid category id" };
+    }
+
     const db = await getDatabase();
-    await db.collection("categories").deleteOne({
+
+    await db.collection<CategoryDocument>("categories").deleteOne({
       _id: new ObjectId(id),
       restaurantId: new ObjectId(restaurantId),
-      type: type,
+      type,
     });
 
     revalidatePath(`/dashboard/restaurants/${restaurantId}/categories`);
     return { success: true };
   } catch (error: any) {
-    console.error("Delete error:", error);
-    return {
-      success: false,
-      error: error.message,
-    };
+    console.error("Delete category error:", error);
+    return { success: false, error: error.message };
   }
 }

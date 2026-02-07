@@ -1,9 +1,10 @@
 import {
+  CategoryDocument,
   IngredientDocument,
   MenuDocument,
   RestaurantDocument,
 } from "@/types/documents";
-import { Ingredient, Menu, Restaurant } from "./types";
+import { Category, CategoryType, Ingredient, Menu, Restaurant } from "./types";
 import { ObjectId } from "mongodb";
 
 export function mapRestaurantDocumentToModel(
@@ -113,6 +114,41 @@ export function mapIngredientModelToUpdate(
     category: new ObjectId(ingredient.category),
     allergens: ingredient.allergens,
     status: ingredient.status,
+    updatedAt: new Date(),
+  };
+}
+
+export function mapCategoryDocumentToModel(doc: CategoryDocument): Category {
+  return {
+    _id: doc._id.toString(),
+    restaurantId: doc.restaurantId.toString(),
+    name: doc.name,
+    description: doc.description,
+    type: doc.type,
+  };
+}
+
+export function mapCategoryModelToDocument(
+  category: Omit<Category, "_id" | "restaurantId">,
+  restaurantId: string,
+  type: CategoryType,
+): CategoryDocument {
+  return {
+    _id: new ObjectId(),
+    restaurantId: new ObjectId(restaurantId),
+    name: category.name,
+    description: category.description,
+    type,
+    createdAt: new Date(),
+  };
+}
+
+export function mapCategoryModelToUpdate(
+  category: Omit<Category, "_id" | "restaurantId" | "type">,
+): Partial<CategoryDocument> {
+  return {
+    name: category.name,
+    description: category.description,
     updatedAt: new Date(),
   };
 }

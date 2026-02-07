@@ -1,6 +1,8 @@
 import { getDatabase } from "@/lib/mongodb";
-import { Category } from "@/utils/types";
 import { ObjectId } from "mongodb";
+import { Category } from "@/utils/types";
+import { CategoryDocument } from "@/types/documents";
+import { mapCategoryDocumentToModel } from "@/utils/mappers";
 
 export async function fetchCategories(
   restaurantId: string,
@@ -9,19 +11,16 @@ export async function fetchCategories(
   if (!ObjectId.isValid(restaurantId)) return [];
 
   const db = await getDatabase();
-  const categories = await db
-    .collection<Category>("categories")
+
+  const docs = await db
+    .collection<CategoryDocument>("categories")
     .find({
       restaurantId: new ObjectId(restaurantId),
-      ...(type && { type }), // Add type only if type is defined
+      ...(type && { type }),
     })
     .toArray();
 
-  return categories.map((doc: Category) => ({
-    ...doc,
-    _id: doc._id.toString(),
-    restaurantId: doc.restaurantId.toString(),
-  }));
+  return docs.map(mapCategoryDocumentToModel);
 }
 
 export async function fetchCategoryById(
@@ -29,20 +28,15 @@ export async function fetchCategoryById(
   restaurantId: string,
   type: "dish" | "drink" | "ingredient",
 ): Promise<Category | null> {
-  if (!ObjectId.isValid(restaurantId)) return null;
+  if (!ObjectId.isValid(id) || !ObjectId.isValid(restaurantId)) return null;
 
   const db = await getDatabase();
-  const category = await db.collection("categories").findOne({
+
+  const doc = await db.collection<CategoryDocument>("categories").findOne({
     _id: new ObjectId(id),
     restaurantId: new ObjectId(restaurantId),
-    type: type,
+    type,
   });
 
-  if (!category) return null;
-
-  return {
-    ...category,
-    _id: category._id.toString(),
-    restaurantId: category.restaurantId.toString(),
-  } as Category;
+  return doc ? mapCategoryDocumentToModel(doc) : null;
 }

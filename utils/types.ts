@@ -83,10 +83,11 @@ export type Extra = {
   type: "extra";
 };
 
+export type CategoryType = "dish" | "drink" | "ingredient";
 export type Category = {
   _id: string;
-  restaurantId: string | ObjectId;
+  restaurantId: string;
   name: string;
   description?: string;
-  type: "dish" | "drink" | "ingredient";
+  type: CategoryType;
 };

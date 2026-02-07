@@ -1,3 +1,4 @@
+import { CategoryType } from "@/utils/types";
 import { ObjectId } from "mongodb";
 
 export type RestaurantDocument = {
@@ -28,6 +29,16 @@ export type IngredientDocument = {
   allergens: number[];
   status: boolean;
   restaurantId: ObjectId;
+  createdAt: Date;
+  updatedAt?: Date;
+};
+
+export type CategoryDocument = {
+  _id: ObjectId;
+  restaurantId: ObjectId;
+  name: string;
+  description?: string;
+  type: CategoryType;
   createdAt: Date;
   updatedAt?: Date;
 };
