@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="flex flex-col gap-1 p-4">
         <div className="relative w-28 h-7 md:w-30 md:h-7">
           <Image
-            src="/logo-with-text.png"
+            src="/logo_with_text.png"
             alt="Logo with text"
             fill
             priority

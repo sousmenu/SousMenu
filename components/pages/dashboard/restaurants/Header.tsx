@@ -15,7 +15,7 @@ export default function Header({ user }: HeaderProps) {
     <div className="flex p-4 justify-between border-b border-default bg-background">
       <div className="flex justify-start items-center">
         <Image
-          src="/logo-with-text.png"
+          src="/logo_with_text.png"
           alt="Logo with text"
           width={130}
           height={30}

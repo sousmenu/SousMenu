@@ -6,7 +6,7 @@ export default function Header() {
     <div className="sticky top-0 z-50 rounded-b-xl backdrop-blur-sm bg-background/80 flex justify-between items-center p-4 transition-all md:w-7/8 md:mx-auto">
       <div className="relative w-30 h-10 md:w-35 md:h-12">
         <Image
-          src="/logo-with-text.png"
+          src="/logo_with_text.png"
           alt="Logo with text"
           fill
           priority

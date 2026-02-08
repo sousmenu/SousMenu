@@ -26,7 +26,7 @@ export default function Navbar() {
           <Home />
         </Link>
         <Image
-          src="/logo-with-text.png"
+          src="/logo_with_text.png"
           alt="Logo with text"
           width={130}
           height={30}
