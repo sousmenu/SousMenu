@@ -43,7 +43,7 @@ export default function ServicesTable({ services }: ServicesTableProps) {
           </TableColumn>
           <TableColumn className="hidden md:table-cell">Stato</TableColumn>
           <TableColumn className="hidden md:table-cell" align="end">
-            Prezzo
+            Prezzo (€)
           </TableColumn>
           <TableColumn align="end">Azioni</TableColumn>
         </TableHeader>
@@ -63,7 +63,7 @@ export default function ServicesTable({ services }: ServicesTableProps) {
                 <StatusChip status={service.status} />
               </TableCell>
               <TableCell className="hidden md:table-cell text-right">
-                {service.price} €
+                {service.price}
               </TableCell>
               <TableCell>
                 <div className="flex gap-2 justify-end">

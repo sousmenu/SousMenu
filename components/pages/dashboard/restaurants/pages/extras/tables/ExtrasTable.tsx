@@ -44,7 +44,7 @@ export default function ExtrasTable({ extras }: ExtrasTableProps) {
           </TableColumn>
           <TableColumn className="hidden md:table-cell">Stato</TableColumn>
           <TableColumn className="hidden md:table-cell" align="end">
-            Prezzo
+            Prezzo (€)
           </TableColumn>
           <TableColumn align="end">Azioni</TableColumn>
         </TableHeader>
@@ -64,7 +64,7 @@ export default function ExtrasTable({ extras }: ExtrasTableProps) {
                 <StatusChip status={extra.status} />
               </TableCell>
               <TableCell className="hidden md:table-cell text-right">
-                {extra.price} €
+                {extra.price}
               </TableCell>
               <TableCell>
                 <div className="flex gap-2 justify-end">
