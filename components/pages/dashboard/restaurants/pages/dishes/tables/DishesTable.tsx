@@ -49,10 +49,10 @@ export default function DishesTable({
           <TableColumn className="hidden md:table-cell">
             Descrizione
           </TableColumn>
-          <TableColumn className="hidden md:table-cell">Stato</TableColumn>
           <TableColumn className="hidden md:table-cell" align="end">
             Prezzo (€)
           </TableColumn>
+          <TableColumn className="hidden md:table-cell">Stato</TableColumn>
           <TableColumn align="end">Azioni</TableColumn>
         </TableHeader>
         <TableBody emptyContent="Nessun piatto trovato">
@@ -70,11 +70,11 @@ export default function DishesTable({
               <TableCell className="hidden md:table-cell">
                 {dish.description}
               </TableCell>
-              <TableCell className="hidden md:table-cell">
-                <StatusChip status={dish.status} />
-              </TableCell>
               <TableCell className="hidden md:table-cell text-right">
                 {dish.prices.map((price) => price.value).join(" | ")}
+              </TableCell>
+              <TableCell className="hidden md:table-cell">
+                <StatusChip status={dish.status} />
               </TableCell>
               <TableCell>
                 <div className="flex gap-2 justify-end">

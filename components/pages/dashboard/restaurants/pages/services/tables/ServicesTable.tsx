@@ -41,10 +41,10 @@ export default function ServicesTable({ services }: ServicesTableProps) {
           <TableColumn className="hidden md:table-cell">
             Descrizione
           </TableColumn>
-          <TableColumn className="hidden md:table-cell">Stato</TableColumn>
           <TableColumn className="hidden md:table-cell" align="end">
             Prezzo (€)
           </TableColumn>
+          <TableColumn className="hidden md:table-cell">Stato</TableColumn>
           <TableColumn align="end">Azioni</TableColumn>
         </TableHeader>
         <TableBody emptyContent="Nessun menu trovato">
@@ -59,11 +59,11 @@ export default function ServicesTable({ services }: ServicesTableProps) {
               <TableCell className="hidden md:table-cell">
                 {service.description}
               </TableCell>
-              <TableCell className="hidden md:table-cell">
-                <StatusChip status={service.status} />
-              </TableCell>
               <TableCell className="hidden md:table-cell text-right">
                 {service.price}
+              </TableCell>
+              <TableCell className="hidden md:table-cell">
+                <StatusChip status={service.status} />
               </TableCell>
               <TableCell>
                 <div className="flex gap-2 justify-end">

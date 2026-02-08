@@ -42,10 +42,10 @@ export default function ExtrasTable({ extras }: ExtrasTableProps) {
           <TableColumn className="hidden md:table-cell">
             Descrizione
           </TableColumn>
-          <TableColumn className="hidden md:table-cell">Stato</TableColumn>
           <TableColumn className="hidden md:table-cell" align="end">
             Prezzo (€)
           </TableColumn>
+          <TableColumn className="hidden md:table-cell">Stato</TableColumn>
           <TableColumn align="end">Azioni</TableColumn>
         </TableHeader>
         <TableBody emptyContent="Nessun menu trovato">
@@ -60,11 +60,11 @@ export default function ExtrasTable({ extras }: ExtrasTableProps) {
               <TableCell className="hidden md:table-cell">
                 {extra.description}
               </TableCell>
-              <TableCell className="hidden md:table-cell">
-                <StatusChip status={extra.status} />
-              </TableCell>
               <TableCell className="hidden md:table-cell text-right">
                 {extra.price}
+              </TableCell>
+              <TableCell className="hidden md:table-cell">
+                <StatusChip status={extra.status} />
               </TableCell>
               <TableCell>
                 <div className="flex gap-2 justify-end">

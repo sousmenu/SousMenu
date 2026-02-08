@@ -49,11 +49,10 @@ export default function DrinksTable({
           <TableColumn className="hidden md:table-cell">
             Descrizione
           </TableColumn>
-
-          <TableColumn className="hidden md:table-cell">Stato</TableColumn>
           <TableColumn className="hidden md:table-cell" align="end">
             Prezzo (€)
           </TableColumn>
+          <TableColumn className="hidden md:table-cell">Stato</TableColumn>
           <TableColumn align="end">Azioni</TableColumn>
         </TableHeader>
         <TableBody emptyContent="Nessuna bevanda trovata">
@@ -71,11 +70,11 @@ export default function DrinksTable({
               <TableCell className="hidden md:table-cell">
                 {drink.description}
               </TableCell>
-              <TableCell className="hidden md:table-cell">
-                <StatusChip status={drink.status} />
-              </TableCell>
               <TableCell className="hidden md:table-cell text-right">
                 {drink.prices.map((price) => price.value).join(" | ")}
+              </TableCell>
+              <TableCell className="hidden md:table-cell">
+                <StatusChip status={drink.status} />
               </TableCell>
               <TableCell>
                 <div className="flex gap-2 justify-end">
