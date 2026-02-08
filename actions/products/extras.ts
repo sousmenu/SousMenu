@@ -12,7 +12,10 @@ import {
 } from "@/utils/mappers";
 
 export async function createExtra(
-  extra: Omit<Extra, "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt">,
+  extra: Omit<
+    Extra,
+    "_id" | "restaurantId" | "type" | "status" | "createdAt" | "updatedAt"
+  >,
   restaurantId: string,
 ) {
   try {
@@ -33,7 +36,10 @@ export async function createExtra(
 
 export async function updateExtra(
   id: string,
-  extra: Omit<Extra, "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt">,
+  extra: Omit<
+    Extra,
+    "_id" | "restaurantId" | "status" | "type" | "createdAt" | "updatedAt"
+  >,
   restaurantId: string,
 ) {
   try {

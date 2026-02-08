@@ -290,7 +290,7 @@ export function mapExtraDocumentToModel(doc: ExtraDocument): Extra {
 export function mapExtraModelToDocument(
   extra: Omit<
     Extra,
-    "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt"
+    "_id" | "restaurantId" | "type" | "status" | "createdAt" | "updatedAt"
   >,
   restaurantId: string,
 ): ExtraDocument {
@@ -300,7 +300,7 @@ export function mapExtraModelToDocument(
     name: extra.name,
     description: extra.description,
     price: Number(extra.price),
-    status: extra.status,
+    status: true,
     type: "extra",
     createdAt: new Date(),
   };
@@ -309,14 +309,14 @@ export function mapExtraModelToDocument(
 export function mapExtraModelToUpdate(
   extra: Omit<
     Extra,
-    "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt"
+    "_id" | "restaurantId" | "type" | "status" | "createdAt" | "updatedAt"
   >,
 ): Partial<ExtraDocument> {
   return {
     name: extra.name,
     description: extra.description,
     price: Number(extra.price),
-    status: extra.status,
+    status: true,
     updatedAt: new Date(),
   };
 }
