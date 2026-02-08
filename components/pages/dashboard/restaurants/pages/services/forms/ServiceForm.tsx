@@ -15,7 +15,6 @@ type FormValues = {
   name: string;
   description?: string;
   price: number;
-  status: boolean;
 };
 
 interface ServiceFormProps {
@@ -32,7 +31,6 @@ export function ServiceForm({ initialData, restaurantId }: ServiceFormProps) {
       name: initialData?.name ?? "",
       description: initialData?.description ?? "",
       price: initialData?.price ?? 0,
-      status: initialData?.status ?? true,
     },
   });
 
@@ -105,38 +103,6 @@ export function ServiceForm({ initialData, restaurantId }: ServiceFormProps) {
           />
         )}
       />
-      <div className="flex flex-col gap-2">
-        <p className="text-sm">Stato</p>
-        <Controller
-          control={control}
-          name="status"
-          render={({ field }) => (
-            <Switch
-              isSelected={field.value}
-              onValueChange={field.onChange}
-              color="success"
-              classNames={{
-                base: [
-                  "inline-flex flex-row-reverse w-full max-w-full lg:max-w-96 m-0",
-                  "p-2 border border-default rounded-xl bg-content2",
-                  "justify-between cursor-pointer",
-                ],
-                label: "w-full",
-                wrapper: "bg-danger",
-              }}
-              startContent={<Check color="#EEEEEE" />}
-              endContent={<X color="#EEEEEE" />}
-            >
-              <div className="flex flex-col gap-1">
-                <p className="text-sm">Disponibile</p>
-                <p className="text-foreground text-xs">
-                  Il servizio sarà utilizzabile nel menu
-                </p>
-              </div>
-            </Switch>
-          )}
-        />
-      </div>
       <Controller
         control={control}
         name="price"

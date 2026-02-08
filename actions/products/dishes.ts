@@ -19,10 +19,7 @@ export async function createDish(
     await ensureRestaurantAccess(restaurantId);
 
     const db = await getDatabase();
-    const document = mapDishModelToDocument(
-      { ...dish, status: true },
-      restaurantId,
-    );
+    const document = mapDishModelToDocument(dish, restaurantId);
 
     await db.collection<DishDocument>("products").insertOne(document);
 
@@ -48,7 +45,7 @@ export async function updateDish(
     if (!ObjectId.isValid(id)) return { success: false, error: "Invalid id" };
 
     const db = await getDatabase();
-    const update = mapDishModelToUpdate({ ...dish, status: true });
+    const update = mapDishModelToUpdate(dish);
 
     await db.collection<DishDocument>("products").updateOne(
       {

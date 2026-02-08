@@ -14,7 +14,7 @@ import {
 export async function createService(
   service: Omit<
     Service,
-    "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt"
+    "_id" | "restaurantId" | "status" | "type" | "createdAt" | "updatedAt"
   >,
   restaurantId: string,
 ) {
@@ -39,7 +39,7 @@ export async function updateService(
   id: string,
   service: Omit<
     Service,
-    "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt"
+    "_id" | "restaurantId" | "status" | "type" | "createdAt" | "updatedAt"
   >,
   restaurantId: string,
 ) {

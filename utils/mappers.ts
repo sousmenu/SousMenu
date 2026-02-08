@@ -173,7 +173,10 @@ export function mapDishDocumentToModel(doc: DishDocument): Dish {
 }
 
 export function mapDishModelToDocument(
-  dish: Omit<Dish, "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt">,
+  dish: Omit<
+    Dish,
+    "_id" | "restaurantId" | "type" | "status" | "createdAt" | "updatedAt"
+  >,
   restaurantId: string,
 ): DishDocument {
   return {
@@ -187,14 +190,17 @@ export function mapDishModelToDocument(
     allergens: dish.allergens,
     category: dish.category,
     description: dish.description,
-    status: dish.status,
+    status: true,
     type: "dish",
     createdAt: new Date(),
   };
 }
 
 export function mapDishModelToUpdate(
-  dish: Omit<Dish, "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt">,
+  dish: Omit<
+    Dish,
+    "_id" | "restaurantId" | "status" | "type" | "createdAt" | "updatedAt"
+  >,
 ): Partial<DishDocument> {
   return {
     name: dish.name,
@@ -205,7 +211,7 @@ export function mapDishModelToUpdate(
     allergens: dish.allergens.map((allergen) => Number(allergen)),
     category: dish.category,
     description: dish.description,
-    status: dish.status,
+    status: true,
     updatedAt: new Date(),
   };
 }
@@ -332,7 +338,7 @@ export function mapServiceDocumentToModel(doc: ServiceDocument): Service {
 export function mapServiceModelToDocument(
   service: Omit<
     Service,
-    "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt"
+    "_id" | "restaurantId" | "type" | "status" | "createdAt" | "updatedAt"
   >,
   restaurantId: string,
 ): ServiceDocument {
@@ -342,7 +348,7 @@ export function mapServiceModelToDocument(
     name: service.name,
     description: service.description,
     price: Number(service.price),
-    status: service.status,
+    status: true,
     type: "service",
     createdAt: new Date(),
   };
@@ -351,14 +357,14 @@ export function mapServiceModelToDocument(
 export function mapServiceModelToUpdate(
   service: Omit<
     Service,
-    "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt"
+    "_id" | "restaurantId" | "type" | "status" | "createdAt" | "updatedAt"
   >,
 ): Partial<ServiceDocument> {
   return {
     name: service.name,
     description: service.description,
     price: Number(service.price),
-    status: service.status,
+    status: true,
     updatedAt: new Date(),
   };
 }
