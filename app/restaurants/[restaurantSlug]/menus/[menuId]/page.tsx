@@ -3,7 +3,7 @@ import { fetchCategories } from "@/services/categories/categories";
 import { fetchIngredients } from "@/services/ingredients/ingredients";
 import { fetchMenuDetailed } from "@/services/menus/menus";
 import { fetchRestaurantBySlug } from "@/services/restaurants/restaurants";
-import { createCategoriesMap } from "@/utils/helpers";
+import { sortMenu } from "@/utils/helpers";
 import { redirect } from "next/navigation";
 
 interface RestaurantMenuProps {
@@ -25,7 +25,11 @@ export default async function RestaurantMenu({ params }: RestaurantMenuProps) {
 
   return (
     <div className="bg-content2 md:pt-8">
-      <MenuView menu={menu} ingredients={ingredients} categories={categories} />
+      <MenuView
+        menu={sortMenu(menu)}
+        ingredients={ingredients}
+        categories={categories}
+      />
     </div>
   );
 }
