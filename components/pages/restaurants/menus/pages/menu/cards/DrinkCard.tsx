@@ -13,7 +13,7 @@ export default function DrinkCard({ drink }: DrinkCardProps) {
         <p>
           {drink.prices
             .map(
-              (price) => `${price.label && `${price.label}: `}${price.value} €`,
+              (price) => `${price.label && `${price.label}: `}${price.value}€`,
             )
             .join(" · ")}
         </p>

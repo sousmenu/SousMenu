@@ -23,7 +23,7 @@ export default function DishCard({ dish, ingredientsMap }: DishCard) {
         <p>
           {dish.prices
             .map(
-              (price) => `${price.label && `${price.label}: `}${price.value} €`,
+              (price) => `${price.label && `${price.label}: `}${price.value}€`,
             )
             .join(" · ")}
         </p>
