@@ -4,9 +4,7 @@ import { useForm, Controller } from "react-hook-form";
 import { Button } from "@heroui/button";
 import { Input, Textarea } from "@heroui/input";
 import { NumberInput } from "@heroui/number-input";
-import { Switch } from "@heroui/switch";
 import { useRouter } from "next/navigation";
-import { Check, X } from "lucide-react";
 import { Extra } from "@/types/models";
 import { createExtra, updateExtra } from "@/actions/products/extras";
 

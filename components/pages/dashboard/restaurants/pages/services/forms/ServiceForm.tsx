@@ -3,11 +3,8 @@
 import { useForm, Controller } from "react-hook-form";
 import { Button } from "@heroui/button";
 import { Input, Textarea } from "@heroui/input";
-import { Select, SelectItem } from "@heroui/select";
 import { NumberInput } from "@heroui/number-input";
-import { Switch } from "@heroui/switch";
 import { useRouter } from "next/navigation";
-import { Check, X } from "lucide-react";
 import { createService, updateService } from "@/actions/products/services";
 import { Service } from "@/types/models";
 

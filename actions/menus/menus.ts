@@ -9,7 +9,10 @@ import { ObjectId } from "mongodb";
 import { revalidatePath } from "next/cache";
 
 export async function createMenu(
-  menu: Omit<Menu, "_id" | "restaurantId" | "createdAt" | "updatedAt">,
+  menu: Omit<
+    Menu,
+    "_id" | "restaurantId" | "status" | "createdAt" | "updatedAt"
+  >,
   restaurantId: string,
 ) {
   try {
@@ -33,7 +36,10 @@ export async function createMenu(
 
 export async function updateMenu(
   id: string,
-  menu: Omit<Menu, "_id" | "restaurantId" | "createdAt" | "updatedAt">,
+  menu: Omit<
+    Menu,
+    "_id" | "restaurantId" | "status" | "createdAt" | "updatedAt"
+  >,
   restaurantId: string,
 ) {
   try {

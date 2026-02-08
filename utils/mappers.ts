@@ -71,27 +71,33 @@ export function mapMenuDocumentToModel(doc: MenuDocument): Menu {
 }
 
 export function mapMenuModelToDocument(
-  menu: Omit<Menu, "_id" | "restaurantId" | "createdAt" | "updatedAt">,
+  menu: Omit<
+    Menu,
+    "_id" | "status" | "restaurantId" | "createdAt" | "updatedAt"
+  >,
   restaurantId: string,
 ): Omit<MenuDocument, "_id"> {
   return {
     name: menu.name,
     products: menu.products.map((p) => new ObjectId(p)),
-    status: menu.status,
+    status: true,
     restaurantId: new ObjectId(restaurantId),
     createdAt: new Date(),
   };
 }
 
 export function mapMenuModelToUpdate(
-  menu: Omit<Menu, "_id" | "restaurantId" | "createdAt" | "updatedAt">,
+  menu: Omit<
+    Menu,
+    "_id" | "restaurantId" | "status" | "createdAt" | "updatedAt"
+  >,
 ): Pick<MenuDocument, "name" | "products" | "status"> & {
   updatedAt: Date;
 } {
   return {
     name: menu.name,
     products: menu.products.map((p) => new ObjectId(p)),
-    status: menu.status,
+    status: true,
     updatedAt: new Date(),
   };
 }
