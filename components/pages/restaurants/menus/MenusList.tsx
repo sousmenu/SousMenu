@@ -17,7 +17,7 @@ export default function MenusList({ menus }: MenusListProps) {
         <Link
           href={`${pathname}/${menu._id}`}
           key={menu._id}
-          className="p-4 rounded-2xl bg-content2 border-2 border-default hover:bg-primary/20 hover:border-primary/50 transition-colors cursor-pointer text-center font-semibold border-r-4 border-b-4"
+          className="p-4 rounded-2xl bg-content2 border border-default hover:bg-primary/20 hover:border-primary/50 transition-colors cursor-pointer text-center font-semibold"
         >
           {menu.name}
         </Link>
