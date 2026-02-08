@@ -1,7 +1,9 @@
-import MenusView from "@/components/pages/restaurants/menus/MenusView";
 import MenuView from "@/components/pages/restaurants/menus/pages/menu/MenuView";
-import { fetchMenuById, fetchMenuDetailed, fetchMenus } from "@/services/menus/menus";
+import { fetchCategories } from "@/services/categories/categories";
+import { fetchIngredients } from "@/services/ingredients/ingredients";
+import { fetchMenuDetailed } from "@/services/menus/menus";
 import { fetchRestaurantBySlug } from "@/services/restaurants/restaurants";
+import { createCategoriesMap } from "@/utils/helpers";
 import { redirect } from "next/navigation";
 
 interface RestaurantMenuProps {
@@ -14,12 +16,16 @@ export default async function RestaurantMenu({ params }: RestaurantMenuProps) {
   const restaurant = await fetchRestaurantBySlug(restaurantSlug);
   if (!restaurant) redirect("/");
 
-  const menu = await fetchMenuDetailed(menuId, restaurant._id);
+  const [menu, ingredients, categories] = await Promise.all([
+    fetchMenuDetailed(menuId, restaurant._id),
+    fetchIngredients(restaurant._id),
+    fetchCategories(restaurant._id),
+  ]);
   if (!menu) redirect(`/restaurants/${restaurant.slug}/menus`);
 
   return (
     <div className="bg-content2 md:pt-8">
-      <MenuView menu={menu} />
+      <MenuView menu={menu} ingredients={ingredients} categories={categories} />
     </div>
   );
 }
