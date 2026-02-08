@@ -6,7 +6,7 @@ import { mapCategoryDocumentToModel } from "@/utils/mappers";
 
 export async function fetchCategories(
   restaurantId: string,
-  type?: "dish" | "drink" | "ingredient",
+  type?: "dish" | "drink",
 ): Promise<Category[]> {
   if (!ObjectId.isValid(restaurantId)) return [];
 
@@ -26,7 +26,7 @@ export async function fetchCategories(
 export async function fetchCategoryById(
   id: string,
   restaurantId: string,
-  type: "dish" | "drink" | "ingredient",
+  type: "dish" | "drink",
 ): Promise<Category | null> {
   if (!ObjectId.isValid(id) || !ObjectId.isValid(restaurantId)) return null;
 

@@ -3,7 +3,6 @@ import {
   DishDocument,
   DrinkDocument,
   ExtraDocument,
-  IngredientDocument,
   MenuDocument,
   ProductDocument,
   RestaurantDocument,
@@ -15,7 +14,6 @@ import {
   Dish,
   Drink,
   Extra,
-  Ingredient,
   Menu,
   MenuDetailed,
   Product,
@@ -119,7 +117,6 @@ export function mapProductDocumentToModel(doc: ProductDocument): Product {
     case "dish":
       return {
         ...base,
-        ingredients: doc.ingredients?.map((id) => id.toString()) || [],
       } as Dish;
 
     case "drink":
@@ -164,8 +161,8 @@ export function mapDishDocumentToModel(doc: DishDocument): Dish {
     _id: doc._id.toString(),
     restaurantId: doc.restaurantId.toString(),
     name: doc.name,
-    ingredients: doc.ingredients.map((id) => id.toString()),
     prices: doc.prices.map((p) => ({ label: p.label, value: p.value })),
+    allergens: doc.allergens,
     category: doc.category,
     description: doc.description,
     status: doc.status,
@@ -183,11 +180,11 @@ export function mapDishModelToDocument(
     _id: new ObjectId(),
     restaurantId: new ObjectId(restaurantId),
     name: dish.name,
-    ingredients: dish.ingredients.map((id) => new ObjectId(id)),
     prices: dish.prices.map((p) => ({
       label: p.label,
       value: Number(p.value),
     })),
+    allergens: dish.allergens,
     category: dish.category,
     description: dish.description,
     status: dish.status,
@@ -201,11 +198,11 @@ export function mapDishModelToUpdate(
 ): Partial<DishDocument> {
   return {
     name: dish.name,
-    ingredients: dish.ingredients.map((id) => new ObjectId(id)),
     prices: dish.prices.map((p) => ({
       label: p.label,
       value: Number(p.value),
     })),
+    allergens: dish.allergens.map((allergen) => Number(allergen)),
     category: dish.category,
     description: dish.description,
     status: dish.status,
@@ -362,53 +359,6 @@ export function mapServiceModelToUpdate(
     description: service.description,
     price: Number(service.price),
     status: service.status,
-    updatedAt: new Date(),
-  };
-}
-
-export function mapIngredientDocumentToModel(
-  doc: IngredientDocument,
-): Ingredient {
-  return {
-    _id: doc._id!.toString(),
-    name: doc.name,
-    category: doc.category.toString(),
-    allergens: doc.allergens,
-    status: doc.status,
-    restaurantId: doc.restaurantId.toString(),
-    createdAt: doc.createdAt,
-    updatedAt: doc.updatedAt,
-  };
-}
-
-export function mapIngredientModelToDocument(
-  ingredient: Omit<
-    Ingredient,
-    "_id" | "restaurantId" | "createdAt" | "updatedAt"
-  >,
-  restaurantId: string,
-): IngredientDocument {
-  return {
-    name: ingredient.name,
-    category: new ObjectId(ingredient.category),
-    allergens: ingredient.allergens,
-    status: ingredient.status,
-    restaurantId: new ObjectId(restaurantId),
-    createdAt: new Date(),
-  };
-}
-
-export function mapIngredientModelToUpdate(
-  ingredient: Omit<
-    Ingredient,
-    "_id" | "restaurantId" | "createdAt" | "updatedAt"
-  >,
-): Partial<IngredientDocument> {
-  return {
-    name: ingredient.name,
-    category: new ObjectId(ingredient.category),
-    allergens: ingredient.allergens,
-    status: ingredient.status,
     updatedAt: new Date(),
   };
 }

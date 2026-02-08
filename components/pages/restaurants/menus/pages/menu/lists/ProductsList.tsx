@@ -1,6 +1,6 @@
 "use client";
 
-import { Category, Dish, Drink, Ingredient, Product } from "@/types/models";
+import { Category, Product } from "@/types/models";
 import { createCategoriesMap } from "@/utils/helpers";
 import DishCard from "../cards/DishCard";
 import DrinkCard from "../cards/DrinkCard";
@@ -9,13 +9,11 @@ import ExtraCard from "../cards/ExtraCard";
 
 interface ProductsListProps {
   products: Product[];
-  ingredientsMap: Record<string, Ingredient>;
   categories: Category[];
 }
 
 export default function ProductsList({
   products,
-  ingredientsMap,
   categories,
 }: ProductsListProps) {
   const categoriesMap = createCategoriesMap(categories);
@@ -39,7 +37,7 @@ export default function ProductsList({
             <p className="font-semibold text-xl">{category}</p>
           </div>
           <div className="flex flex-col divide-y-1 divide-default">
-            {products.map((product) => renderProduct(product, ingredientsMap))}
+            {products.map((product) => renderProduct(product))}
           </div>
         </div>
       ))}
@@ -47,19 +45,10 @@ export default function ProductsList({
   );
 }
 
-function renderProduct(
-  product: Product,
-  ingredientsMap: Record<string, Ingredient>,
-) {
+function renderProduct(product: Product) {
   switch (product.type) {
     case "dish":
-      return (
-        <DishCard
-          key={product._id}
-          dish={product}
-          ingredientsMap={ingredientsMap}
-        />
-      );
+      return <DishCard key={product._id} dish={product} />;
     case "drink":
       return <DrinkCard key={product._id} drink={product} />;
     case "extra":

@@ -34,18 +34,17 @@ export type ProductDocument = {
   status: boolean;
   createdAt: Date;
   updatedAt?: Date;
-  ingredients?: ObjectId[];
 };
 
 export type DishDocument = {
   _id: ObjectId;
   restaurantId: ObjectId;
   name: string;
-  ingredients: ObjectId[];
   prices: Price[];
   category: string;
   description: string;
   status: boolean;
+  allergens: number[];
   type: "dish";
   createdAt: Date;
   updatedAt?: Date;
@@ -84,17 +83,6 @@ export type ServiceDocument = {
   price: number;
   status: boolean;
   type: "service";
-  createdAt: Date;
-  updatedAt?: Date;
-};
-
-export type IngredientDocument = {
-  _id?: ObjectId;
-  name: string;
-  category: ObjectId;
-  allergens: number[];
-  status: boolean;
-  restaurantId: ObjectId;
   createdAt: Date;
   updatedAt?: Date;
 };

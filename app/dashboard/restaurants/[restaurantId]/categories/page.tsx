@@ -13,12 +13,10 @@ export default async function Categories({ params }: CategoriesProps) {
   const user = await canAccessRestaurant(restaurantId);
   if (!user) redirect("/login");
 
-  const [dishCategories, drinkCategories, ingredientCategories] =
-    await Promise.all([
-      fetchCategories(restaurantId, "dish"),
-      fetchCategories(restaurantId, "drink"),
-      fetchCategories(restaurantId, "ingredient"),
-    ]);
+  const [dishCategories, drinkCategories] = await Promise.all([
+    fetchCategories(restaurantId, "dish"),
+    fetchCategories(restaurantId, "drink"),
+  ]);
 
   return (
     <div className="flex flex-col gap-4">
@@ -26,7 +24,6 @@ export default async function Categories({ params }: CategoriesProps) {
       <CategoriesView
         dishCategories={dishCategories}
         drinkCategories={drinkCategories}
-        ingredientCategories={ingredientCategories}
       />
     </div>
   );

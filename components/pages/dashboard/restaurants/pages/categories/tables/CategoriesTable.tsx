@@ -21,7 +21,7 @@ import DeleteCategoryModal from "../modals/DeleteCategoryModal";
 
 interface CategoriesTableProps {
   categories: Category[];
-  type: "dish" | "drink" | "ingredient";
+  type: "dish" | "drink";
 }
 
 export default function CategoriesTable({

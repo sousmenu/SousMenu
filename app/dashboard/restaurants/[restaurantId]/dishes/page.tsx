@@ -2,7 +2,6 @@ import DishesView from "@/components/pages/dashboard/restaurants/pages/dishes/Di
 import { canAccessRestaurant } from "@/services/auth/auth";
 import { fetchCategories } from "@/services/categories/categories";
 import { fetchDishes } from "@/services/products/dishes";
-import { fetchIngredients } from "@/services/ingredients/ingredients";
 import { redirect } from "next/navigation";
 
 interface DishesProps {
@@ -15,20 +14,15 @@ export default async function Dishes({ params }: DishesProps) {
   const user = await canAccessRestaurant(restaurantId);
   if (!user) redirect("/login");
 
-  const [dishes, ingredients, dishCategories] = await Promise.all([
+  const [dishes, dishCategories] = await Promise.all([
     fetchDishes(restaurantId),
-    fetchIngredients(restaurantId),
     fetchCategories(restaurantId, "dish"),
   ]);
 
   return (
     <div className="flex flex-col gap-4">
       <p className="text-foreground font-bold text-lg md:text-xl">Piatti</p>
-      <DishesView
-        dishes={dishes}
-        ingredients={ingredients}
-        dishCategories={dishCategories}
-      />
+      <DishesView dishes={dishes} dishCategories={dishCategories} />
     </div>
   );
 }

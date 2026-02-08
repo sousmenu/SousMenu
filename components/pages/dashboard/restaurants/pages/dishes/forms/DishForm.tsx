@@ -5,34 +5,28 @@ import { Button } from "@heroui/button";
 import { Input, Textarea } from "@heroui/input";
 import { Select, SelectItem } from "@heroui/select";
 import { NumberInput } from "@heroui/number-input";
-import { Switch } from "@heroui/switch";
-import { IngredientsSelector } from "./IngredientsSelector";
-import { Dish, Category, Ingredient, Price } from "@/types/models";
+import { Dish, Category, Price } from "@/types/models";
 import { useRouter } from "next/navigation";
-import { Check, Trash2, X } from "lucide-react";
+import { Trash2, X } from "lucide-react";
 import { createDish, updateDish } from "@/actions/products/dishes";
+import { AllergensSelector } from "./AllergensSelector";
 
 type FormValues = {
   name: string;
   category: string;
-  ingredients: string[];
   description: string;
-  status: boolean;
   prices: Price[];
+  allergens: number[];
 };
 
 interface DishFormProps {
-  ingredientCategories: Category[];
   dishCategories: Category[];
-  ingredients: Ingredient[];
   initialData?: Dish;
   restaurantId: string;
 }
 
 export function DishForm({
-  ingredientCategories,
   dishCategories,
-  ingredients,
   initialData,
   restaurantId,
 }: DishFormProps) {
@@ -44,9 +38,8 @@ export function DishForm({
       name: initialData?.name ?? "",
       category: initialData?.category ?? "",
       description: initialData?.description ?? "",
-      status: initialData?.status ?? true,
-      ingredients: initialData?.ingredients,
       prices: initialData?.prices ?? [{ label: "", value: 0 }],
+      allergens: initialData?.allergens ?? [],
     },
   });
 
@@ -155,38 +148,6 @@ export function DishForm({
         )}
       />
       <div className="flex flex-col gap-2">
-        <p className="text-sm">Stato</p>
-        <Controller
-          control={control}
-          name="status"
-          render={({ field }) => (
-            <Switch
-              isSelected={field.value}
-              onValueChange={field.onChange}
-              color="success"
-              classNames={{
-                base: [
-                  "inline-flex flex-row-reverse w-full max-w-full lg:max-w-96 m-0",
-                  "p-2 border border-default rounded-xl bg-content2",
-                  "justify-between cursor-pointer",
-                ],
-                label: "w-full",
-                wrapper: "bg-danger",
-              }}
-              startContent={<Check color="#EEEEEE" />}
-              endContent={<X color="#EEEEEE" />}
-            >
-              <div className="flex flex-col gap-1">
-                <p className="text-sm">Disponibile</p>
-                <p className="text-foreground text-xs">
-                  Il piatto sarà utilizzabile nel menu
-                </p>
-              </div>
-            </Switch>
-          )}
-        />
-      </div>
-      <div className="flex flex-col gap-2">
         <div className="flex justify-between items-center lg:w-96">
           <p className="text-sm">Prezzi</p>
           <p
@@ -257,16 +218,10 @@ export function DishForm({
         ))}
       </div>
       <Controller
-        name="ingredients"
+        name="allergens"
         control={control}
-        defaultValue={[]}
         render={({ field }) => (
-          <IngredientsSelector
-            ingredientCategories={ingredientCategories}
-            ingredients={ingredients}
-            value={field.value}
-            onChange={field.onChange}
-          />
+          <AllergensSelector value={field.value} onChange={field.onChange} />
         )}
       />
       <Button

@@ -24,10 +24,7 @@ export const ROUTES = [
   },
   {
     label: "Configurazione",
-    items: [
-      { label: "Ingredienti", path: "ingredients", icon: Apple },
-      { label: "Categorie", path: "categories", icon: ChartBarStacked },
-    ],
+    items: [{ label: "Categorie", path: "categories", icon: ChartBarStacked }],
   },
 ];
 
@@ -46,17 +43,4 @@ export const ALLERGENS = new Map<number, string>([
   [12, "Anidride solforosa e solfiti"],
   [13, "Lupini"],
   [14, "Molluschi"],
-]);
-
-export const INGREDIENT_CATEGORIES = new Map<string, string>([
-  ["VEGETABLES_GREENS", "Verdure e Ortaggi"],
-  ["DAIRY_CHEESE", "Latticini e Formaggi"],
-  ["MEAT", "Carne"],
-  ["FISH_SEAFOOD", "Pesce e Frutti di Mare"],
-  ["GRAINS_CEREALS", "Cereali e Derivati"],
-  ["HERBS_SPICES", "Erbe e Spezie"],
-  ["SAUCES_CONDIMENTS", "Salse e Condimenti"],
-  ["FATS_OILS", "Grassi e Oli"],
-  ["EGGS", "Uova"],
-  ["NUTS_SEEDS", "Frutta Secca e Semi"],
 ]);

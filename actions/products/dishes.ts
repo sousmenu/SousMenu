@@ -9,14 +9,20 @@ import { DishDocument } from "@/types/documents";
 import { mapDishModelToDocument, mapDishModelToUpdate } from "@/utils/mappers";
 
 export async function createDish(
-  dish: Omit<Dish, "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt">,
+  dish: Omit<
+    Dish,
+    "_id" | "restaurantId" | "status" | "type" | "createdAt" | "updatedAt"
+  >,
   restaurantId: string,
 ) {
   try {
     await ensureRestaurantAccess(restaurantId);
 
     const db = await getDatabase();
-    const document = mapDishModelToDocument(dish, restaurantId);
+    const document = mapDishModelToDocument(
+      { ...dish, status: true },
+      restaurantId,
+    );
 
     await db.collection<DishDocument>("products").insertOne(document);
 
@@ -30,7 +36,10 @@ export async function createDish(
 
 export async function updateDish(
   id: string,
-  dish: Omit<Dish, "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt">,
+  dish: Omit<
+    Dish,
+    "_id" | "restaurantId" | "status" | "type" | "createdAt" | "updatedAt"
+  >,
   restaurantId: string,
 ) {
   try {
@@ -39,7 +48,7 @@ export async function updateDish(
     if (!ObjectId.isValid(id)) return { success: false, error: "Invalid id" };
 
     const db = await getDatabase();
-    const update = mapDishModelToUpdate(dish);
+    const update = mapDishModelToUpdate({ ...dish, status: true });
 
     await db.collection<DishDocument>("products").updateOne(
       {

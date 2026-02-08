@@ -2,7 +2,7 @@
 
 import StatusChip from "@/components/UI/chips/StatusChip";
 import StatusCircle from "@/components/UI/chips/StatusCircle";
-import { Dish, Category, Ingredient } from "@/types/models";
+import { Dish, Category } from "@/types/models";
 import { Button } from "@heroui/button";
 import {
   Table,
@@ -18,24 +18,21 @@ import DeleteDishModal from "../modals/DeleteDishModal";
 import { useDisclosure } from "@heroui/modal";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { createCategoriesMap, createIngredientsMap } from "@/utils/helpers";
+import { createCategoriesMap } from "@/utils/helpers";
 
 interface DishesTableProps {
   dishes: Dish[];
-  ingredients: Ingredient[];
   dishCategories: Category[];
 }
 
 export default function DishesTable({
   dishes,
-  ingredients,
   dishCategories,
 }: DishesTableProps) {
   const pathname = usePathname();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [selectedDish, setSelectedDish] = useState<Dish | null>(null);
 
-  const ingredientsMap = createIngredientsMap(ingredients);
   const dishCategoriesMap = createCategoriesMap(dishCategories);
 
   const handleDeleteClick = (dish: Dish) => {
@@ -51,9 +48,6 @@ export default function DishesTable({
           <TableColumn className="hidden md:table-cell">Categoria</TableColumn>
           <TableColumn className="hidden md:table-cell">
             Descrizione
-          </TableColumn>
-          <TableColumn className="hidden md:table-cell">
-            Ingredienti
           </TableColumn>
           <TableColumn className="hidden md:table-cell">Stato</TableColumn>
           <TableColumn className="hidden md:table-cell" align="end">
@@ -75,13 +69,6 @@ export default function DishesTable({
               </TableCell>
               <TableCell className="hidden md:table-cell">
                 {dish.description}
-              </TableCell>
-              <TableCell className="hidden md:table-cell">
-                {dish.ingredients
-                  .map(
-                    (ingredient) => ingredientsMap[ingredient]?.name || "[N.D]",
-                  )
-                  .join(", ")}
               </TableCell>
               <TableCell className="hidden md:table-cell">
                 <StatusChip status={dish.status} />

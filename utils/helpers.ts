@@ -1,4 +1,4 @@
-import { Category, Ingredient, MenuDetailed, Product } from "../types/models";
+import { Category, MenuDetailed, Product } from "../types/models";
 
 export function sortMenu(menu: MenuDetailed) {
   const dishes = menu.products.filter((product) => product.type == "dish");
@@ -7,15 +7,6 @@ export function sortMenu(menu: MenuDetailed) {
   const services = menu.products.filter((product) => product.type == "service");
 
   return { ...menu, products: [...dishes, ...drinks, ...extras, ...services] };
-}
-
-export function createIngredientsMap(ingredients: Ingredient[]) {
-  const ingredientsMap: Record<string, Ingredient> = {};
-  ingredients.forEach((ing) => {
-    ingredientsMap[ing._id] = ing;
-  });
-
-  return ingredientsMap;
 }
 
 export function createProductsMap(products: Product[]) {

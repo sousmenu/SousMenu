@@ -9,17 +9,15 @@ import { Key, useState } from "react";
 interface CategoriesViewProps {
   dishCategories: Category[];
   drinkCategories: Category[];
-  ingredientCategories: Category[];
 }
 
 export default function CategoriesView({
   dishCategories,
   drinkCategories,
-  ingredientCategories,
 }: CategoriesViewProps) {
   const [activeTab, setActiveTab] = useState(() => {
     if (typeof window === "undefined") return "dishes";
-    
+
     return localStorage.getItem("categoriesTab") || "dishes";
   });
 
@@ -63,18 +61,6 @@ export default function CategoriesView({
         className="flex flex-col gap-4"
       >
         <CategoriesTab categories={drinkCategories} type="drink" />
-      </Tab>
-      <Tab
-        key="ingredients"
-        title={
-          <div className="flex items-center space-x-2">
-            <Apple size={16} />
-            <span>Ingredienti</span>
-          </div>
-        }
-        className="flex flex-col gap-4"
-      >
-        <CategoriesTab categories={ingredientCategories} type="ingredient" />
       </Tab>
     </Tabs>
   );

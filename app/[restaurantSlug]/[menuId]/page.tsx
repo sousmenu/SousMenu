@@ -1,6 +1,5 @@
 import MenuView from "@/components/pages/restaurants/menus/pages/menu/MenuView";
 import { fetchCategories } from "@/services/categories/categories";
-import { fetchIngredients } from "@/services/ingredients/ingredients";
 import { fetchMenuDetailed } from "@/services/menus/menus";
 import { fetchRestaurantBySlug } from "@/services/restaurants/restaurants";
 import { sortMenu } from "@/utils/helpers";
@@ -16,20 +15,15 @@ export default async function RestaurantMenu({ params }: RestaurantMenuProps) {
   const restaurant = await fetchRestaurantBySlug(restaurantSlug);
   if (!restaurant) redirect("/");
 
-  const [menu, ingredients, categories] = await Promise.all([
+  const [menu, categories] = await Promise.all([
     fetchMenuDetailed(menuId, restaurant._id),
-    fetchIngredients(restaurant._id),
     fetchCategories(restaurant._id),
   ]);
   if (!menu) redirect(`/restaurants/${restaurant.slug}/menus`);
 
   return (
     <div className="bg-content2 md:pt-8">
-      <MenuView
-        menu={sortMenu(menu)}
-        ingredients={ingredients}
-        categories={categories}
-      />
+      <MenuView menu={sortMenu(menu)} categories={categories} />
     </div>
   );
 }

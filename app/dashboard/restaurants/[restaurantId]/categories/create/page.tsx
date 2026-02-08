@@ -17,9 +17,8 @@ export default async function CategoriesCreate({
   const user = await canAccessRestaurant(restaurantId);
   if (!user) redirect("/login");
 
-  let currentType = type as "dish" | "drink" | "ingredient";
-  if (!currentType || (currentType != "drink" && currentType != "ingredient"))
-    currentType = "dish";
+  let currentType = type as "dish" | "drink";
+  if (!currentType || currentType != "drink") currentType = "dish";
 
   return (
     <div className="flex flex-col gap-4">

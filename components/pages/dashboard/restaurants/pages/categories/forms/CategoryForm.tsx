@@ -20,7 +20,7 @@ type FormValues = {
 interface CategoryFormProps {
   initialData?: Category;
   restaurantId: string;
-  type: "dish" | "drink" | "ingredient";
+  type: "dish" | "drink";
 }
 
 export function CategoryForm({
@@ -105,7 +105,6 @@ export function CategoryForm({
             items={[
               { key: "dish", label: "Piatti" },
               { key: "drink", label: "Bevande" },
-              { key: "ingredient", label: "Ingredienti" },
             ]}
             label="Categoria"
             labelPlacement="outside-top"

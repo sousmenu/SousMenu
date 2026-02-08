@@ -33,13 +33,13 @@ export type Product = Dish | Drink | Service | Extra;
 export type Dish = {
   _id: string;
   name: string;
-  ingredients: string[];
   prices: Price[];
   category: string;
   description: string;
   status: boolean;
   restaurantId: string;
   type: "dish";
+  allergens: number[];
   createdAt: Date;
   updatedAt?: Date;
 };
@@ -81,18 +81,7 @@ export type Service = {
   updatedAt?: Date;
 };
 
-export type Ingredient = {
-  _id: string;
-  name: string;
-  category: string;
-  allergens: number[];
-  status: boolean;
-  restaurantId: string;
-  createdAt: Date;
-  updatedAt?: Date;
-};
-
-export type CategoryType = "dish" | "drink" | "ingredient";
+export type CategoryType = "dish" | "drink";
 export type Category = {
   _id: string;
   restaurantId: string;
