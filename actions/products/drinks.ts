@@ -12,7 +12,10 @@ import {
 } from "@/utils/mappers";
 
 export async function createDrink(
-  drink: Omit<Drink, "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt">,
+  drink: Omit<
+    Drink,
+    "_id" | "restaurantId" | "type" | "status" | "createdAt" | "updatedAt"
+  >,
   restaurantId: string,
 ) {
   try {
@@ -33,7 +36,10 @@ export async function createDrink(
 
 export async function updateDrink(
   id: string,
-  drink: Omit<Drink, "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt">,
+  drink: Omit<
+    Drink,
+    "_id" | "restaurantId" | "type" | "status" | "createdAt" | "updatedAt"
+  >,
   restaurantId: string,
 ) {
   try {

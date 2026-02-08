@@ -234,7 +234,7 @@ export function mapDrinkDocumentToModel(doc: DrinkDocument): Drink {
 export function mapDrinkModelToDocument(
   drink: Omit<
     Drink,
-    "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt"
+    "_id" | "restaurantId" | "type" | "status" | "createdAt" | "updatedAt"
   >,
   restaurantId: string,
 ): DrinkDocument {
@@ -248,7 +248,7 @@ export function mapDrinkModelToDocument(
     })),
     category: drink.category,
     description: drink.description,
-    status: drink.status,
+    status: true,
     type: "drink",
     createdAt: new Date(),
   };
@@ -257,7 +257,7 @@ export function mapDrinkModelToDocument(
 export function mapDrinkModelToUpdate(
   drink: Omit<
     Drink,
-    "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt"
+    "_id" | "restaurantId" | "type" | "status" | "createdAt" | "updatedAt"
   >,
 ): Partial<DrinkDocument> {
   return {
@@ -268,7 +268,7 @@ export function mapDrinkModelToUpdate(
     })),
     category: drink.category,
     description: drink.description,
-    status: drink.status,
+    status: true,
     updatedAt: new Date(),
   };
 }

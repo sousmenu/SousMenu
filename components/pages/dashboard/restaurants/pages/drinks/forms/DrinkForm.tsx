@@ -15,7 +15,6 @@ type FormValues = {
   name: string;
   category: string;
   description: string;
-  status: boolean;
   prices: Price[];
 };
 
@@ -38,7 +37,6 @@ export function DrinkForm({
       name: initialData?.name ?? "",
       category: initialData?.category ?? "",
       description: initialData?.description ?? "",
-      status: initialData?.status ?? true,
       prices: initialData?.prices ?? [{ label: "", value: 0 }],
     },
   });
@@ -147,38 +145,6 @@ export function DrinkForm({
           />
         )}
       />
-      <div className="flex flex-col gap-2">
-        <p className="text-sm">Stato</p>
-        <Controller
-          control={control}
-          name="status"
-          render={({ field }) => (
-            <Switch
-              isSelected={field.value}
-              onValueChange={field.onChange}
-              color="success"
-              classNames={{
-                base: [
-                  "inline-flex flex-row-reverse w-full max-w-full lg:max-w-96 m-0",
-                  "p-2 border border-default rounded-xl bg-content2",
-                  "justify-between cursor-pointer",
-                ],
-                label: "w-full",
-                wrapper: "bg-danger",
-              }}
-              startContent={<Check color="#EEEEEE" />}
-              endContent={<X color="#EEEEEE" />}
-            >
-              <div className="flex flex-col gap-1">
-                <p className="text-sm">Disponibile</p>
-                <p className="text-foreground text-xs">
-                  La bevanda sarà utilizzabile nel menu
-                </p>
-              </div>
-            </Switch>
-          )}
-        />
-      </div>
       <div className="flex flex-col gap-2">
         <div className="flex justify-between items-center lg:w-96">
           <p className="text-sm">Prezzi</p>
