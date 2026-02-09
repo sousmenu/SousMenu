@@ -31,6 +31,7 @@ export function mapRestaurantDocumentToModel(
     description: doc.description,
     slug: doc.slug,
     address: doc.address,
+    menus: doc.menus.map((menu) => menu.toString()),
     allowedUsers: doc.allowedUsers,
     createdAt: doc.createdAt,
     updatedAt: doc.updatedAt,
@@ -40,7 +41,7 @@ export function mapRestaurantDocumentToModel(
 export function mapRestaurantModelToDocument(
   restaurant: Omit<
     Restaurant,
-    "_id" | "allowedUsers" | "createdAt" | "updatedAt" | "slug"
+    "_id" | "allowedUsers" | "createdAt" | "updatedAt" | "slug" | "menus"
   >,
   slug: string,
   userId: string,
@@ -52,6 +53,7 @@ export function mapRestaurantModelToDocument(
     description: restaurant.description,
     address: restaurant.address,
     slug,
+    menus: [],
     allowedUsers: [userId],
     createdAt: now,
     updatedAt: now,

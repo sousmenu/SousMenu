@@ -2,7 +2,7 @@
 
 import { getDatabase } from "@/lib/mongodb";
 import { ensureRestaurantAccess } from "@/services/auth/auth";
-import { MenuDocument } from "@/types/documents";
+import { MenuDocument, RestaurantDocument } from "@/types/documents";
 import { mapMenuModelToDocument, mapMenuModelToUpdate } from "@/utils/mappers";
 import { Menu } from "@/types/models";
 import { ObjectId } from "mongodb";
@@ -21,7 +21,17 @@ export async function createMenu(
     const menuDocument = mapMenuModelToDocument(menu, restaurantId);
 
     const db = await getDatabase();
-    await db.collection<MenuDocument>("menus").insertOne(menuDocument);
+    const result = await db
+      .collection<MenuDocument>("menus")
+      .insertOne(menuDocument);
+
+    // Add menu to the restaurant
+    await db
+      .collection<RestaurantDocument>("restaurants")
+      .updateOne(
+        { _id: new ObjectId(restaurantId) },
+        { $push: { menus: result.insertedId } },
+      );
 
     revalidatePath(`/dashboard/restaurants/${restaurantId}/menus`);
     return { success: true };
@@ -80,10 +90,17 @@ export async function deleteMenu(id: string, restaurantId: string) {
 
     const db = await getDatabase();
 
-    const result = await db.collection<MenuDocument>("menus").deleteOne({
+    await db.collection<MenuDocument>("menus").deleteOne({
       _id: new ObjectId(id),
       restaurantId: new ObjectId(restaurantId),
     });
+
+    await db
+      .collection<RestaurantDocument>("restaurants")
+      .updateOne(
+        { _id: new ObjectId(restaurantId) },
+        { $pull: { menus: new ObjectId(id) } },
+      );
 
     revalidatePath(`/dashboard/restaurants/${restaurantId}/menus`);
     return { success: true };

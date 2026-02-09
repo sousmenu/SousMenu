@@ -7,6 +7,7 @@ export type RestaurantDocument = {
   description: string;
   slug: string;
   address: string;
+  menus: ObjectId[];
   allowedUsers: string[];
   createdAt: Date;
   updatedAt?: Date;
