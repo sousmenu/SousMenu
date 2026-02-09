@@ -15,10 +15,9 @@ export default async function Menus({ params }: MenusProps) {
   const user = await canAccessRestaurant(restaurantId);
   if (!user) redirect("/login");
 
-  const [menus, products, restaurant] = await Promise.all([
+  const [menus, restaurant] = await Promise.all([
     fetchOrderedMenus(restaurantId),
-    fetchProducts(restaurantId),
-    fetchRestaurantById(restaurantId)
+    fetchRestaurantById(restaurantId),
   ]);
 
   return (
@@ -26,7 +25,6 @@ export default async function Menus({ params }: MenusProps) {
       <p className="text-foreground font-bold text-lg md:text-xl">Menu</p>
       <MenusView
         menus={menus}
-        products={products}
         restaurantId={restaurantId}
         restaurantSlug={restaurant!.slug}
       />

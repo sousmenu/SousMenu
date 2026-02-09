@@ -5,20 +5,18 @@ import { Button } from "@heroui/button";
 import { Plus, QrCode } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { Menu, Product } from "@/types/models";
-import MenusTable from "./tables/MenusTable";
+import { Menu } from "@/types/models";
 import { usePathname } from "next/navigation";
+import MenusGrid from "./grids/MenusGrid";
 
 interface MenusViewProps {
   menus: Menu[];
-  products: Product[];
   restaurantId: string;
   restaurantSlug: string;
 }
 
 export default function MenusView({
   menus,
-  products,
   restaurantId,
   restaurantSlug,
 }: MenusViewProps) {
@@ -57,9 +55,8 @@ export default function MenusView({
           </Button>
         </div>
       </div>
-      <MenusTable
+      <MenusGrid
         menus={filteredMenus}
-        products={products}
         restaurantId={restaurantId}
       />
     </>
