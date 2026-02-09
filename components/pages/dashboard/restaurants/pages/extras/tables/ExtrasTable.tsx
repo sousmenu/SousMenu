@@ -1,6 +1,5 @@
 "use client";
 
-import StatusChip from "@/components/UI/chips/StatusChip";
 import StatusCircle from "@/components/UI/chips/StatusCircle";
 import { Extra } from "@/types/models";
 import { Button } from "@heroui/button";
@@ -18,13 +17,18 @@ import { useDisclosure } from "@heroui/modal";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import DeleteExtraModal from "../modals/DeleteExtraModal";
-import { select } from "@heroui/react";
+import StatusSwitch from "@/components/common/StatusSwitch";
+import { updateExtraStatus } from "@/actions/products/extras";
 
 interface ExtrasTableProps {
   extras: Extra[];
+  restaurantId: string;
 }
 
-export default function ExtrasTable({ extras }: ExtrasTableProps) {
+export default function ExtrasTable({
+  extras,
+  restaurantId,
+}: ExtrasTableProps) {
   const pathname = usePathname();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [selectedExtra, setSelectedExtra] = useState<Extra | null>(null);
@@ -64,7 +68,13 @@ export default function ExtrasTable({ extras }: ExtrasTableProps) {
                 {extra.price}
               </TableCell>
               <TableCell className="hidden md:table-cell">
-                <StatusChip status={extra.status} />
+                <StatusSwitch
+                  id={extra._id}
+                  status={extra.status}
+                  onChange={(id, status) =>
+                    updateExtraStatus(id, status, restaurantId)
+                  }
+                />
               </TableCell>
               <TableCell>
                 <div className="flex gap-2 justify-end">

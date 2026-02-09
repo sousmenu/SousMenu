@@ -315,14 +315,14 @@ export function mapExtraModelToDocument(
 export function mapExtraModelToUpdate(
   extra: Omit<
     Extra,
-    "_id" | "restaurantId" | "type" | "status" | "createdAt" | "updatedAt"
+    "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt"
   >,
 ): Partial<ExtraDocument> {
   return {
     name: extra.name,
     description: extra.description,
     price: Number(extra.price),
-    status: true,
+    status: extra.status,
     updatedAt: new Date(),
   };
 }

@@ -20,7 +20,7 @@ export default async function Extras({ params }: ExtrasProps) {
       <p className="text-foreground font-bold text-lg md:text-xl">
         Supplementi
       </p>
-      <ExtrasView extras={extras} />
+      <ExtrasView extras={extras} restaurantId={restaurantId} />
     </div>
   );
 }

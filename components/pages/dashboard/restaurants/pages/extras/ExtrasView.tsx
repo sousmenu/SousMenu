@@ -11,9 +11,10 @@ import ExtrasTable from "./tables/ExtrasTable";
 
 interface ExtrasViewProps {
   extras: Extra[];
+  restaurantId: string;
 }
 
-export default function ExtrasView({ extras }: ExtrasViewProps) {
+export default function ExtrasView({ extras, restaurantId }: ExtrasViewProps) {
   const pathname = usePathname();
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -42,7 +43,7 @@ export default function ExtrasView({ extras }: ExtrasViewProps) {
           <Plus />
         </Button>
       </div>
-      <ExtrasTable extras={filteredExtras} />
+      <ExtrasTable extras={filteredExtras} restaurantId={restaurantId} />
     </>
   );
 }

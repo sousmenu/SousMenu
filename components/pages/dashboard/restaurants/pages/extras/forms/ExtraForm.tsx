@@ -34,7 +34,11 @@ export function ExtraForm({ initialData, restaurantId }: ExtraFormProps) {
   async function onSubmit(data: FormValues) {
     try {
       const result = isEditMode
-        ? await updateExtra(initialData._id, data, restaurantId)
+        ? await updateExtra(
+            initialData._id,
+            { ...data, status: initialData.status },
+            restaurantId,
+          )
         : await createExtra(data, restaurantId);
       if (result.success) {
         router.back();
