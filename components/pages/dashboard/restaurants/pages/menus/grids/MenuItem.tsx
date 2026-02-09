@@ -10,26 +10,39 @@ interface MenuItemProps {
   menu: Menu;
   restaurantId: string;
   handleDeleteClick: (menu: Menu) => void;
+  dragAttributes?: any;
+  dragListeners?: any;
 }
 
 export default function MenuItem({
   menu,
   restaurantId,
   handleDeleteClick,
+  dragAttributes,
+  dragListeners,
 }: MenuItemProps) {
   const pathname = usePathname();
 
   return (
     <div
       key={menu._id}
-      className="bg-background rounded-xl border border-default p-4 flex justify-between items-center"
+      className="bg-background rounded-xl border border-default p-4 pl-3 flex justify-between items-center"
     >
-      <div>
-        <p className="font-semibold">{menu.name}</p>
-        <p className="text-sm text-foreground/70">
-          {menu.products.length} prodott
-          {menu.products.length == 1 ? "o" : "i"}
-        </p>
+      <div className="flex gap-2 items-center">
+        <div
+          {...dragListeners}
+          {...dragAttributes}
+          className="cursor-grab text-foreground/70 touch-none"
+        >
+          ⠿
+        </div>
+        <div>
+          <p className="font-semibold">{menu.name}</p>
+          <p className="text-sm text-foreground/70">
+            {menu.products.length} prodott
+            {menu.products.length == 1 ? "o" : "i"}
+          </p>
+        </div>
       </div>
       <div className="flex gap-2 justify-end">
         <StatusSwitch

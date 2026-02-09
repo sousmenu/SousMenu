@@ -112,3 +112,26 @@ export async function deleteMenu(id: string, restaurantId: string) {
     };
   }
 }
+
+export async function reorderMenus(
+  restaurantId: string,
+  orderedMenus: string[],
+) {
+  await ensureRestaurantAccess(restaurantId);
+
+  if (!ObjectId.isValid(restaurantId)) {
+    return { success: false, error: "Invalid id" };
+  }
+
+  const db = await getDatabase();
+
+  await db.collection<RestaurantDocument>("restaurants").updateOne(
+    { _id: new ObjectId(restaurantId) },
+    {
+      $set: {
+        menus: orderedMenus.map((id) => new ObjectId(id)),
+        updatedAt: new Date(),
+      },
+    },
+  );
+}

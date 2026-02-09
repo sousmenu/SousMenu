@@ -1,8 +1,18 @@
+"use client";
+
+import { DndContext, closestCenter, DragEndEvent } from "@dnd-kit/core";
+import {
+  SortableContext,
+  rectSortingStrategy,
+  arrayMove,
+} from "@dnd-kit/sortable";
 import { Menu } from "@/types/models";
 import { useDisclosure } from "@heroui/react";
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import DeleteMenuModal from "../modals/DeleteMenuModal";
-import MenuItem from "./MenuItem";
+import { reorderMenus } from "@/actions/menus/menus";
+import SortableMenuItem from "./SortableMenuItem";
+import { createMenusMap } from "@/utils/helpers";
 
 interface MenusGridProps {
   menus: Menu[];
@@ -10,6 +20,9 @@ interface MenusGridProps {
 }
 
 export default function MenusGrid({ menus, restaurantId }: MenusGridProps) {
+  const menusMap = useMemo(() => createMenusMap(menus), [menus]);
+  const [menuOrder, setMenuOrder] = useState<string[]>(menus.map((m) => m._id));
+
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [selectedMenu, setSelectedMenu] = useState<Menu | null>(null);
 
@@ -18,18 +31,49 @@ export default function MenusGrid({ menus, restaurantId }: MenusGridProps) {
     onOpen();
   };
 
+  function handleDragEnd(event: DragEndEvent) {
+    const { active, over } = event;
+
+    if (!over || active.id === over.id) return;
+
+    setMenuOrder((items) => {
+      const oldIndex = items.indexOf(active.id as string);
+      const newIndex = items.indexOf(over.id as string);
+
+      return arrayMove(items, oldIndex, newIndex);
+    });
+  }
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      reorderMenus(restaurantId, menuOrder);
+    }, 500);
+
+    return () => clearTimeout(timeout);
+  }, [menuOrder, restaurantId]);
+
   return (
     <>
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-        {menus.map((menu) => (
-          <MenuItem
-            key={menu._id}
-            menu={menu}
-            restaurantId={restaurantId}
-            handleDeleteClick={handleDeleteClick}
-          />
-        ))}
-      </div>
+      <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+        <SortableContext items={menuOrder} strategy={rectSortingStrategy}>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+            {menuOrder.map((menuId) => {
+              const menu = menusMap[menuId];
+              if (!menu) return null;
+
+              return (
+                <SortableMenuItem
+                  key={menuId}
+                  id={menuId}
+                  menu={menu}
+                  restaurantId={restaurantId}
+                  handleDeleteClick={handleDeleteClick}
+                />
+              );
+            })}
+          </div>
+        </SortableContext>
+      </DndContext>
       <DeleteMenuModal
         isOpen={isOpen}
         onOpenChange={onOpenChange}
