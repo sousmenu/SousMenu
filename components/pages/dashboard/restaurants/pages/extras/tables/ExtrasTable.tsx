@@ -18,7 +18,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import DeleteExtraModal from "../modals/DeleteExtraModal";
 import StatusSwitch from "@/components/common/StatusSwitch";
-import { updateExtraStatus } from "@/actions/products/extras";
+import { updateExtra } from "@/actions/products/extras";
 
 interface ExtrasTableProps {
   extras: Extra[];
@@ -72,7 +72,7 @@ export default function ExtrasTable({
                   id={extra._id}
                   status={extra.status}
                   onChange={(id, status) =>
-                    updateExtraStatus(id, status, restaurantId)
+                    updateExtra(id, { ...extra, status: status }, restaurantId)
                   }
                 />
               </TableCell>

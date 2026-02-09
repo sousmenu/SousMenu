@@ -18,7 +18,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import DeleteServiceModal from "../modals/DeleteServiceModal";
 import StatusSwitch from "@/components/common/StatusSwitch";
-import { updateServiceStatus } from "@/actions/products/services";
+import { updateService } from "@/actions/products/services";
 
 interface ServicesTableProps {
   services: Service[];
@@ -72,7 +72,11 @@ export default function ServicesTable({
                   id={service._id}
                   status={service.status}
                   onChange={(id, status) =>
-                    updateServiceStatus(id, status, restaurantId)
+                    updateService(
+                      id,
+                      { ...service, status: status },
+                      restaurantId,
+                    )
                   }
                 />
               </TableCell>

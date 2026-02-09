@@ -71,39 +71,6 @@ export async function updateService(
   }
 }
 
-export async function updateServiceStatus(
-  id: string,
-  status: boolean,
-  restaurantId: string,
-) {
-  try {
-    await ensureRestaurantAccess(restaurantId);
-
-    if (!ObjectId.isValid(id)) {
-      return { success: false, error: "Invalid service id" };
-    }
-
-    const db = await getDatabase();
-    const result = await db.collection<ServiceDocument>("products").updateOne(
-      {
-        _id: new ObjectId(id),
-        restaurantId: new ObjectId(restaurantId),
-        type: "service",
-      },
-      {
-        $set: { status },
-      },
-    );
-
-    revalidatePath(`/dashboard/restaurants/${restaurantId}/services`);
-
-    return { success: true };
-  } catch (error: any) {
-    console.error("Update service error:", error);
-    return { success: false, error: error.message };
-  }
-}
-
 export async function deleteService(id: string, restaurantId: string) {
   try {
     await ensureRestaurantAccess(restaurantId);

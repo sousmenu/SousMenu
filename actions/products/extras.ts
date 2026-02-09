@@ -69,39 +69,6 @@ export async function updateExtra(
   }
 }
 
-export async function updateExtraStatus(
-  id: string,
-  status: boolean,
-  restaurantId: string,
-) {
-  try {
-    await ensureRestaurantAccess(restaurantId);
-
-    if (!ObjectId.isValid(id)) {
-      return { success: false, error: "Invalid extra id" };
-    }
-
-    const db = await getDatabase();
-    const result = await db.collection<ExtraDocument>("products").updateOne(
-      {
-        _id: new ObjectId(id),
-        restaurantId: new ObjectId(restaurantId),
-        type: "extra",
-      },
-      {
-        $set: { status },
-      },
-    );
-
-    revalidatePath(`/dashboard/restaurants/${restaurantId}/extras`);
-
-    return { success: true };
-  } catch (error: any) {
-    console.error("Update service error:", error);
-    return { success: false, error: error.message };
-  }
-}
-
 export async function deleteExtra(id: string, restaurantId: string) {
   try {
     await ensureRestaurantAccess(restaurantId);
