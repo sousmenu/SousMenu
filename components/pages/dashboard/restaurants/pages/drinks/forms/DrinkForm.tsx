@@ -9,6 +9,7 @@ import { Category, Drink, Price } from "@/types/models";
 import { useRouter } from "next/navigation";
 import { Trash2 } from "lucide-react";
 import { createDrink, updateDrink } from "@/actions/products/drinks";
+import { init } from "next/dist/compiled/webpack/webpack";
 
 type FormValues = {
   name: string;
@@ -48,7 +49,11 @@ export function DrinkForm({
   async function onSubmit(data: FormValues) {
     try {
       const result = isEditMode
-        ? await updateDrink(initialData._id, data, restaurantId)
+        ? await updateDrink(
+            initialData._id,
+            { ...data, status: initialData.status },
+            restaurantId,
+          )
         : await createDrink(data, restaurantId);
       if (result.success) {
         router.back();

@@ -12,11 +12,13 @@ import DrinksTable from "./tables/DrinksTable";
 interface DrinksViewProps {
   drinks: Drink[];
   drinkCategories: Category[];
+  restaurantId: string;
 }
 
 export default function DrinksView({
   drinks,
   drinkCategories,
+  restaurantId,
 }: DrinksViewProps) {
   const pathname = usePathname();
   const [searchTerm, setSearchTerm] = useState("");
@@ -43,7 +45,11 @@ export default function DrinksView({
           <Plus />
         </Button>
       </div>
-      <DrinksTable drinkCategories={drinkCategories} drinks={filteredDrinks} />
+      <DrinksTable
+        drinkCategories={drinkCategories}
+        drinks={filteredDrinks}
+        restaurantId={restaurantId}
+      />
     </>
   );
 }

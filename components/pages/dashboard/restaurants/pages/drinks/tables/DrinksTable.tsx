@@ -19,15 +19,19 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import DeleteDrinkModal from "../modals/DeleteDrinkModal";
 import { createCategoriesMap } from "@/utils/helpers";
+import StatusSwitch from "@/components/common/StatusSwitch";
+import { updateDrink } from "@/actions/products/drinks";
 
 interface DrinksTableProps {
   drinks: Drink[];
   drinkCategories: Category[];
+  restaurantId: string;
 }
 
 export default function DrinksTable({
   drinks,
   drinkCategories,
+  restaurantId,
 }: DrinksTableProps) {
   const pathname = usePathname();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
@@ -74,7 +78,13 @@ export default function DrinksTable({
                 {drink.prices.map((price) => price.value).join(" | ")}
               </TableCell>
               <TableCell className="hidden md:table-cell">
-                <StatusChip status={drink.status} />
+                <StatusSwitch
+                  id={drink._id}
+                  status={drink.status}
+                  onChange={(id, status) =>
+                    updateDrink(id, { ...drink, status: status }, restaurantId)
+                  }
+                />
               </TableCell>
               <TableCell>
                 <div className="flex gap-2 justify-end">

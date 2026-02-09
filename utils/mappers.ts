@@ -263,7 +263,7 @@ export function mapDrinkModelToDocument(
 export function mapDrinkModelToUpdate(
   drink: Omit<
     Drink,
-    "_id" | "restaurantId" | "type" | "status" | "createdAt" | "updatedAt"
+    "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt"
   >,
 ): Partial<DrinkDocument> {
   return {
@@ -274,7 +274,7 @@ export function mapDrinkModelToUpdate(
     })),
     category: drink.category,
     description: drink.description,
-    status: true,
+    status: drink.status,
     updatedAt: new Date(),
   };
 }

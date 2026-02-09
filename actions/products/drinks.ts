@@ -38,7 +38,7 @@ export async function updateDrink(
   id: string,
   drink: Omit<
     Drink,
-    "_id" | "restaurantId" | "type" | "status" | "createdAt" | "updatedAt"
+    "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt"
   >,
   restaurantId: string,
 ) {

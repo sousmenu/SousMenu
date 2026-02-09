@@ -22,7 +22,11 @@ export default async function Drinks({ params }: DrinksProps) {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-foreground font-bold text-lg md:text-xl">Bevande</p>
-      <DrinksView drinkCategories={drinkCategories} drinks={drinks} />
+      <DrinksView
+        drinkCategories={drinkCategories}
+        drinks={drinks}
+        restaurantId={restaurantId}
+      />
     </div>
   );
 }
