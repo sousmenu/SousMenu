@@ -34,7 +34,11 @@ export function ServiceForm({ initialData, restaurantId }: ServiceFormProps) {
   async function onSubmit(data: FormValues) {
     try {
       const result = isEditMode
-        ? await updateService(initialData._id, data, restaurantId)
+        ? await updateService(
+            initialData._id,
+            { ...data, status: initialData.status },
+            restaurantId,
+          )
         : await createService(data, restaurantId);
       if (result.success) {
         router.back();

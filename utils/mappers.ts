@@ -363,14 +363,14 @@ export function mapServiceModelToDocument(
 export function mapServiceModelToUpdate(
   service: Omit<
     Service,
-    "_id" | "restaurantId" | "type" | "status" | "createdAt" | "updatedAt"
+    "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt"
   >,
 ): Partial<ServiceDocument> {
   return {
     name: service.name,
     description: service.description,
     price: Number(service.price),
-    status: true,
+    status: service.status,
     updatedAt: new Date(),
   };
 }

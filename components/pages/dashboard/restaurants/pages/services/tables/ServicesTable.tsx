@@ -1,6 +1,5 @@
 "use client";
 
-import StatusChip from "@/components/UI/chips/StatusChip";
 import StatusCircle from "@/components/UI/chips/StatusCircle";
 import { Service } from "@/types/models";
 import { Button } from "@heroui/button";
@@ -18,12 +17,18 @@ import { useDisclosure } from "@heroui/modal";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import DeleteServiceModal from "../modals/DeleteServiceModal";
+import StatusSwitch from "@/components/common/StatusSwitch";
+import { updateServiceStatus } from "@/actions/products/services";
 
 interface ServicesTableProps {
   services: Service[];
+  restaurantId: string;
 }
 
-export default function ServicesTable({ services }: ServicesTableProps) {
+export default function ServicesTable({
+  services,
+  restaurantId,
+}: ServicesTableProps) {
   const pathname = usePathname();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [selectedService, setSelectedService] = useState<Service | null>(null);
@@ -63,7 +68,13 @@ export default function ServicesTable({ services }: ServicesTableProps) {
                 {service.price}
               </TableCell>
               <TableCell className="hidden md:table-cell">
-                <StatusChip status={service.status} />
+                <StatusSwitch
+                  id={service._id}
+                  status={service.status}
+                  onChange={(id, status) =>
+                    updateServiceStatus(id, status, restaurantId)
+                  }
+                />
               </TableCell>
               <TableCell>
                 <div className="flex gap-2 justify-end">

@@ -18,7 +18,7 @@ export default async function Services({ params }: ServicesProps) {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-foreground font-bold text-lg md:text-xl">Servizi</p>
-      <ServicesView services={services} />
+      <ServicesView services={services} restaurantId={restaurantId} />
     </div>
   );
 }

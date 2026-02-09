@@ -11,9 +11,13 @@ import ServicesTable from "./tables/ServicesTable";
 
 interface ServicesViewProps {
   services: Service[];
+  restaurantId: string;
 }
 
-export default function ServicesView({ services }: ServicesViewProps) {
+export default function ServicesView({
+  services,
+  restaurantId,
+}: ServicesViewProps) {
   const pathname = usePathname();
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -39,7 +43,7 @@ export default function ServicesView({ services }: ServicesViewProps) {
           <Plus />
         </Button>
       </div>
-      <ServicesTable services={filteredServices} />
+      <ServicesTable services={filteredServices} restaurantId={restaurantId} />
     </>
   );
 }
