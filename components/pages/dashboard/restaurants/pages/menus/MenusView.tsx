@@ -2,7 +2,7 @@
 
 import Searchbar from "@/components/common/Searchbar";
 import { Button } from "@heroui/button";
-import { Plus } from "lucide-react";
+import { Plus, QrCode } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, Product } from "@/types/models";
@@ -13,12 +13,14 @@ interface MenusViewProps {
   menus: Menu[];
   products: Product[];
   restaurantId: string;
+  restaurantSlug: string;
 }
 
 export default function MenusView({
   menus,
   products,
   restaurantId,
+  restaurantSlug,
 }: MenusViewProps) {
   const pathname = usePathname();
   const [searchTerm, setSearchTerm] = useState("");
@@ -35,15 +37,25 @@ export default function MenusView({
     <>
       <div className="flex justify-between gap-2">
         <Searchbar handleSearch={handleSearch} placeholder="Cerca menu" />
-        <Button
-          as={Link}
-          href={`${pathname}/create`}
-          isIconOnly
-          color="primary"
-          className="font-semibold"
-        >
-          <Plus />
-        </Button>
+        <div className="flex gap-2">
+          <Button
+            as={Link}
+            href={`/${restaurantSlug}`}
+            color="primary"
+            variant="bordered"
+            isIconOnly
+          >
+            <QrCode />
+          </Button>
+          <Button
+            as={Link}
+            href={`${pathname}/create`}
+            isIconOnly
+            color="primary"
+          >
+            <Plus />
+          </Button>
+        </div>
       </div>
       <MenusTable
         menus={filteredMenus}

@@ -1,7 +1,8 @@
 import MenusView from "@/components/pages/dashboard/restaurants/pages/menus/MenusView";
 import { canAccessRestaurant } from "@/services/auth/auth";
-import { fetchMenus, fetchOrderedMenus } from "@/services/menus/menus";
+import { fetchOrderedMenus } from "@/services/menus/menus";
 import { fetchProducts } from "@/services/products/products";
+import { fetchRestaurantById } from "@/services/restaurants/restaurants";
 import { redirect } from "next/navigation";
 
 interface MenusProps {
@@ -14,9 +15,10 @@ export default async function Menus({ params }: MenusProps) {
   const user = await canAccessRestaurant(restaurantId);
   if (!user) redirect("/login");
 
-  const [menus, products] = await Promise.all([
+  const [menus, products, restaurant] = await Promise.all([
     fetchOrderedMenus(restaurantId),
     fetchProducts(restaurantId),
+    fetchRestaurantById(restaurantId)
   ]);
 
   return (
@@ -26,6 +28,7 @@ export default async function Menus({ params }: MenusProps) {
         menus={menus}
         products={products}
         restaurantId={restaurantId}
+        restaurantSlug={restaurant!.slug}
       />
     </div>
   );
