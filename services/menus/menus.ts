@@ -1,11 +1,15 @@
 import { getDatabase } from "@/lib/mongodb";
-import { MenuDocument, ProductDocument } from "@/types/documents";
+import {
+  MenuDocument,
+  ProductDocument,
+  RestaurantDocument,
+} from "@/types/documents";
 import { Menu, MenuDetailed } from "@/types/models";
 import {
   mapMenuDetailedDocumentToModel,
   mapMenuDocumentToModel,
 } from "@/utils/mappers";
-import { Filter, ObjectId } from "mongodb";
+import { Filter, ObjectId, WithId } from "mongodb";
 
 export async function fetchMenus(
   restaurantId: string,
@@ -23,6 +27,33 @@ export async function fetchMenus(
     .toArray();
 
   return menus.map((doc) => mapMenuDocumentToModel(doc));
+}
+
+export async function fetchOrderedMenus(
+  restaurantId: string,
+  filter: Filter<MenuDocument> = {},
+): Promise<Menu[]> {
+  if (!ObjectId.isValid(restaurantId)) return [];
+
+  const db = await getDatabase();
+
+  const restaurant = await db
+    .collection<RestaurantDocument>("restaurants")
+    .findOne({ _id: new ObjectId(restaurantId) });
+
+  if (!restaurant) return [];
+
+  const menus = await db
+    .collection<MenuDocument>("menus")
+    .find({ _id: { $in: restaurant.menus }, ...filter })
+    .toArray();
+
+  const menusById = new Map(menus.map((m) => [m._id!.toString(), m]));
+
+  return restaurant.menus
+    .map((id) => menusById.get(id.toString()))
+    .filter((menu): menu is WithId<MenuDocument> => menu !== undefined)
+    .map(mapMenuDocumentToModel);
 }
 
 export async function fetchMenuById(

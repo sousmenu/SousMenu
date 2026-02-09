@@ -1,6 +1,6 @@
 import MenusView from "@/components/pages/dashboard/restaurants/pages/menus/MenusView";
 import { canAccessRestaurant } from "@/services/auth/auth";
-import { fetchMenus } from "@/services/menus/menus";
+import { fetchMenus, fetchOrderedMenus } from "@/services/menus/menus";
 import { fetchProducts } from "@/services/products/products";
 import { redirect } from "next/navigation";
 
@@ -15,7 +15,7 @@ export default async function Menus({ params }: MenusProps) {
   if (!user) redirect("/login");
 
   const [menus, products] = await Promise.all([
-    fetchMenus(restaurantId),
+    fetchOrderedMenus(restaurantId),
     fetchProducts(restaurantId),
   ]);
 

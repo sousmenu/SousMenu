@@ -1,5 +1,5 @@
 import MenusView from "@/components/pages/restaurants/menus/MenusView";
-import { fetchMenus } from "@/services/menus/menus";
+import { fetchMenus, fetchOrderedMenus } from "@/services/menus/menus";
 import { fetchRestaurantBySlug } from "@/services/restaurants/restaurants";
 import { redirect } from "next/navigation";
 
@@ -15,7 +15,7 @@ export default async function RestaurantMenus({
   const restaurant = await fetchRestaurantBySlug(restaurantSlug);
   if (!restaurant) redirect("/");
 
-  const menus = await fetchMenus(restaurant._id, { status: true });
+  const menus = await fetchOrderedMenus(restaurant._id, { status: true });
 
   return (
     <div className="bg-content2 md:pt-8">
