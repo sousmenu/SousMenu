@@ -19,15 +19,19 @@ import { useDisclosure } from "@heroui/modal";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { createCategoriesMap } from "@/utils/helpers";
+import StatusSwitch from "@/components/common/StatusSwitch";
+import { updateDish } from "@/actions/products/dishes";
 
 interface DishesTableProps {
   dishes: Dish[];
   dishCategories: Category[];
+  restaurantId: string;
 }
 
 export default function DishesTable({
   dishes,
   dishCategories,
+  restaurantId,
 }: DishesTableProps) {
   const pathname = usePathname();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
@@ -74,7 +78,13 @@ export default function DishesTable({
                 {dish.prices.map((price) => price.value).join(" | ")}
               </TableCell>
               <TableCell className="hidden md:table-cell">
-                <StatusChip status={dish.status} />
+                <StatusSwitch
+                  id={dish._id}
+                  status={dish.status}
+                  onChange={(id, status) =>
+                    updateDish(id, { ...dish, status: status }, restaurantId)
+                  }
+                />
               </TableCell>
               <TableCell>
                 <div className="flex gap-2 justify-end">

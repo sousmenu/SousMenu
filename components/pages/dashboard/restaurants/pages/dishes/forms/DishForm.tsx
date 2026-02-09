@@ -51,7 +51,11 @@ export function DishForm({
   async function onSubmit(data: FormValues) {
     try {
       const result = isEditMode
-        ? await updateDish(initialData._id, data, restaurantId)
+        ? await updateDish(
+            initialData._id,
+            { ...data, status: initialData.status },
+            restaurantId,
+          )
         : await createDish(data, restaurantId);
       if (result.success) {
         router.back();

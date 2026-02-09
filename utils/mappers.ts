@@ -203,10 +203,7 @@ export function mapDishModelToDocument(
 }
 
 export function mapDishModelToUpdate(
-  dish: Omit<
-    Dish,
-    "_id" | "restaurantId" | "status" | "type" | "createdAt" | "updatedAt"
-  >,
+  dish: Omit<Dish, "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt">,
 ): Partial<DishDocument> {
   return {
     name: dish.name,
@@ -217,7 +214,7 @@ export function mapDishModelToUpdate(
     allergens: dish.allergens.map((allergen) => Number(allergen)),
     category: dish.category,
     description: dish.description,
-    status: true,
+    status: dish.status,
     updatedAt: new Date(),
   };
 }

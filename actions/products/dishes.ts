@@ -33,10 +33,7 @@ export async function createDish(
 
 export async function updateDish(
   id: string,
-  dish: Omit<
-    Dish,
-    "_id" | "restaurantId" | "status" | "type" | "createdAt" | "updatedAt"
-  >,
+  dish: Omit<Dish, "_id" | "restaurantId" | "type" | "createdAt" | "updatedAt">,
   restaurantId: string,
 ) {
   try {
