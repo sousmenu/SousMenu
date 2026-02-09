@@ -1,6 +1,5 @@
 "use client";
 
-import StatusCircle from "@/components/UI/chips/StatusCircle";
 import { Extra } from "@/types/models";
 import { Button } from "@heroui/button";
 import {
@@ -49,25 +48,20 @@ export default function ExtrasTable({
           <TableColumn className="hidden md:table-cell" align="end">
             Prezzo (€)
           </TableColumn>
-          <TableColumn className="hidden md:table-cell">Stato</TableColumn>
+          <TableColumn>Stato</TableColumn>
           <TableColumn align="end">Azioni</TableColumn>
         </TableHeader>
         <TableBody emptyContent="Nessun menu trovato">
           {extras.map((extra) => (
             <TableRow key={extra._id}>
-              <TableCell>
-                <div className="flex items-center gap-2">
-                  <StatusCircle status={extra.status} />
-                  {extra.name}
-                </div>
-              </TableCell>
+              <TableCell>{extra.name}</TableCell>
               <TableCell className="hidden md:table-cell">
                 {extra.description}
               </TableCell>
               <TableCell className="hidden md:table-cell text-right">
                 {extra.price}
               </TableCell>
-              <TableCell className="hidden md:table-cell">
+              <TableCell>
                 <StatusSwitch
                   id={extra._id}
                   status={extra.status}

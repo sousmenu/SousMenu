@@ -1,7 +1,5 @@
 "use client";
 
-import StatusChip from "@/components/UI/chips/StatusChip";
-import StatusCircle from "@/components/UI/chips/StatusCircle";
 import { Menu, Product } from "@/types/models";
 import { Button } from "@heroui/button";
 import {
@@ -50,24 +48,19 @@ export default function MenusTable({
         <TableHeader>
           <TableColumn>Nome</TableColumn>
           <TableColumn className="hidden md:table-cell">Prodotti</TableColumn>
-          <TableColumn className="hidden md:table-cell">Stato</TableColumn>
+          <TableColumn>Stato</TableColumn>
           <TableColumn align="end">Azioni</TableColumn>
         </TableHeader>
         <TableBody emptyContent="Nessun menu trovato">
           {menus.map((menu) => (
             <TableRow key={menu._id}>
-              <TableCell>
-                <div className="flex items-center gap-2">
-                  <StatusCircle status={menu.status} />
-                  {menu.name}
-                </div>
-              </TableCell>
+              <TableCell>{menu.name}</TableCell>
               <TableCell className="hidden md:table-cell">
                 {menu.products
                   .map((product) => productsMap[product]?.name || "[N.D]")
                   .join(", ")}
               </TableCell>
-              <TableCell className="hidden md:table-cell">
+              <TableCell>
                 <StatusSwitch
                   id={menu._id}
                   status={menu.status}

@@ -1,7 +1,5 @@
 "use client";
 
-import StatusChip from "@/components/UI/chips/StatusChip";
-import StatusCircle from "@/components/UI/chips/StatusCircle";
 import { Category } from "@/types/models";
 import { Button } from "@heroui/button";
 import {

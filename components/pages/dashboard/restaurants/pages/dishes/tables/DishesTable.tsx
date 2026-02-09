@@ -1,7 +1,5 @@
 "use client";
 
-import StatusChip from "@/components/UI/chips/StatusChip";
-import StatusCircle from "@/components/UI/chips/StatusCircle";
 import { Dish, Category } from "@/types/models";
 import { Button } from "@heroui/button";
 import {
@@ -56,18 +54,13 @@ export default function DishesTable({
           <TableColumn className="hidden md:table-cell" align="end">
             Prezzo (€)
           </TableColumn>
-          <TableColumn className="hidden md:table-cell">Stato</TableColumn>
+          <TableColumn>Stato</TableColumn>
           <TableColumn align="end">Azioni</TableColumn>
         </TableHeader>
         <TableBody emptyContent="Nessun piatto trovato">
           {dishes.map((dish) => (
             <TableRow key={dish._id}>
-              <TableCell>
-                <div className="flex items-center gap-2">
-                  <StatusCircle status={dish.status} />
-                  {dish.name}
-                </div>
-              </TableCell>
+              <TableCell>{dish.name}</TableCell>
               <TableCell className="hidden md:table-cell">
                 {dishCategoriesMap[dish.category]?.name || "[N.D]"}
               </TableCell>
@@ -77,7 +70,7 @@ export default function DishesTable({
               <TableCell className="hidden md:table-cell text-right">
                 {dish.prices.map((price) => price.value).join(" | ")}
               </TableCell>
-              <TableCell className="hidden md:table-cell">
+              <TableCell>
                 <StatusSwitch
                   id={dish._id}
                   status={dish.status}

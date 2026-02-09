@@ -1,6 +1,5 @@
 "use client";
 
-import StatusCircle from "@/components/UI/chips/StatusCircle";
 import { Service } from "@/types/models";
 import { Button } from "@heroui/button";
 import {
@@ -49,25 +48,20 @@ export default function ServicesTable({
           <TableColumn className="hidden md:table-cell" align="end">
             Prezzo (€)
           </TableColumn>
-          <TableColumn className="hidden md:table-cell">Stato</TableColumn>
+          <TableColumn>Stato</TableColumn>
           <TableColumn align="end">Azioni</TableColumn>
         </TableHeader>
         <TableBody emptyContent="Nessun menu trovato">
           {services.map((service) => (
             <TableRow key={service._id}>
-              <TableCell>
-                <div className="flex items-center gap-2">
-                  <StatusCircle status={service.status} />
-                  {service.name}
-                </div>
-              </TableCell>
+              <TableCell>{service.name}</TableCell>
               <TableCell className="hidden md:table-cell">
                 {service.description}
               </TableCell>
               <TableCell className="hidden md:table-cell text-right">
                 {service.price}
               </TableCell>
-              <TableCell className="hidden md:table-cell">
+              <TableCell>
                 <StatusSwitch
                   id={service._id}
                   status={service.status}
