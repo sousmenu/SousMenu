@@ -36,10 +36,7 @@ export async function createMenu(
 
 export async function updateMenu(
   id: string,
-  menu: Omit<
-    Menu,
-    "_id" | "restaurantId" | "status" | "createdAt" | "updatedAt"
-  >,
+  menu: Omit<Menu, "_id" | "restaurantId" | "createdAt" | "updatedAt">,
   restaurantId: string,
 ) {
   try {

@@ -87,17 +87,14 @@ export function mapMenuModelToDocument(
 }
 
 export function mapMenuModelToUpdate(
-  menu: Omit<
-    Menu,
-    "_id" | "restaurantId" | "status" | "createdAt" | "updatedAt"
-  >,
+  menu: Omit<Menu, "_id" | "restaurantId" | "createdAt" | "updatedAt">,
 ): Pick<MenuDocument, "name" | "products" | "status"> & {
   updatedAt: Date;
 } {
   return {
     name: menu.name,
     products: menu.products.map((p) => new ObjectId(p)),
-    status: true,
+    status: menu.status,
     updatedAt: new Date(),
   };
 }

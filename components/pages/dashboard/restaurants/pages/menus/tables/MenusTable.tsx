@@ -19,13 +19,20 @@ import { useDisclosure } from "@heroui/modal";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { createProductsMap } from "@/utils/helpers";
+import StatusSwitch from "@/components/common/StatusSwitch";
+import { updateMenu } from "@/actions/menus/menus";
 
 interface MenusTableProps {
   menus: Menu[];
   products: Product[];
+  restaurantId: string;
 }
 
-export default function MenusTable({ menus, products }: MenusTableProps) {
+export default function MenusTable({
+  menus,
+  products,
+  restaurantId,
+}: MenusTableProps) {
   const pathname = usePathname();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [selectedMenu, setSelectedMenu] = useState<Menu | null>(null);
@@ -61,7 +68,13 @@ export default function MenusTable({ menus, products }: MenusTableProps) {
                   .join(", ")}
               </TableCell>
               <TableCell className="hidden md:table-cell">
-                <StatusChip status={menu.status} />
+                <StatusSwitch
+                  id={menu._id}
+                  status={menu.status}
+                  onChange={(id, status) =>
+                    updateMenu(id, { ...menu, status: status }, restaurantId)
+                  }
+                />
               </TableCell>
               <TableCell>
                 <div className="flex gap-2 justify-end">

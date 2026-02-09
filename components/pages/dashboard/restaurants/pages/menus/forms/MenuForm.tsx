@@ -39,7 +39,11 @@ export function MenuForm({
   async function onSubmit(data: FormValues) {
     try {
       const result = isEditMode
-        ? await updateMenu(initialData._id, data, restaurantId)
+        ? await updateMenu(
+            initialData._id,
+            { ...data, status: initialData.status },
+            restaurantId,
+          )
         : await createMenu(data, restaurantId);
       if (result.success) {
         router.back();

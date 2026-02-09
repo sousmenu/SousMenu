@@ -22,7 +22,11 @@ export default async function Menus({ params }: MenusProps) {
   return (
     <div className="flex flex-col gap-4">
       <p className="text-foreground font-bold text-lg md:text-xl">Menu</p>
-      <MenusView menus={menus} products={products} />
+      <MenusView
+        menus={menus}
+        products={products}
+        restaurantId={restaurantId}
+      />
     </div>
   );
 }

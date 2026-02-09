@@ -12,9 +12,14 @@ import { usePathname } from "next/navigation";
 interface MenusViewProps {
   menus: Menu[];
   products: Product[];
+  restaurantId: string;
 }
 
-export default function MenusView({ menus, products }: MenusViewProps) {
+export default function MenusView({
+  menus,
+  products,
+  restaurantId,
+}: MenusViewProps) {
   const pathname = usePathname();
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -40,7 +45,11 @@ export default function MenusView({ menus, products }: MenusViewProps) {
           <Plus />
         </Button>
       </div>
-      <MenusTable menus={filteredMenus} products={products} />
+      <MenusTable
+        menus={filteredMenus}
+        products={products}
+        restaurantId={restaurantId}
+      />
     </>
   );
 }
