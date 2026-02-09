@@ -117,21 +117,32 @@ export async function reorderMenus(
   restaurantId: string,
   orderedMenus: string[],
 ) {
-  await ensureRestaurantAccess(restaurantId);
+  try {
+    await ensureRestaurantAccess(restaurantId);
 
-  if (!ObjectId.isValid(restaurantId)) {
-    return { success: false, error: "Invalid id" };
-  }
+    if (!ObjectId.isValid(restaurantId)) {
+      return { success: false, error: "Invalid id" };
+    }
 
-  const db = await getDatabase();
+    const db = await getDatabase();
 
-  await db.collection<RestaurantDocument>("restaurants").updateOne(
-    { _id: new ObjectId(restaurantId) },
-    {
-      $set: {
-        menus: orderedMenus.map((id) => new ObjectId(id)),
-        updatedAt: new Date(),
+    await db.collection<RestaurantDocument>("restaurants").updateOne(
+      { _id: new ObjectId(restaurantId) },
+      {
+        $set: {
+          menus: orderedMenus.map((id) => new ObjectId(id)),
+          updatedAt: new Date(),
+        },
       },
-    },
-  );
+    );
+
+    revalidatePath(`/dashboard/restaurants/${restaurantId}/menus`);
+    return { success: true };
+  } catch (error: any) {
+    console.error("Reorder error:", error);
+    return {
+      success: false,
+      error: error.message,
+    };
+  }
 }
