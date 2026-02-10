@@ -22,7 +22,7 @@ export default async function RestaurantMenu({ params }: RestaurantMenuProps) {
   if (!menu) redirect(`/restaurants/${restaurant.slug}/menus`);
 
   return (
-    <div className="bg-content2 md:pt-8">
+    <div className="bg-content2 lg:pt-8">
       <MenuView menu={sortMenu(menu)} categories={categories} />
     </div>
   );

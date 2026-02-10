@@ -21,7 +21,7 @@ export default function MenuView({ menu, categories }: MenuViewProps) {
   }, [menu.products, categories]);
 
   return (
-    <div className="flex flex-col bg-background min-h-svh mx-auto md:rounded-t-2xl md:border md:border-default md:w-[65%] lg:w-[45%]">
+    <div className="flex flex-col gap-4 bg-background min-h-svh mx-auto lg:shadow-md lg:rounded-t-2xl lg:border lg:border-default lg:w-[45%] xl:w-[30%]">
       <Header menu={menu} categories={categoriesInMenu} />
       <ProductsList products={menu.products} categories={categoriesInMenu} />
     </div>

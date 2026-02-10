@@ -31,7 +31,7 @@ export default function Header({ restaurant }: HeaderProps) {
 
   return (
     <div
-      className="flex justify-between p-4 h-40 md:rounded-t-2xl"
+      className="flex justify-between p-4 h-40 lg:rounded-t-2xl"
       style={{
         backgroundImage: `url(${MENU_COVERS.pizzeria})`,
         backgroundSize: "cover",
