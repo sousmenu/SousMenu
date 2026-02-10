@@ -1,4 +1,4 @@
-import MenuView from "@/components/pages/restaurants/menus/pages/menu/MenuView";
+import MenuView from "@/components/pages/restaurant/menu/MenuView";
 import { fetchCategories } from "@/services/categories/categories";
 import { fetchMenuDetailed } from "@/services/menus/menus";
 import { fetchRestaurantBySlug } from "@/services/restaurants/restaurants";
