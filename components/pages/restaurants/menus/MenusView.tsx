@@ -10,7 +10,7 @@ interface MenusViewProps {
 
 export default function MenusView({ restaurant, menus }: MenusViewProps) {
   return (
-    <div className="flex flex-col bg-background p-4 min-h-svh mx-auto md:rounded-t-2xl md:border md:border-default md:w-[65%] lg:w-[45%]">
+    <div className="flex flex-col gap-4 bg-background min-h-svh mx-auto md:shadow-md md:rounded-t-2xl md:border md:border-default md:w-[60%] lg:w-[45%] xl:w-[30%]">
       <Header restaurant={restaurant} />
       <RestaurantInfo restaurant={restaurant} />
       <MenusList menus={menus} />

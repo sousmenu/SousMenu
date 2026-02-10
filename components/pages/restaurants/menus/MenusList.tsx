@@ -12,12 +12,12 @@ export default function MenusList({ menus }: MenusListProps) {
   const pathname = usePathname();
 
   return (
-    <div className="flex flex-col gap-2 pb-4">
+    <div className="flex flex-col gap-4 px-4 pb-4">
       {menus.map((menu) => (
         <Link
           href={`${pathname}/${menu._id}`}
           key={menu._id}
-          className="p-4 rounded-2xl bg-content2 border border-default hover:bg-primary/20 hover:border-primary/50 transition-colors cursor-pointer text-center font-semibold"
+          className="p-4 rounded-full bg-content2 border border-default hover:bg-primary/20 hover:border-primary/50 transition-colors cursor-pointer text-center font-semibold"
         >
           {menu.name}
         </Link>
