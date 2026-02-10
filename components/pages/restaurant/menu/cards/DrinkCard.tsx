@@ -6,17 +6,20 @@ interface DrinkCardProps {
 
 export default function DrinkCard({ drink }: DrinkCardProps) {
   return (
-    <div className="p-4">
-      <p className="font-semibold text-lg">{drink.name}</p>
-      <div className="flex flex-col gap-1">
-        {drink.description && <p className="text-foreground/70">{drink.description}</p>}
-        <p>
-          {drink.prices
-            .map(
-              (price) => `${price.label && `${price.label}: `}${price.value}€`,
-            )
-            .join(" · ")}
-        </p>
+    <div className="flex flex-col gap-1 py-4">
+      <div>
+        <p className="font-semibold">{drink.name}</p>
+        {drink.description && (
+          <p className="text-foreground/70 text-sm">{drink.description}</p>
+        )}
+      </div>
+      <div className="flex flex-col gap-1 mt-2">
+        {drink.prices.map((price) => (
+          <p key={price.label} className="text-sm">
+            {price.label && `${price.label}: `}
+            {price.value.toFixed(2)}€
+          </p>
+        ))}
       </div>
     </div>
   );

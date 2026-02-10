@@ -34,9 +34,9 @@ export default function ProductsList({
       {Object.entries(groupedProducts).map(([category, products]) => (
         <div key={category}>
           <div className="bg-content2 p-4 pt-8 border-y border-default">
-            <p className="font-semibold text-xl">{category}</p>
+            <p className="font-semibold text-lg">{category}</p>
           </div>
-          <div className="flex flex-col divide-y-1 divide-default">
+          <div className="flex flex-col divide-y-1 divide-default px-4">
             {products.map((product) => renderProduct(product))}
           </div>
         </div>
