@@ -5,13 +5,13 @@ import { Button } from "@heroui/button";
 import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { Category } from "@/types/models";
+import { Category, CategoryType } from "@/types/models";
 import { usePathname } from "next/navigation";
 import CategoriesTable from "../tables/CategoriesTable";
 
 interface CategoriesTabProps {
   categories: Category[];
-  type: "dish" | "drink";
+  type: CategoryType;
 }
 
 export default function CategoriesTab({

@@ -1,6 +1,6 @@
 "use client";
 
-import { Category } from "@/types/models";
+import { Category, CategoryType } from "@/types/models";
 import { Button } from "@heroui/button";
 import {
   Table,
@@ -19,7 +19,7 @@ import DeleteCategoryModal from "../modals/DeleteCategoryModal";
 
 interface CategoriesTableProps {
   categories: Category[];
-  type: "dish" | "drink";
+  type: CategoryType;
 }
 
 export default function CategoriesTable({

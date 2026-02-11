@@ -2,7 +2,7 @@
 
 import { Category } from "@/types/models";
 import { Tab, Tabs } from "@heroui/tabs";
-import { Apple, Beer, Utensils } from "lucide-react";
+import { Beer, HandPlatter, ListPlus, Utensils } from "lucide-react";
 import CategoriesTab from "./tabs/CategoriesTab";
 import { Key, useState } from "react";
 
@@ -61,6 +61,30 @@ export default function CategoriesView({
         className="flex flex-col gap-4"
       >
         <CategoriesTab categories={drinkCategories} type="drink" />
+      </Tab>
+      <Tab
+        key="extra"
+        title={
+          <div className="flex items-center space-x-2">
+            <ListPlus size={16} />
+            <span>Supplementi</span>
+          </div>
+        }
+        className="flex flex-col gap-4"
+      >
+        <CategoriesTab categories={[]} type="extra" />
+      </Tab>
+      <Tab
+        key="service"
+        title={
+          <div className="flex items-center space-x-2">
+            <HandPlatter size={16} />
+            <span>Servizi</span>
+          </div>
+        }
+        className="flex flex-col gap-4"
+      >
+        <CategoriesTab categories={[]} type="service" />
       </Tab>
     </Tabs>
   );

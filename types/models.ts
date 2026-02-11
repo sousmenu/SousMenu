@@ -82,7 +82,7 @@ export type Service = {
   updatedAt?: Date;
 };
 
-export type CategoryType = "dish" | "drink";
+export type CategoryType = "dish" | "drink" | "extra" | "service";
 export type Category = {
   _id: string;
   restaurantId: string;
