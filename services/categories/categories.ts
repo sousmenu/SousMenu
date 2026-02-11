@@ -1,12 +1,12 @@
 import { getDatabase } from "@/lib/mongodb";
 import { ObjectId } from "mongodb";
-import { Category } from "@/types/models";
+import { Category, CategoryType } from "@/types/models";
 import { CategoryDocument } from "@/types/documents";
 import { mapCategoryDocumentToModel } from "@/utils/mappers";
 
 export async function fetchCategories(
   restaurantId: string,
-  type?: "dish" | "drink",
+  type?: CategoryType,
 ): Promise<Category[]> {
   if (!ObjectId.isValid(restaurantId)) return [];
 
@@ -26,7 +26,7 @@ export async function fetchCategories(
 export async function fetchCategoryById(
   id: string,
   restaurantId: string,
-  type: "dish" | "drink",
+  type: CategoryType,
 ): Promise<Category | null> {
   if (!ObjectId.isValid(id) || !ObjectId.isValid(restaurantId)) return null;
 

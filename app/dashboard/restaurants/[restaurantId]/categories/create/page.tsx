@@ -1,5 +1,7 @@
 import { CategoryForm } from "@/components/pages/dashboard/restaurants/pages/categories/forms/CategoryForm";
 import { canAccessRestaurant } from "@/services/auth/auth";
+import { CategoryType } from "@/types/models";
+import { CATEGORY_TYPES } from "@/utils/constants";
 import { redirect } from "next/navigation";
 
 interface CategoriesCreateProps {
@@ -17,8 +19,11 @@ export default async function CategoriesCreate({
   const user = await canAccessRestaurant(restaurantId);
   if (!user) redirect("/login");
 
-  let currentType = type as "dish" | "drink";
-  if (!currentType || currentType != "drink") currentType = "dish";
+  const currentType: CategoryType = CATEGORY_TYPES.includes(
+    type as CategoryType,
+  )
+    ? (type as CategoryType)
+    : "dish";
 
   return (
     <div className="flex flex-col gap-4">

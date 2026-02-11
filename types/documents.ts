@@ -29,8 +29,8 @@ export type ProductDocument = {
   type: "dish" | "drink" | "service" | "extra";
   name: string;
   description?: string;
-  prices?: { label: string; value: number }[];
-  category?: string;
+  prices: { label: string; value: number }[];
+  category: string;
   status: boolean;
   createdAt: Date;
   updatedAt?: Date;
@@ -69,6 +69,7 @@ export type ExtraDocument = {
   name: string;
   description?: string;
   prices: Price[];
+  category: string;
   status: boolean;
   type: "extra";
   createdAt: Date;
@@ -81,6 +82,7 @@ export type ServiceDocument = {
   name: string;
   description?: string;
   prices: Price[];
+  category: string;
   status: boolean;
   type: "service";
   createdAt: Date;

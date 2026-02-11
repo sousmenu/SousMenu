@@ -27,6 +27,9 @@ export const ROUTES = [
   },
 ];
 
+export const CATEGORY_TYPES = ["dish", "drink", "extra", "service"] as const;
+export type CategoryType = (typeof CATEGORY_TYPES)[number];
+
 export const ALLERGENS = new Map<number, string>([
   [1, "Glutine"],
   [2, "Crostacei"],

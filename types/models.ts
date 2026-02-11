@@ -64,6 +64,7 @@ export type Extra = {
   name: string;
   description?: string;
   prices: Price[];
+  category: string;
   status: boolean;
   type: "extra";
   createdAt: Date;
@@ -76,6 +77,7 @@ export type Service = {
   name: string;
   description?: string;
   prices: Price[];
+  category: string;
   status: boolean;
   type: "service";
   createdAt: Date;
