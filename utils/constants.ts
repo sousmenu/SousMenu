@@ -13,7 +13,7 @@ export const ROUTES = [
     items: [{ label: "Menu", path: "menus", icon: BookOpen }],
   },
   {
-    label: "Vendita",
+    label: "Prodotti",
     items: [
       { label: "Piatti", path: "dishes", icon: Utensils },
       { label: "Bevande", path: "drinks", icon: Beer },
