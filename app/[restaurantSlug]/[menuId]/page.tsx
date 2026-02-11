@@ -1,4 +1,5 @@
 import MenuView from "@/components/pages/restaurant/menu/MenuView";
+import QRFloating from "@/components/pages/restaurant/QRFloating";
 import { fetchCategories } from "@/services/categories/categories";
 import { fetchMenuDetailed } from "@/services/menus/menus";
 import { fetchRestaurantBySlug } from "@/services/restaurants/restaurants";
@@ -24,6 +25,7 @@ export default async function RestaurantMenu({ params }: RestaurantMenuProps) {
   return (
     <div className="bg-content2 lg:pt-8">
       <MenuView menu={sortMenu(menu)} categories={categories} />
+      <QRFloating restaurantSlug={restaurant.slug} />
     </div>
   );
 }
