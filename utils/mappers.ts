@@ -281,7 +281,7 @@ export function mapExtraDocumentToModel(doc: ExtraDocument): Extra {
     restaurantId: doc.restaurantId.toString(),
     name: doc.name,
     description: doc.description,
-    price: doc.price,
+    prices: doc.prices.map((p) => ({ label: p.label, value: p.value })),
     status: doc.status,
     type: doc.type,
     createdAt: doc.createdAt,
@@ -301,7 +301,10 @@ export function mapExtraModelToDocument(
     restaurantId: new ObjectId(restaurantId),
     name: extra.name,
     description: extra.description,
-    price: Number(extra.price),
+    prices: extra.prices.map((p) => ({
+      label: p.label,
+      value: Number(p.value),
+    })),
     status: true,
     type: "extra",
     createdAt: new Date(),
@@ -317,7 +320,10 @@ export function mapExtraModelToUpdate(
   return {
     name: extra.name,
     description: extra.description,
-    price: Number(extra.price),
+    prices: extra.prices.map((p) => ({
+      label: p.label,
+      value: Number(p.value),
+    })),
     status: extra.status,
     updatedAt: new Date(),
   };
@@ -329,7 +335,7 @@ export function mapServiceDocumentToModel(doc: ServiceDocument): Service {
     restaurantId: doc.restaurantId.toString(),
     name: doc.name,
     description: doc.description,
-    price: doc.price,
+    prices: doc.prices.map((p) => ({ label: p.label, value: p.value })),
     status: doc.status,
     type: doc.type,
     createdAt: doc.createdAt,
@@ -349,7 +355,10 @@ export function mapServiceModelToDocument(
     restaurantId: new ObjectId(restaurantId),
     name: service.name,
     description: service.description,
-    price: Number(service.price),
+    prices: service.prices.map((p) => ({
+      label: p.label,
+      value: Number(p.value),
+    })),
     status: true,
     type: "service",
     createdAt: new Date(),
@@ -365,7 +374,10 @@ export function mapServiceModelToUpdate(
   return {
     name: service.name,
     description: service.description,
-    price: Number(service.price),
+    prices: service.prices.map((p) => ({
+      label: p.label,
+      value: Number(p.value),
+    })),
     status: service.status,
     updatedAt: new Date(),
   };

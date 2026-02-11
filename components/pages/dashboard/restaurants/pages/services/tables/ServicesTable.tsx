@@ -59,7 +59,7 @@ export default function ServicesTable({
                 {service.description}
               </TableCell>
               <TableCell className="hidden md:table-cell text-right">
-                {service.price}
+                {service.prices.map((price) => price.value).join(" | ")}
               </TableCell>
               <TableCell>
                 <StatusSwitch

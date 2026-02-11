@@ -63,7 +63,7 @@ export type Extra = {
   restaurantId: string;
   name: string;
   description?: string;
-  price: number;
+  prices: Price[];
   status: boolean;
   type: "extra";
   createdAt: Date;
@@ -75,7 +75,7 @@ export type Service = {
   restaurantId: string;
   name: string;
   description?: string;
-  price: number;
+  prices: Price[];
   status: boolean;
   type: "service";
   createdAt: Date;

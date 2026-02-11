@@ -59,7 +59,7 @@ export default function ExtrasTable({
                 {extra.description}
               </TableCell>
               <TableCell className="hidden md:table-cell text-right">
-                {extra.price}
+                {extra.prices.map((price) => price.value).join(" | ")}
               </TableCell>
               <TableCell>
                 <StatusSwitch

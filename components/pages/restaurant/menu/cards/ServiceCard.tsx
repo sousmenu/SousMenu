@@ -13,7 +13,14 @@ export default function ServiceCard({ service }: ServiceCardProps) {
           <p className="text-foreground/70 text-sm">{service.description}</p>
         )}
       </div>
-      <p className="text-sm mt-2">{service.price.toFixed(2)}€</p>
+      <div className="flex flex-col gap-1 mt-2">
+        {service.prices.map((price) => (
+          <p key={price.label} className="text-sm">
+            {price.label && `${price.label}: `}
+            {price.value.toFixed(2)}€
+          </p>
+        ))}
+      </div>
     </div>
   );
 }
