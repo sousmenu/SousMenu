@@ -19,7 +19,7 @@ export default function ProductsList({
   const categoriesMap = createCategoriesMap(categories);
   const groupedProducts: { [key: string]: Product[] } = products.reduce(
     (acc, product) => {
-      const categoryName = getCategoryName(product, categoriesMap);
+      const categoryName = categoriesMap[product.category].name;
 
       if (!acc[categoryName]) acc[categoryName] = [];
       acc[categoryName].push(product);
@@ -58,19 +58,4 @@ function renderProduct(product: Product) {
     default:
       return null;
   }
-}
-
-function getCategoryName(
-  product: Product,
-  categoriesMap: Record<string, Category>,
-): string {
-  if ("category" in product) {
-    const category = categoriesMap[product.category];
-    return category ? category.name : "Senza categoria";
-  }
-
-  if (product.type === "service") return "Servizi";
-  if (product.type === "extra") return "Extra";
-
-  return "Senza categoria";
 }
