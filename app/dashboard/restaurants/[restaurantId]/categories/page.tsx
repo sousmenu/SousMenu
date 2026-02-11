@@ -13,10 +13,19 @@ export default async function Categories({ params }: CategoriesProps) {
   const user = await canAccessRestaurant(restaurantId);
   if (!user) redirect("/login");
 
-  const [dishCategories, drinkCategories] = await Promise.all([
-    fetchCategories(restaurantId, "dish"),
-    fetchCategories(restaurantId, "drink"),
-  ]);
+  const categories = await fetchCategories(restaurantId);
+  const dishCategories = categories.filter(
+    (category) => category.type == "dish",
+  );
+  const drinkCategories = categories.filter(
+    (category) => category.type == "drink",
+  );
+  const extraCategories = categories.filter(
+    (category) => category.type == "extra",
+  );
+  const serviceCategories = categories.filter(
+    (category) => category.type == "service",
+  );
 
   return (
     <div className="flex flex-col gap-4">
@@ -24,6 +33,8 @@ export default async function Categories({ params }: CategoriesProps) {
       <CategoriesView
         dishCategories={dishCategories}
         drinkCategories={drinkCategories}
+        extraCategories={extraCategories}
+        serviceCategories={serviceCategories}
       />
     </div>
   );

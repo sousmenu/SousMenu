@@ -9,11 +9,15 @@ import { Key, useState } from "react";
 interface CategoriesViewProps {
   dishCategories: Category[];
   drinkCategories: Category[];
+  extraCategories: Category[];
+  serviceCategories: Category[];
 }
 
 export default function CategoriesView({
   dishCategories,
   drinkCategories,
+  extraCategories,
+  serviceCategories,
 }: CategoriesViewProps) {
   const [activeTab, setActiveTab] = useState(() => {
     if (typeof window === "undefined") return "dishes";
@@ -72,7 +76,7 @@ export default function CategoriesView({
         }
         className="flex flex-col gap-4"
       >
-        <CategoriesTab categories={[]} type="extra" />
+        <CategoriesTab categories={extraCategories} type="extra" />
       </Tab>
       <Tab
         key="service"
@@ -84,7 +88,7 @@ export default function CategoriesView({
         }
         className="flex flex-col gap-4"
       >
-        <CategoriesTab categories={[]} type="service" />
+        <CategoriesTab categories={serviceCategories} type="service" />
       </Tab>
     </Tabs>
   );
