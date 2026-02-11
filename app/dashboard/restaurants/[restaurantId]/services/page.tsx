@@ -1,5 +1,6 @@
 import ServicesView from "@/components/pages/dashboard/restaurants/pages/services/ServicesView";
 import { canAccessRestaurant } from "@/services/auth/auth";
+import { fetchCategories } from "@/services/categories/categories";
 import { fetchServices } from "@/services/products/services";
 import { redirect } from "next/navigation";
 
@@ -13,12 +14,19 @@ export default async function Services({ params }: ServicesProps) {
   const user = await canAccessRestaurant(restaurantId);
   if (!user) redirect("/login");
 
-  const services = await fetchServices(restaurantId);
+  const [services, serviceCategories] = await Promise.all([
+    fetchServices(restaurantId),
+    fetchCategories(restaurantId, "service"),
+  ]);
 
   return (
     <div className="flex flex-col gap-4">
       <p className="text-foreground font-bold text-lg md:text-xl">Servizi</p>
-      <ServicesView services={services} restaurantId={restaurantId} />
+      <ServicesView
+        services={services}
+        restaurantId={restaurantId}
+        serviceCategories={serviceCategories}
+      />
     </div>
   );
 }

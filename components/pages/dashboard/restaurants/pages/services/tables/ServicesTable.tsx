@@ -1,6 +1,6 @@
 "use client";
 
-import { Service } from "@/types/models";
+import { Category, Service } from "@/types/models";
 import { Button } from "@heroui/button";
 import {
   Table,
@@ -18,19 +18,24 @@ import { usePathname } from "next/navigation";
 import DeleteServiceModal from "../modals/DeleteServiceModal";
 import StatusSwitch from "@/components/common/StatusSwitch";
 import { updateService } from "@/actions/products/services";
+import { createCategoriesMap } from "@/utils/helpers";
 
 interface ServicesTableProps {
   services: Service[];
   restaurantId: string;
+  serviceCategories: Category[];
 }
 
 export default function ServicesTable({
   services,
   restaurantId,
+  serviceCategories,
 }: ServicesTableProps) {
   const pathname = usePathname();
   const { isOpen, onOpen, onOpenChange } = useDisclosure();
   const [selectedService, setSelectedService] = useState<Service | null>(null);
+
+  const serviceCategoriesMap = createCategoriesMap(serviceCategories);
 
   const handleDeleteClick = (service: Service) => {
     setSelectedService(service);
@@ -42,6 +47,7 @@ export default function ServicesTable({
       <Table aria-label="Services table">
         <TableHeader>
           <TableColumn>Nome</TableColumn>
+          <TableColumn className="hidden md:table-cell">Categoria</TableColumn>
           <TableColumn className="hidden md:table-cell">
             Descrizione
           </TableColumn>
@@ -55,6 +61,9 @@ export default function ServicesTable({
           {services.map((service) => (
             <TableRow key={service._id}>
               <TableCell>{service.name}</TableCell>
+              <TableCell className="hidden md:table-cell">
+                {serviceCategoriesMap[service.category]?.name || "[N.D]"}
+              </TableCell>
               <TableCell className="hidden md:table-cell">
                 {service.description}
               </TableCell>

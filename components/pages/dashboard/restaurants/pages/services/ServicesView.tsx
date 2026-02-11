@@ -5,18 +5,20 @@ import { Button } from "@heroui/button";
 import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { Service } from "@/types/models";
+import { Category, Service } from "@/types/models";
 import { usePathname } from "next/navigation";
 import ServicesTable from "./tables/ServicesTable";
 
 interface ServicesViewProps {
   services: Service[];
   restaurantId: string;
+  serviceCategories: Category[];
 }
 
 export default function ServicesView({
   services,
   restaurantId,
+  serviceCategories,
 }: ServicesViewProps) {
   const pathname = usePathname();
   const [searchTerm, setSearchTerm] = useState("");
@@ -43,7 +45,11 @@ export default function ServicesView({
           <Plus />
         </Button>
       </div>
-      <ServicesTable services={filteredServices} restaurantId={restaurantId} />
+      <ServicesTable
+        services={filteredServices}
+        restaurantId={restaurantId}
+        serviceCategories={serviceCategories}
+      />
     </>
   );
 }

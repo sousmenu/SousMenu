@@ -5,16 +5,21 @@ import { Button } from "@heroui/button";
 import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
-import { Extra } from "@/types/models";
+import { Category, Extra } from "@/types/models";
 import { usePathname } from "next/navigation";
 import ExtrasTable from "./tables/ExtrasTable";
 
 interface ExtrasViewProps {
   extras: Extra[];
   restaurantId: string;
+  extraCategories: Category[];
 }
 
-export default function ExtrasView({ extras, restaurantId }: ExtrasViewProps) {
+export default function ExtrasView({
+  extras,
+  restaurantId,
+  extraCategories,
+}: ExtrasViewProps) {
   const pathname = usePathname();
   const [searchTerm, setSearchTerm] = useState("");
 
@@ -43,7 +48,11 @@ export default function ExtrasView({ extras, restaurantId }: ExtrasViewProps) {
           <Plus />
         </Button>
       </div>
-      <ExtrasTable extras={filteredExtras} restaurantId={restaurantId} />
+      <ExtrasTable
+        extras={filteredExtras}
+        restaurantId={restaurantId}
+        extraCategories={extraCategories}
+      />
     </>
   );
 }
