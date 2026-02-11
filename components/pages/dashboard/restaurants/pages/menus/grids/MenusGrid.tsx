@@ -8,7 +8,7 @@ import {
 } from "@dnd-kit/sortable";
 import { Menu } from "@/types/models";
 import { useDisclosure } from "@heroui/react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState } from "react";
 import DeleteMenuModal from "../modals/DeleteMenuModal";
 import { reorderMenus } from "@/actions/menus/menus";
 import SortableMenuItem from "./SortableMenuItem";
@@ -20,6 +20,8 @@ interface MenusGridProps {
 }
 
 export default function MenusGrid({ menus, restaurantId }: MenusGridProps) {
+  const id = useId();
+
   const menusMap = useMemo(() => createMenusMap(menus), [menus]);
   const [menuOrder, setMenuOrder] = useState<string[]>(menus.map((m) => m._id));
 
@@ -54,7 +56,11 @@ export default function MenusGrid({ menus, restaurantId }: MenusGridProps) {
 
   return (
     <>
-      <DndContext collisionDetection={closestCenter} onDragEnd={handleDragEnd}>
+      <DndContext
+        id={id}
+        collisionDetection={closestCenter}
+        onDragEnd={handleDragEnd}
+      >
         <SortableContext items={menuOrder} strategy={rectSortingStrategy}>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
             {menuOrder.map((menuId) => {
