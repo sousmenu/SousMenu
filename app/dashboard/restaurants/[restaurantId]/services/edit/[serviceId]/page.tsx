@@ -1,5 +1,6 @@
 import { ServiceForm } from "@/components/pages/dashboard/restaurants/pages/services/forms/ServiceForm";
 import { canAccessRestaurant } from "@/services/auth/auth";
+import { fetchCategories } from "@/services/categories/categories";
 import { fetchServiceById } from "@/services/products/services";
 import { notFound, redirect } from "next/navigation";
 
@@ -13,7 +14,10 @@ export default async function ServiceEdit({ params }: ServiceEditProps) {
   const user = await canAccessRestaurant(restaurantId);
   if (!user) redirect("/login");
 
-  const service = await fetchServiceById(serviceId, restaurantId);
+  const [service, serviceCategories] = await Promise.all([
+    fetchServiceById(serviceId, restaurantId),
+    fetchCategories(restaurantId, "service"),
+  ]);
   if (!service) {
     notFound();
   }
@@ -23,7 +27,11 @@ export default async function ServiceEdit({ params }: ServiceEditProps) {
       <p className="text-foreground font-bold text-lg md:text-xl">
         Modifica servizio
       </p>
-      <ServiceForm initialData={service} restaurantId={restaurantId} />
+      <ServiceForm
+        serviceCategories={serviceCategories}
+        initialData={service}
+        restaurantId={restaurantId}
+      />
     </div>
   );
 }

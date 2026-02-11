@@ -1,5 +1,6 @@
 import { ExtraForm } from "@/components/pages/dashboard/restaurants/pages/extras/forms/ExtraForm";
 import { canAccessRestaurant } from "@/services/auth/auth";
+import { fetchCategories } from "@/services/categories/categories";
 import { fetchExtraById } from "@/services/products/extras";
 import { notFound, redirect } from "next/navigation";
 
@@ -13,7 +14,10 @@ export default async function ExtraEdit({ params }: ExtraEditProps) {
   const user = await canAccessRestaurant(restaurantId);
   if (!user) redirect("/login");
 
-  const extra = await fetchExtraById(extraId, restaurantId);
+  const [extra, extraCategories] = await Promise.all([
+    fetchExtraById(extraId, restaurantId),
+    fetchCategories(restaurantId, "extra"),
+  ]);
   if (!extra) {
     notFound();
   }
@@ -23,7 +27,11 @@ export default async function ExtraEdit({ params }: ExtraEditProps) {
       <p className="text-foreground font-bold text-lg md:text-xl">
         Modifica supplemento
       </p>
-      <ExtraForm initialData={extra} restaurantId={restaurantId} />
+      <ExtraForm
+        extraCategories={extraCategories}
+        initialData={extra}
+        restaurantId={restaurantId}
+      />
     </div>
   );
 }

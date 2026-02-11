@@ -6,27 +6,35 @@ import { Input, Textarea } from "@heroui/input";
 import { NumberInput } from "@heroui/number-input";
 import { useRouter } from "next/navigation";
 import { createService, updateService } from "@/actions/products/services";
-import { Price, Service } from "@/types/models";
+import { Category, Price, Service } from "@/types/models";
 import { Trash2 } from "lucide-react";
+import { Select, SelectItem } from "@heroui/select";
 
 type FormValues = {
   name: string;
+  category: string;
   description?: string;
   prices: Price[];
 };
 
 interface ServiceFormProps {
+  serviceCategories: Category[];
   initialData?: Service;
   restaurantId: string;
 }
 
-export function ServiceForm({ initialData, restaurantId }: ServiceFormProps) {
+export function ServiceForm({
+  serviceCategories,
+  initialData,
+  restaurantId,
+}: ServiceFormProps) {
   const router = useRouter();
   const isEditMode = !!initialData;
 
   const { control, handleSubmit } = useForm<FormValues>({
     defaultValues: {
       name: initialData?.name ?? "",
+      category: initialData?.category ?? "",
       description: initialData?.description ?? "",
       prices: initialData?.prices ?? [{ label: "", value: 0 }],
     },
@@ -91,6 +99,36 @@ export function ServiceForm({ initialData, restaurantId }: ServiceFormProps) {
           />
         )}
         rules={{ required: "Il nome è obbligatorio" }}
+      />
+      <Controller
+        control={control}
+        name="category"
+        rules={{ required: "La categoria è obbligatoria" }}
+        render={({ field, fieldState: { invalid, error } }) => (
+          <Select
+            {...field}
+            isRequired
+            errorMessage={error?.message}
+            validationBehavior="aria"
+            isInvalid={invalid}
+            selectedKeys={field.value ? [field.value] : []}
+            items={serviceCategories.map((category) => ({
+              key: category._id,
+              label: category.name,
+            }))}
+            label="Categoria"
+            labelPlacement="outside-top"
+            placeholder="Seleziona una categoria"
+            classNames={{
+              base: "w-full lg:w-96",
+              trigger: ["border", "border-default", "rounded-xl"],
+            }}
+          >
+            {(category) => (
+              <SelectItem key={category.key}>{category.label}</SelectItem>
+            )}
+          </Select>
+        )}
       />
       <Controller
         control={control}

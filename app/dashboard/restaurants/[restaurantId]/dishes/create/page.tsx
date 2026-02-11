@@ -13,9 +13,7 @@ export default async function DishesCreate({ params }: DishesCreateProps) {
   const user = await canAccessRestaurant(restaurantId);
   if (!user) redirect("/login");
 
-  const [dishCategories] = await Promise.all([
-    fetchCategories(restaurantId, "dish"),
-  ]);
+  const dishCategories = await fetchCategories(restaurantId, "dish");
 
   return (
     <div className="flex flex-col gap-4">

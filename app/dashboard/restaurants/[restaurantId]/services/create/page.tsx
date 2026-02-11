@@ -1,6 +1,7 @@
 import { DishForm } from "@/components/pages/dashboard/restaurants/pages/dishes/forms/DishForm";
 import { ServiceForm } from "@/components/pages/dashboard/restaurants/pages/services/forms/ServiceForm";
 import { canAccessRestaurant } from "@/services/auth/auth";
+import { fetchCategories } from "@/services/categories/categories";
 import { redirect } from "next/navigation";
 
 interface ServicesCreateProps {
@@ -13,12 +14,17 @@ export default async function ServicesCreate({ params }: ServicesCreateProps) {
   const user = await canAccessRestaurant(restaurantId);
   if (!user) redirect("/login");
 
+  const serviceCategories = await fetchCategories(restaurantId, "service");
+
   return (
     <div className="flex flex-col gap-4">
       <p className="text-foreground font-bold text-lg md:text-xl">
         Nuovo servizio
       </p>
-      <ServiceForm restaurantId={restaurantId} />
+      <ServiceForm
+        restaurantId={restaurantId}
+        serviceCategories={serviceCategories}
+      />
     </div>
   );
 }

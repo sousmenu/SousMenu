@@ -1,5 +1,6 @@
 import { ExtraForm } from "@/components/pages/dashboard/restaurants/pages/extras/forms/ExtraForm";
 import { canAccessRestaurant } from "@/services/auth/auth";
+import { fetchCategories } from "@/services/categories/categories";
 import { redirect } from "next/navigation";
 
 interface ExtraCreateProps {
@@ -12,12 +13,17 @@ export default async function ExtraCreate({ params }: ExtraCreateProps) {
   const user = await canAccessRestaurant(restaurantId);
   if (!user) redirect("/login");
 
+  const extraCategories = await fetchCategories(restaurantId, "extra");
+
   return (
     <div className="flex flex-col gap-4">
       <p className="text-foreground font-bold text-lg md:text-xl">
         Nuovo supplemento
       </p>
-      <ExtraForm restaurantId={restaurantId} />
+      <ExtraForm
+        restaurantId={restaurantId}
+        extraCategories={extraCategories}
+      />
     </div>
   );
 }
