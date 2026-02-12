@@ -1,12 +1,11 @@
 "use client";
 
-import { Category, MenuDetailed } from "@/types/models";
-import { Button } from "@heroui/button";
-import { ArrowLeft, ChevronLeft } from "lucide-react";
+import { Category, Menu } from "@/types/models";
+import { ArrowLeft } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 interface HeaderProps {
-  menu: MenuDetailed;
+  menu: Menu;
   categories: Category[];
 }
 

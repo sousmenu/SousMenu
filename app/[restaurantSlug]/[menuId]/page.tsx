@@ -1,7 +1,8 @@
 import MenuView from "@/components/pages/restaurant/menu/MenuView";
 import QRFloating from "@/components/pages/restaurant/QRFloating";
 import { fetchOrderedCategories } from "@/services/categories/categories";
-import { fetchMenuDetailed } from "@/services/menus/menus";
+import { fetchMenuById } from "@/services/menus/menus";
+import { fetchProductsByMenu } from "@/services/products/products";
 import { fetchRestaurantBySlug } from "@/services/restaurants/restaurants";
 import { redirect } from "next/navigation";
 
@@ -16,14 +17,18 @@ export default async function RestaurantMenu({ params }: RestaurantMenuProps) {
   if (!restaurant) redirect("/");
 
   const [menu, categories] = await Promise.all([
-    fetchMenuDetailed(menuId, restaurant._id),
+    fetchMenuById(menuId, restaurant._id),
     fetchOrderedCategories(menuId, restaurant._id),
   ]);
   if (!menu) redirect(`/restaurants/${restaurant.slug}/menus`);
 
+  const products = await fetchProductsByMenu(menu, restaurant._id, {
+    status: true,
+  });
+
   return (
     <div className="bg-content2 lg:pt-8">
-      <MenuView menu={menu} categories={categories} />
+      <MenuView menu={menu} categories={categories} products={products} />
       <QRFloating restaurantSlug={restaurant.slug} />
     </div>
   );

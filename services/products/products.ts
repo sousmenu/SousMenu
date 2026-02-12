@@ -1,7 +1,7 @@
 import { getDatabase } from "@/lib/mongodb";
 import { ProductDocument } from "@/types/documents";
-import { Product } from "@/types/models";
-import { ObjectId } from "mongodb";
+import { Menu, Product } from "@/types/models";
+import { Filter, ObjectId } from "mongodb";
 import { mapProductDocumentToModel } from "@/utils/mappers";
 
 export async function fetchProducts(restaurantId: string): Promise<Product[]> {
@@ -11,6 +11,31 @@ export async function fetchProducts(restaurantId: string): Promise<Product[]> {
   const docs = await db
     .collection<ProductDocument>("products")
     .find({ restaurantId: new ObjectId(restaurantId) })
+    .toArray();
+
+  return docs.map(mapProductDocumentToModel);
+}
+
+export async function fetchProductsByMenu(
+  menu: Menu,
+  restaurantId: string,
+  filter: Filter<ProductDocument> = {},
+): Promise<Product[]> {
+  if (!ObjectId.isValid(restaurantId)) return [];
+
+  const db = await getDatabase();
+
+  const productIds = (menu.products ?? [])
+    .filter((id) => ObjectId.isValid(id))
+    .map((id) => new ObjectId(id));
+
+  const docs = await db
+    .collection<ProductDocument>("products")
+    .find({
+      restaurantId: new ObjectId(restaurantId),
+      _id: { $in: productIds },
+      ...filter,
+    })
     .toArray();
 
   return docs.map(mapProductDocumentToModel);

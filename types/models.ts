@@ -21,10 +21,6 @@ export type Menu = {
   updatedAt?: Date;
 };
 
-export type MenuDetailed = Omit<Menu, "products"> & {
-  products: Product[];
-};
-
 export type Price = {
   label: string;
   value: number;

@@ -15,7 +15,6 @@ import {
   Drink,
   Extra,
   Menu,
-  MenuDetailed,
   Product,
   Restaurant,
   Service,
@@ -101,16 +100,6 @@ export function mapMenuModelToUpdate(
     categoryOrder: menu.categoryOrder.map((c) => new ObjectId(c)),
     status: menu.status,
     updatedAt: new Date(),
-  };
-}
-
-export function mapMenuDetailedDocumentToModel(
-  menuDoc: MenuDocument,
-  productDocs: ProductDocument[],
-): MenuDetailed {
-  return {
-    ...mapMenuDocumentToModel(menuDoc),
-    products: productDocs.map(mapProductDocumentToModel),
   };
 }
 
