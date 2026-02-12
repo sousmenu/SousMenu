@@ -38,7 +38,7 @@ export default function ProductsList({
   useEffect(() => {
     const options = {
       root: null,
-      rootMargin: "-128px 0px -85% 0px",
+      rootMargin: "-15% 0px -75% 0px",
       threshold: 0,
     };
 
