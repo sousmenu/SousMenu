@@ -38,7 +38,7 @@ export default function Header({
           return (
             <Button
               key={category._id}
-              className="px-4 py-1 rounded-full"
+              className="px-4 py-1 rounded-full shrink-0"
               onPress={() => handleScrollToCategory(category._id)}
               size="sm"
               variant="flat"
