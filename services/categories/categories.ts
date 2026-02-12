@@ -1,7 +1,7 @@
 import { getDatabase } from "@/lib/mongodb";
-import { ObjectId } from "mongodb";
+import { ObjectId, WithId } from "mongodb";
 import { Category, CategoryType } from "@/types/models";
-import { CategoryDocument } from "@/types/documents";
+import { CategoryDocument, MenuDocument } from "@/types/documents";
 import { mapCategoryDocumentToModel } from "@/utils/mappers";
 
 export async function fetchCategories(
@@ -21,6 +21,38 @@ export async function fetchCategories(
     .toArray();
 
   return docs.map(mapCategoryDocumentToModel);
+}
+
+export async function fetchOrderedCategories(
+  menuId: string,
+  restaurantId: string,
+  type?: CategoryType,
+): Promise<Category[]> {
+  if (!ObjectId.isValid(restaurantId) || !ObjectId.isValid(menuId)) return [];
+
+  const db = await getDatabase();
+
+  const menu = await db.collection<MenuDocument>("menus").findOne({
+    _id: new ObjectId(menuId),
+    restaurantId: new ObjectId(restaurantId),
+  });
+
+  if (!menu) return [];
+
+  const categories = await db
+    .collection<CategoryDocument>("categories")
+    .find({ _id: { $in: menu.categoryOrder }, ...(type && { type }) })
+    .toArray();
+
+  const categoriesById = new Map(categories.map((c) => [c._id!.toString(), c]));
+
+  return menu.categoryOrder
+    .map((id) => categoriesById.get(id.toString()))
+    .filter(
+      (category): category is WithId<CategoryDocument> =>
+        category !== undefined,
+    )
+    .map(mapCategoryDocumentToModel);
 }
 
 export async function fetchCategoryById(

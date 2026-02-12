@@ -3,7 +3,6 @@
 import { Category, MenuDetailed } from "@/types/models";
 import ProductsList from "./lists/ProductsList";
 import Header from "./Header";
-import { useMemo } from "react";
 
 interface MenuViewProps {
   menu: MenuDetailed;

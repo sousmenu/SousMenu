@@ -19,10 +19,10 @@ export default function ProductsList({
   const categoriesMap = createCategoriesMap(categories);
   const groupedProducts: { [key: string]: Product[] } = products.reduce(
     (acc, product) => {
-      const categoryName = categoriesMap[product.category].name;
+      const categoryId = categoriesMap[product.category]._id;
 
-      if (!acc[categoryName]) acc[categoryName] = [];
-      acc[categoryName].push(product);
+      if (!acc[categoryId]) acc[categoryId] = [];
+      acc[categoryId].push(product);
 
       return acc;
     },
@@ -31,16 +31,21 @@ export default function ProductsList({
 
   return (
     <div className="flex flex-col pb-4">
-      {Object.entries(groupedProducts).map(([category, products]) => (
-        <div key={category}>
-          <div className="bg-content2 p-4 pt-8 border-y border-default">
-            <p className="font-semibold text-lg">{category}</p>
+      {categories.map((category) => {
+        const productsInCategory = groupedProducts[category._id] ?? [];
+        if (productsInCategory.length == 0) return null;
+
+        return (
+          <div key={category._id}>
+            <div className="bg-content2 p-4 pt-8 border-y border-default">
+              <p className="font-semibold text-lg">{category.name}</p>
+            </div>
+            <div className="flex flex-col divide-y-1 divide-default px-4">
+              {productsInCategory.map((product) => renderProduct(product))}
+            </div>
           </div>
-          <div className="flex flex-col divide-y-1 divide-default px-4">
-            {products.map((product) => renderProduct(product))}
-          </div>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
