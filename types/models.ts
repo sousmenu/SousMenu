@@ -14,6 +14,7 @@ export type Menu = {
   _id: string;
   name: string;
   products: string[];
+  categoryOrder: string[];
   status: boolean;
   restaurantId: string;
   createdAt: Date;

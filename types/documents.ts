@@ -17,6 +17,7 @@ export type MenuDocument = {
   _id?: ObjectId;
   name: string;
   products: ObjectId[];
+  categoryOrder: ObjectId[];
   status: boolean;
   restaurantId: ObjectId;
   createdAt: Date;

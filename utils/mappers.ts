@@ -65,6 +65,7 @@ export function mapMenuDocumentToModel(doc: MenuDocument): Menu {
     _id: doc._id!.toString(),
     name: doc.name,
     products: doc.products.map((p) => p.toString()),
+    categoryOrder: doc.categoryOrder.map((c) => c.toString()),
     status: doc.status,
     restaurantId: doc.restaurantId.toString(),
     createdAt: doc.createdAt,
@@ -82,6 +83,7 @@ export function mapMenuModelToDocument(
   return {
     name: menu.name,
     products: menu.products.map((p) => new ObjectId(p)),
+    categoryOrder: menu.categoryOrder.map((c) => new ObjectId(c)),
     status: true,
     restaurantId: new ObjectId(restaurantId),
     createdAt: new Date(),
@@ -90,12 +92,13 @@ export function mapMenuModelToDocument(
 
 export function mapMenuModelToUpdate(
   menu: Omit<Menu, "_id" | "restaurantId" | "createdAt" | "updatedAt">,
-): Pick<MenuDocument, "name" | "products" | "status"> & {
+): Pick<MenuDocument, "name" | "products" | "status" | "categoryOrder"> & {
   updatedAt: Date;
 } {
   return {
     name: menu.name,
     products: menu.products.map((p) => new ObjectId(p)),
+    categoryOrder: menu.categoryOrder.map((c) => new ObjectId(c)),
     status: menu.status,
     updatedAt: new Date(),
   };
