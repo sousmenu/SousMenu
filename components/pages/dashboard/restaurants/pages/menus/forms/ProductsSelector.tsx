@@ -8,8 +8,8 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { useId, useMemo } from "react";
-import { SortableCategories } from "./SortableCategories";
 import { createCategoriesMap } from "@/utils/helpers";
+import { SortableCategory } from "./SortableCategory";
 
 type ProductsSelectorProps = {
   categories: Category[];
@@ -79,7 +79,7 @@ export function ProductsSelector({
             if (productsInCategory.length === 0) return null;
 
             return (
-              <SortableCategories
+              <SortableCategory
                 key={categoryId}
                 category={category}
                 products={productsInCategory}

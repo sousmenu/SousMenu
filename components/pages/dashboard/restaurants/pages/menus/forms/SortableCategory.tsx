@@ -4,19 +4,19 @@ import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { Category, Product } from "@/types/models";
 
-interface SortableCategoriesProps {
+interface SortableCategoryProps {
   category: Category;
   products: Product[];
   selectedValues: string[];
   onToggleProduct: (productId: string) => void;
 }
 
-export function SortableCategories({
+export function SortableCategory({
   category,
   products,
   selectedValues,
   onToggleProduct,
-}: SortableCategoriesProps) {
+}: SortableCategoryProps) {
   const {
     attributes,
     listeners,
@@ -42,7 +42,7 @@ export function SortableCategories({
           <div className="flex gap-2 flex-wrap">
             {products.map((product) => {
               const isActive = selectedValues.includes(product._id);
-              
+
               return (
                 <div
                   key={product._id}

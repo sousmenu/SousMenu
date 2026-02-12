@@ -41,7 +41,7 @@ export function mapRestaurantDocumentToModel(
 export function mapRestaurantModelToDocument(
   restaurant: Omit<
     Restaurant,
-    "_id" | "allowedUsers" | "createdAt" | "updatedAt" | "slug" | "menus"
+    "_id" | "allowedUsers" | "createdAt" | "updatedAt" | "slug" | "menusOrder"
   >,
   slug: string,
   userId: string,

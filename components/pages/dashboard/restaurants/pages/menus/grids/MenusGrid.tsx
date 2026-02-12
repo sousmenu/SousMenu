@@ -11,8 +11,8 @@ import { useDisclosure } from "@heroui/react";
 import { useEffect, useId, useMemo, useState } from "react";
 import DeleteMenuModal from "../modals/DeleteMenuModal";
 import { reorderMenus } from "@/actions/menus/menus";
-import SortableMenuItem from "./SortableMenuItem";
 import { createMenusMap } from "@/utils/helpers";
+import SortableMenu from "./SortableMenu";
 
 interface MenusGridProps {
   menus: Menu[];
@@ -68,7 +68,7 @@ export default function MenusGrid({ menus, restaurantId }: MenusGridProps) {
               if (!menu) return null;
 
               return (
-                <SortableMenuItem
+                <SortableMenu
                   key={menuId}
                   id={menuId}
                   menu={menu}

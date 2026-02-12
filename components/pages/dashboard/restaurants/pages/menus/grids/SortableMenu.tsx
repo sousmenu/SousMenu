@@ -5,19 +5,19 @@ import { CSS } from "@dnd-kit/utilities";
 import { Menu } from "@/types/models";
 import MenuItem from "./MenuItem";
 
-interface SortableMenuItemProps {
+interface SortableMenuProps {
   id: string;
   menu: Menu;
   restaurantId: string;
   handleDeleteClick: (menu: Menu) => void;
 }
 
-export default function SortableMenuItem({
+export default function SortableMenu({
   id,
   menu,
   restaurantId,
   handleDeleteClick,
-}: SortableMenuItemProps) {
+}: SortableMenuProps) {
   const {
     setNodeRef,
     attributes,
