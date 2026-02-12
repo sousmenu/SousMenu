@@ -20,7 +20,7 @@ export default async function RestaurantMenu({ params }: RestaurantMenuProps) {
     fetchMenuById(menuId, restaurant._id),
     fetchOrderedCategories(menuId, restaurant._id),
   ]);
-  if (!menu) redirect(`/restaurants/${restaurant.slug}/menus`);
+  if (!menu || !menu.status) redirect(`/${restaurant.slug}`);
 
   const products = await fetchProductsByMenu(menu, restaurant._id, {
     status: true,
