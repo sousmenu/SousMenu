@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { Category, Product } from "@/types/models";
 import { createCategoriesMap } from "@/utils/helpers";
 import DishCard from "../cards/DishCard";
@@ -10,12 +11,16 @@ import ExtraCard from "../cards/ExtraCard";
 interface ProductsListProps {
   products: Product[];
   categories: Category[];
+  onCategoryChange: (categoryId: string) => void;
 }
 
 export default function ProductsList({
   products,
   categories,
+  onCategoryChange,
 }: ProductsListProps) {
+  const observerRef = useRef<IntersectionObserver | null>(null);
+
   const categoriesMap = createCategoriesMap(categories);
   const groupedProducts: { [key: string]: Product[] } = products.reduce(
     (acc, product) => {
@@ -29,14 +34,38 @@ export default function ProductsList({
     {} as { [key: string]: Product[] },
   );
 
+  // Set the categories observer
+  useEffect(() => {
+    const options = {
+      root: null,
+      rootMargin: "-128px 0px -85% 0px",
+      threshold: 0,
+    };
+
+    const callback: IntersectionObserverCallback = (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          onCategoryChange(entry.target.id);
+        }
+      });
+    };
+
+    observerRef.current = new IntersectionObserver(callback, options);
+
+    categories.forEach((cat) => {
+      const element = document.getElementById(cat._id);
+      if (element) observerRef.current?.observe(element);
+    });
+
+    return () => observerRef.current?.disconnect();
+  }, [categories, onCategoryChange]);
+
   return (
     <div className="flex flex-col pb-4">
       {categories.map((category) => {
         const productsInCategory = groupedProducts[category._id] ?? [];
-        if (productsInCategory.length == 0) return null;
-
         return (
-          <div key={category._id}>
+          <div key={category._id} id={category._id} className="scroll-mt-32">
             <div className="bg-content2 p-4 pt-8 border-y border-default">
               <p className="font-semibold text-lg">{category.name}</p>
             </div>
