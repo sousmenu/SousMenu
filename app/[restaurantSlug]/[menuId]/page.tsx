@@ -26,9 +26,19 @@ export default async function RestaurantMenu({ params }: RestaurantMenuProps) {
     status: true,
   });
 
+  // Filter only the categories used for this menu
+  const categoriesInMenu = new Set(products.map((p) => p.category));
+  const filteredCategories = categories.filter((category) =>
+    categoriesInMenu.has(category._id),
+  );
+
   return (
     <div className="bg-content2 lg:pt-8">
-      <MenuView menu={menu} categories={categories} products={products} />
+      <MenuView
+        menu={menu}
+        categories={filteredCategories}
+        products={products}
+      />
       <QRFloating restaurantSlug={restaurant.slug} />
     </div>
   );
