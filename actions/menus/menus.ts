@@ -30,7 +30,7 @@ export async function createMenu(
       .collection<RestaurantDocument>("restaurants")
       .updateOne(
         { _id: new ObjectId(restaurantId) },
-        { $push: { menus: result.insertedId } },
+        { $push: { menusOrder: result.insertedId } },
       );
 
     revalidatePath(`/dashboard/restaurants/${restaurantId}/menus`);
@@ -130,7 +130,7 @@ export async function reorderMenus(
       { _id: new ObjectId(restaurantId) },
       {
         $set: {
-          menus: orderedMenus.map((id) => new ObjectId(id)),
+          menusOrder: orderedMenus.map((id) => new ObjectId(id)),
           updatedAt: new Date(),
         },
       },

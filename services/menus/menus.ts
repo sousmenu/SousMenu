@@ -45,12 +45,12 @@ export async function fetchOrderedMenus(
 
   const menus = await db
     .collection<MenuDocument>("menus")
-    .find({ _id: { $in: restaurant.menus }, ...filter })
+    .find({ _id: { $in: restaurant.menusOrder }, ...filter })
     .toArray();
 
   const menusById = new Map(menus.map((m) => [m._id!.toString(), m]));
 
-  return restaurant.menus
+  return restaurant.menusOrder
     .map((id) => menusById.get(id.toString()))
     .filter((menu): menu is WithId<MenuDocument> => menu !== undefined)
     .map(mapMenuDocumentToModel);

@@ -4,7 +4,7 @@ export type Restaurant = {
   description: string;
   slug: string;
   address: string;
-  menus: string[];
+  menusOrder: string[];
   allowedUsers: string[];
   createdAt: Date;
   updatedAt?: Date;
