@@ -13,7 +13,7 @@ export async function canAccessRestaurant(restaurantId: string) {
   const db = await getDatabase();
   const restaurant = await db.collection("restaurants").findOne({
     _id: new ObjectId(restaurantId),
-    allowedUsers: session.user.id,
+    allowedUsers: new ObjectId(session.user.id),
   });
 
   return restaurant ? session.user : null;

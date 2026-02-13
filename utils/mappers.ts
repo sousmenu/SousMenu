@@ -31,7 +31,7 @@ export function mapRestaurantDocumentToModel(
     slug: doc.slug,
     address: doc.address,
     menusOrder: doc.menusOrder.map((menu) => menu.toString()),
-    allowedUsers: doc.allowedUsers,
+    allowedUsers: doc.allowedUsers.map((user) => user.toString()),
     createdAt: doc.createdAt,
     updatedAt: doc.updatedAt,
   };
@@ -53,7 +53,7 @@ export function mapRestaurantModelToDocument(
     address: restaurant.address,
     slug,
     menusOrder: [],
-    allowedUsers: [userId],
+    allowedUsers: [new ObjectId(userId)],
     createdAt: now,
     updatedAt: now,
   };

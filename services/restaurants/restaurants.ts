@@ -18,7 +18,7 @@ export async function fetchRestaurants(): Promise<Restaurant[]> {
 
   const docs = await db
     .collection<RestaurantDocument>("restaurants")
-    .find(!isAdmin ? { allowedUsers: session.user.id } : {})
+    .find(!isAdmin ? { allowedUsers: new ObjectId(session.user.id) } : {})
     .toArray();
 
   return docs.map(mapRestaurantDocumentToModel);

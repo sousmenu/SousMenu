@@ -8,7 +8,7 @@ export type RestaurantDocument = {
   slug: string;
   address: string;
   menusOrder: ObjectId[];
-  allowedUsers: string[];
+  allowedUsers: ObjectId[];
   createdAt: Date;
   updatedAt?: Date;
 };
