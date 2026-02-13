@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { ObjectId } from "mongodb";
 import { ensureRestaurantAccess } from "@/services/auth/auth";
 import { Service } from "@/types/models";
-import { ServiceDocument } from "@/types/documents";
+import { MenuDocument, ServiceDocument } from "@/types/documents";
 import {
   mapServiceModelToDocument,
   mapServiceModelToUpdate,
@@ -86,6 +86,14 @@ export async function deleteService(id: string, restaurantId: string) {
       restaurantId: new ObjectId(restaurantId),
       type: "service",
     });
+
+    // Remove service from menus's product
+    await db
+      .collection<MenuDocument>("menus")
+      .updateMany(
+        { restaurantId: new ObjectId(restaurantId) },
+        { $pull: { products: new ObjectId(id) } },
+      );
 
     revalidatePath(`/dashboard/restaurants/${restaurantId}/services`);
     return { success: true };

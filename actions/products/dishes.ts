@@ -5,7 +5,7 @@ import { ObjectId } from "mongodb";
 import { revalidatePath } from "next/cache";
 import { ensureRestaurantAccess } from "@/services/auth/auth";
 import { Dish } from "@/types/models";
-import { DishDocument } from "@/types/documents";
+import { DishDocument, MenuDocument } from "@/types/documents";
 import { mapDishModelToDocument, mapDishModelToUpdate } from "@/utils/mappers";
 
 export async function createDish(
@@ -73,6 +73,14 @@ export async function deleteDish(id: string, restaurantId: string) {
       restaurantId: new ObjectId(restaurantId),
       type: "dish",
     });
+
+    // Remove dish from menus's products
+    await db
+      .collection<MenuDocument>("menus")
+      .updateMany(
+        { restaurantId: new ObjectId(restaurantId) },
+        { $pull: { products: new ObjectId(id) } },
+      );
 
     revalidatePath(`/dashboard/restaurants/${restaurantId}/dishes`);
     return { success: true };
