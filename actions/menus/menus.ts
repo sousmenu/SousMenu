@@ -99,7 +99,7 @@ export async function deleteMenu(id: string, restaurantId: string) {
       .collection<RestaurantDocument>("restaurants")
       .updateOne(
         { _id: new ObjectId(restaurantId) },
-        { $pull: { menus: new ObjectId(id) } },
+        { $pull: { menusOrder: new ObjectId(id) } },
       );
 
     revalidatePath(`/dashboard/restaurants/${restaurantId}/menus`);
