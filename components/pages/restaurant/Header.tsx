@@ -40,14 +40,14 @@ export default function Header({ restaurant }: HeaderProps) {
     >
       <Link
         href="/"
-        className="relative w-10 h-10 bg-content2/40 backdrop-blur-lg rounded-full border border-default/40 flex justify-center items-center hover:bg-content2/30 transition-colors"
+        className="relative w-10 h-10 bg-background/20 backdrop-blur-xs rounded-full border border-background/30 flex justify-center items-center hover:bg-background/10 transition-colors"
       >
         <Image alt="Logo" src="/logo.png" fill />
       </Link>
       <Button
         isIconOnly
         onPress={handleShare}
-        className="relative w-10 h-10 bg-content2/40 backdrop-blur-lg rounded-full border border-default/40 flex justify-center items-center"
+        className="relative w-10 h-10 bg-background/20 backdrop-blur-xs rounded-full border border-background/30 flex justify-center items-center hover:bg-background/10 transition-colors"
       >
         <Share size={18} />
       </Button>
