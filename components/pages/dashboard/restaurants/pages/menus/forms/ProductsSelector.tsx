@@ -40,15 +40,6 @@ export function ProductsSelector({
     }, {});
   }, [products]);
 
-  const handleToggle = (productId: string) => {
-    const isSelected = value.includes(productId);
-    if (isSelected) {
-      onChange(value.filter((id) => id !== productId));
-    } else {
-      onChange([...value, productId]);
-    }
-  };
-
   function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event;
 
@@ -56,6 +47,31 @@ export function ProductsSelector({
       const oldIndex = categoryOrder.indexOf(active.id as string);
       const newIndex = categoryOrder.indexOf(over.id as string);
       onCategoryOrderChange(arrayMove(categoryOrder, oldIndex, newIndex));
+    }
+  }
+
+  function handleToggleProduct(productId: string) {
+    const isSelected = value.includes(productId);
+    if (isSelected) {
+      onChange(value.filter((id) => id !== productId));
+    } else {
+      onChange([...value, productId]);
+    }
+  }
+
+  function handleToggleCategory(categoryIds: string[]) {
+    const allSelected = categoryIds.every((id) => value.includes(id));
+
+    if (allSelected) {
+      onChange(value.filter((id) => !categoryIds.includes(id)));
+    } else {
+      const newValues = [...value];
+      categoryIds.forEach((id) => {
+        if (!newValues.includes(id)) {
+          newValues.push(id);
+        }
+      });
+      onChange(newValues);
     }
   }
 
@@ -84,7 +100,8 @@ export function ProductsSelector({
                 category={category}
                 products={productsInCategory}
                 selectedValues={value}
-                onToggleProduct={handleToggle}
+                onToggleProduct={handleToggleProduct}
+                onToggleCategory={handleToggleCategory}
               />
             );
           })}
