@@ -1,7 +1,8 @@
 import { updateMenu } from "@/actions/menus/menus";
+import MoreActions from "@/components/common/MoreActions";
 import StatusSwitch from "@/components/common/StatusSwitch";
 import { Menu } from "@/types/models";
-import { Button } from "@heroui/button";
+import { DropdownItem } from "@heroui/react";
 import { Edit2, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -52,27 +53,25 @@ export default function MenuItem({
             updateMenu(id, { ...menu, status: status }, restaurantId)
           }
         />
-        <Button
-          as={Link}
-          href={`${pathname}/edit/${menu._id}`}
-          size="sm"
-          className="bg-content2 border border-default"
-          isIconOnly
-          aria-label="Edit"
-        >
-          <Edit2 size={14} />
-        </Button>
-        <Button
-          size="sm"
-          isIconOnly
-          aria-label="Delete"
-          color="danger"
-          variant="flat"
-          className="border border-danger/30"
-          onPress={() => handleDeleteClick(menu)}
-        >
-          <Trash2 size={14} />
-        </Button>
+        <MoreActions>
+          <DropdownItem
+            key="edit"
+            startContent={<Edit2 size={15} />}
+            as={Link}
+            href={`${pathname}/edit/${menu._id}`}
+          >
+            Modifica
+          </DropdownItem>
+          <DropdownItem
+            key="delete"
+            className="text-danger"
+            color="danger"
+            startContent={<Trash2 size={15} />}
+            onPress={() => handleDeleteClick(menu)}
+          >
+            Elimina
+          </DropdownItem>
+        </MoreActions>
       </div>
     </div>
   );

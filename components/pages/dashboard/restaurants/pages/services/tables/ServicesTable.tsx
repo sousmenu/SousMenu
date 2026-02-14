@@ -1,7 +1,6 @@
 "use client";
 
 import { Category, Service } from "@/types/models";
-import { Button } from "@heroui/button";
 import {
   Table,
   TableHeader,
@@ -19,6 +18,8 @@ import DeleteServiceModal from "../modals/DeleteServiceModal";
 import StatusSwitch from "@/components/common/StatusSwitch";
 import { updateService } from "@/actions/products/services";
 import { createCategoriesMap } from "@/utils/helpers";
+import MoreActions from "@/components/common/MoreActions";
+import { DropdownItem } from "@heroui/react";
 
 interface ServicesTableProps {
   services: Service[];
@@ -84,29 +85,25 @@ export default function ServicesTable({
                 />
               </TableCell>
               <TableCell>
-                <div className="flex gap-2 justify-end">
-                  <Button
+                <MoreActions>
+                  <DropdownItem
+                    key="edit"
+                    startContent={<Edit2 size={15} />}
                     as={Link}
                     href={`${pathname}/edit/${service._id}`}
-                    size="sm"
-                    className="bg-content2 border border-default"
-                    isIconOnly
-                    aria-label="Edit"
                   >
-                    <Edit2 size={14} />
-                  </Button>
-                  <Button
-                    size="sm"
-                    isIconOnly
-                    aria-label="Delete"
+                    Modifica
+                  </DropdownItem>
+                  <DropdownItem
+                    key="delete"
+                    className="text-danger"
                     color="danger"
-                    variant="flat"
-                    className="border border-danger/30"
+                    startContent={<Trash2 size={15} />}
                     onPress={() => handleDeleteClick(service)}
                   >
-                    <Trash2 size={14} />
-                  </Button>
-                </div>
+                    Elimina
+                  </DropdownItem>
+                </MoreActions>
               </TableCell>
             </TableRow>
           ))}

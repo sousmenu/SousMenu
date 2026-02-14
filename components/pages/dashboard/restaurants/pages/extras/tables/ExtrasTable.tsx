@@ -1,7 +1,6 @@
 "use client";
 
 import { Category, Extra } from "@/types/models";
-import { Button } from "@heroui/button";
 import {
   Table,
   TableHeader,
@@ -19,6 +18,8 @@ import DeleteExtraModal from "../modals/DeleteExtraModal";
 import StatusSwitch from "@/components/common/StatusSwitch";
 import { updateExtra } from "@/actions/products/extras";
 import { createCategoriesMap } from "@/utils/helpers";
+import MoreActions from "@/components/common/MoreActions";
+import { DropdownItem } from "@heroui/react";
 
 interface ExtrasTableProps {
   extras: Extra[];
@@ -80,29 +81,25 @@ export default function ExtrasTable({
                 />
               </TableCell>
               <TableCell>
-                <div className="flex gap-2 justify-end">
-                  <Button
+                <MoreActions>
+                  <DropdownItem
+                    key="edit"
+                    startContent={<Edit2 size={15} />}
                     as={Link}
                     href={`${pathname}/edit/${extra._id}`}
-                    size="sm"
-                    className="bg-content2 border border-default"
-                    isIconOnly
-                    aria-label="Edit"
                   >
-                    <Edit2 size={14} />
-                  </Button>
-                  <Button
-                    size="sm"
-                    isIconOnly
-                    aria-label="Delete"
+                    Modifica
+                  </DropdownItem>
+                  <DropdownItem
+                    key="delete"
+                    className="text-danger"
                     color="danger"
-                    variant="flat"
-                    className="border border-danger/30"
+                    startContent={<Trash2 size={15} />}
                     onPress={() => handleDeleteClick(extra)}
                   >
-                    <Trash2 size={14} />
-                  </Button>
-                </div>
+                    Elimina
+                  </DropdownItem>
+                </MoreActions>
               </TableCell>
             </TableRow>
           ))}
