@@ -49,7 +49,7 @@ export default function DeleteMenuModal({
             <ModalBody>
               <p className="font-semibold text-lg">Elimina menu</p>
               <p>
-                Sei sicuro di voler eliminare il piatto? Ricorda che questa
+                Sei sicuro di voler eliminare il menu? Ricorda che questa
                 operazione è irreversibile
               </p>
             </ModalBody>
