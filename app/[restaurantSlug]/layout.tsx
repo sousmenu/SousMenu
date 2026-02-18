@@ -16,11 +16,13 @@ export async function generateMetadata(props: {
   return {
     title: `${restaurant.name} | SousMenu`,
     description:
-      restaurant.description.replaceAll("\\n", " ") ?? `Scopri il menu di ${restaurant.name}`,
+      restaurant.description.replaceAll("\\n", " ") ??
+      `Scopri il menu di ${restaurant.name}`,
     openGraph: {
       title: `${restaurant.name} | SousMenu`,
       description:
-        restaurant.description ?? `Scopri il menu di ${restaurant.name}`,
+        restaurant.description.replaceAll("\\n", " ") ??
+        `Scopri il menu di ${restaurant.name}`,
       images: [
         {
           url: "/opengraph-image.png",
