@@ -68,6 +68,11 @@ export default function ProductsList({
           <div key={category._id} id={category._id} className="scroll-mt-32">
             <div className="bg-content2 p-4 pt-8 border-y border-default">
               <p className="font-semibold text-lg">{category.name}</p>
+              {category.description && (
+                <p className="text-foreground/70 text-sm">
+                  {category.description}
+                </p>
+              )}
             </div>
             <div className="flex flex-col divide-y-1 divide-default px-4">
               {productsInCategory.map((product) => renderProduct(product))}
