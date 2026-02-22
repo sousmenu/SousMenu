@@ -13,6 +13,7 @@ import DeleteMenuModal from "../modals/DeleteMenuModal";
 import { reorderMenus } from "@/actions/menus/menus";
 import { createMenusMap } from "@/utils/helpers";
 import SortableMenu from "./SortableMenu";
+import { restrictToWindowEdges } from "@dnd-kit/modifiers";
 
 interface MenusGridProps {
   menus: Menu[];
@@ -60,6 +61,7 @@ export default function MenusGrid({ menus, restaurantId }: MenusGridProps) {
         id={id}
         collisionDetection={closestCenter}
         onDragEnd={handleDragEnd}
+        modifiers={[restrictToWindowEdges]}
       >
         <SortableContext items={menuOrder} strategy={rectSortingStrategy}>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">

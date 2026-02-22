@@ -2,6 +2,7 @@
 
 import { Category, Product } from "@/types/models";
 import { DndContext, closestCenter, DragEndEvent } from "@dnd-kit/core";
+import { restrictToVerticalAxis } from "@dnd-kit/modifiers";
 import {
   arrayMove,
   SortableContext,
@@ -82,6 +83,7 @@ export function ProductsSelector({
       id={id}
       collisionDetection={closestCenter}
       onDragEnd={handleDragEnd}
+      modifiers={[restrictToVerticalAxis]}
     >
       <SortableContext
         items={categoryOrder}
