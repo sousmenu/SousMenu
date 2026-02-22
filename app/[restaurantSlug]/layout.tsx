@@ -25,6 +25,11 @@ export async function generateMetadata(props: {
         `Scopri il menu di ${restaurant.name}`,
       images: [
         {
+          url: `${process.env.NEXT_PUBLIC_CDN_URL}/restaurants/${restaurant._id}/logo.jpg`,
+          width: 1080,
+          height: 1080,
+        },
+        {
           url: "/opengraph-image.png",
           width: 1200,
           height: 630,

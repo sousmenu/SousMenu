@@ -1,5 +1,6 @@
 "use client";
 
+import { RestaurantAvatar } from "@/components/common/RestaurantAvatar";
 import { Restaurant } from "@/types/models";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -17,10 +18,16 @@ export default function RestaurantsGrid({ restaurants }: RestaurantsGridProps) {
         <Link
           href={`${pathname}/${restaurant._id}/menus`}
           key={restaurant._id}
-          className="p-2 rounded-xl bg-background border border-default hover:bg-background/80 transition-colors cursor-pointer"
+          className="p-2 rounded-xl bg-background border border-default hover:bg-background/80 transition-colors cursor-pointer flex gap-2 items-center"
         >
-          <p className="font-medium text-foreground">{restaurant.name}</p>
-          <p className="text-foreground/80 text-sm">{restaurant.address}</p>
+          <RestaurantAvatar
+            restaurantId={restaurant._id}
+            name={restaurant.name}
+          />
+          <div>
+            <p className="font-medium text-foreground">{restaurant.name}</p>
+            <p className="text-foreground/80 text-sm">{restaurant.address}</p>
+          </div>
         </Link>
       ))}
     </div>
