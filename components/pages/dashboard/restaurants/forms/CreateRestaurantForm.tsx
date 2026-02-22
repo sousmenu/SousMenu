@@ -18,7 +18,13 @@ interface CreateRestaurantFormProps {
 
 export function CreateRestaurantForm({ onClose }: CreateRestaurantFormProps) {
   const [isLoading, setIsLoading] = useState(false);
-  const { control, handleSubmit } = useForm<FormValues>();
+  const { control, handleSubmit } = useForm<FormValues>({
+    defaultValues: {
+      name: "",
+      address: "",
+      description: "",
+    },
+  });
 
   async function onSubmit(data: FormValues) {
     setIsLoading(true);
