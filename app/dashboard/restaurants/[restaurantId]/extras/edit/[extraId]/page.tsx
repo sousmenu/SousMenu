@@ -1,4 +1,4 @@
-import { ExtraForm } from "@/components/pages/dashboard/restaurants/pages/extras/forms/ExtraForm";
+import { ExtraForm } from "@/components/pages/dashboard/restaurants/pages/restaurant/extras/forms/ExtraForm";
 import { canAccessRestaurant } from "@/services/auth/auth";
 import { fetchCategories } from "@/services/categories/categories";
 import { fetchExtraById } from "@/services/products/extras";

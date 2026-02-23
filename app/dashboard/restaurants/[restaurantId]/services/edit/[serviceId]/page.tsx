@@ -1,4 +1,4 @@
-import { ServiceForm } from "@/components/pages/dashboard/restaurants/pages/services/forms/ServiceForm";
+import { ServiceForm } from "@/components/pages/dashboard/restaurants/pages/restaurant/services/forms/ServiceForm";
 import { canAccessRestaurant } from "@/services/auth/auth";
 import { fetchCategories } from "@/services/categories/categories";
 import { fetchServiceById } from "@/services/products/services";

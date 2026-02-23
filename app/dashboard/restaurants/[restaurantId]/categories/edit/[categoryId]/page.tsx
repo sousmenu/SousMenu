@@ -1,4 +1,4 @@
-import { CategoryForm } from "@/components/pages/dashboard/restaurants/pages/categories/forms/CategoryForm";
+import { CategoryForm } from "@/components/pages/dashboard/restaurants/pages/restaurant/categories/forms/CategoryForm";
 import { canAccessRestaurant } from "@/services/auth/auth";
 import { fetchCategoryById } from "@/services/categories/categories";
 import { CategoryType } from "@/types/models";

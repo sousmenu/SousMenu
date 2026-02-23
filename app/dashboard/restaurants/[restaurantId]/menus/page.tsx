@@ -1,4 +1,4 @@
-import MenusView from "@/components/pages/dashboard/restaurants/pages/menus/MenusView";
+import MenusView from "@/components/pages/dashboard/restaurants/pages/restaurant/menus/MenusView";
 import { canAccessRestaurant } from "@/services/auth/auth";
 import { fetchOrderedMenus } from "@/services/menus/menus";
 import { fetchRestaurantById } from "@/services/restaurants/restaurants";
