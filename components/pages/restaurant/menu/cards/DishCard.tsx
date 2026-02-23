@@ -24,7 +24,7 @@ export default function DishCard({ dish }: DishCard) {
         ))}
       </div>
       {dish.allergens.length > 0 && (
-        <div className="flex gap-2 mt-2 flex-wrap">
+        <div className="flex items-center gap-2 mt-2 flex-wrap">
           {dish.allergens.map((allergen) => (
             <AllergenChip key={allergen} allergen={ALLERGENS[allergen]} />
           ))}
