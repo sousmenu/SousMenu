@@ -17,7 +17,7 @@ export default function ExtraCard({ extra }: ExtraCardProps) {
         {extra.prices.map((price) => (
           <p key={price.label} className="text-sm">
             {price.label && `${price.label}: `}
-            {price.value.toFixed(2)}€
+            <span className="font-medium">{price.value.toFixed(2)}€</span>
           </p>
         ))}
       </div>

@@ -19,15 +19,17 @@ export default function DishCard({ dish }: DishCard) {
         {dish.prices.map((price) => (
           <p key={price.label} className="text-sm">
             {price.label && `${price.label}: `}
-            {price.value.toFixed(2)}€
+            <span className="font-medium">{price.value.toFixed(2)}€</span>
           </p>
         ))}
       </div>
-      {dish.allergens.length > 0 && <div className="flex gap-2 mt-2 flex-wrap">
-        {dish.allergens.map((allergen) => (
-          <AllergenChip key={allergen} allergen={ALLERGENS[allergen]} />
-        ))}
-      </div>}
+      {dish.allergens.length > 0 && (
+        <div className="flex gap-2 mt-2 flex-wrap">
+          {dish.allergens.map((allergen) => (
+            <AllergenChip key={allergen} allergen={ALLERGENS[allergen]} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
