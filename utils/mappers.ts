@@ -202,7 +202,7 @@ export function mapDishModelToUpdate(
       label: p.label,
       value: Number(p.value),
     })),
-    allergens: dish.allergens.map((allergen) => Number(allergen)),
+    allergens: dish.allergens,
     category: dish.category,
     description: dish.description,
     status: dish.status,

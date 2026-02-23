@@ -1,4 +1,5 @@
 import { CategoryType, Price } from "@/types/models";
+import { AllergenKey } from "@/utils/constants";
 import { ObjectId } from "mongodb";
 
 export type RestaurantDocument = {
@@ -45,7 +46,7 @@ export type DishDocument = {
   category: string;
   description: string;
   status: boolean;
-  allergens: number[];
+  allergens: AllergenKey[];
   type: "dish";
   createdAt: Date;
   updatedAt?: Date;

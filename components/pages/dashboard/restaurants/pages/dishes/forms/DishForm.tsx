@@ -10,13 +10,14 @@ import { useRouter } from "next/navigation";
 import { Trash2 } from "lucide-react";
 import { createDish, updateDish } from "@/actions/products/dishes";
 import { AllergensSelector } from "./AllergensSelector";
+import { AllergenKey } from "@/utils/constants";
 
 type FormValues = {
   name: string;
   category: string;
   description: string;
   prices: Price[];
-  allergens: number[];
+  allergens: AllergenKey[];
 };
 
 interface DishFormProps {

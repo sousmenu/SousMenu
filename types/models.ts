@@ -1,3 +1,5 @@
+import { AllergenKey } from "@/utils/constants";
+
 export type Restaurant = {
   _id: string;
   name: string;
@@ -37,7 +39,7 @@ export type Dish = {
   status: boolean;
   restaurantId: string;
   type: "dish";
-  allergens: number[];
+  allergens: AllergenKey[];
   createdAt: Date;
   updatedAt?: Date;
 };

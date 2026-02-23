@@ -30,19 +30,20 @@ export const ROUTES = [
 export const CATEGORY_TYPES = ["dish", "drink", "extra", "service"] as const;
 export type CategoryType = (typeof CATEGORY_TYPES)[number];
 
-export const ALLERGENS = new Map<number, string>([
-  [1, "Glutine"],
-  [2, "Crostacei"],
-  [3, "Uova"],
-  [4, "Pesce"],
-  [5, "Arachidi"],
-  [6, "Soia"],
-  [7, "Latte e derivati"],
-  [8, "Frutta a guscio"],
-  [9, "Sedano"],
-  [10, "Senape"],
-  [11, "Sesamo"],
-  [12, "Anidride solforosa e solfiti"],
-  [13, "Lupini"],
-  [14, "Molluschi"],
-]);
+export const ALLERGENS = {
+  gluten: { label: "Glutine" },
+  crustaceans: { label: "Crostacei" },
+  eggs: { label: "Uova" },
+  fish: { label: "Pesce" },
+  peanuts: { label: "Arachidi" },
+  soy: { label: "Soia" },
+  milk: { label: "Latte e derivati" },
+  nuts: { label: "Frutta a guscio" },
+  celery: { label: "Sedano" },
+  mustard: { label: "Senape" },
+  sesame: { label: "Sesamo" },
+  sulphites: { label: "Anidride solforosa e solfiti" },
+  lupin: { label: "Lupini" },
+  molluscs: { label: "Molluschi" },
+} as const;
+export type AllergenKey = keyof typeof ALLERGENS;
