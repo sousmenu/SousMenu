@@ -1,4 +1,6 @@
+import AllergenChip from "@/components/common/AllergenChip";
 import { Dish } from "@/types/models";
+import { ALLERGENS } from "@/utils/constants";
 
 interface DishCard {
   dish: Dish;
@@ -21,6 +23,11 @@ export default function DishCard({ dish }: DishCard) {
           </p>
         ))}
       </div>
+      {dish.allergens.length > 0 && <div className="flex gap-2 mt-2 flex-wrap">
+        {dish.allergens.map((allergen) => (
+          <AllergenChip key={allergen} allergen={ALLERGENS[allergen]} />
+        ))}
+      </div>}
     </div>
   );
 }
