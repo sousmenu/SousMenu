@@ -4,7 +4,7 @@ import { ChevronRight } from "lucide-react";
 export default function ManageAccount() {
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-lg">Gestisci account</p>
+      <p>Gestisci account</p>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2">
         <div
           onClick={signOut}

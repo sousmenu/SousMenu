@@ -8,7 +8,7 @@ interface PersonalDetailsProps {
 export default function PersonalDetails({ user }: PersonalDetailsProps) {
   return (
     <div className="flex flex-col gap-2">
-      <p className="text-lg">Dettagli personali</p>
+      <p>Dettagli personali</p>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2">
         <div className="flex justify-between items-center bg-background border border-default rounded-xl p-2 hover:bg-background/80 transition-colors">
           <div>
