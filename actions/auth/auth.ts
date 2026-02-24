@@ -9,8 +9,6 @@ export async function signUp(name: string, email: string, password: string) {
     await auth.api.signUpEmail({
       body: { email, password, name },
     });
-
-    redirect("/dashboard/restaurants");
   } catch (error: any) {
     console.error("SIGN_UP_ERROR:", error);
 
@@ -21,6 +19,8 @@ export async function signUp(name: string, email: string, password: string) {
         "Si è verificato un erroe durante la registrazione. Riprova.",
     };
   }
+
+  redirect("/dashboard/restaurants");
 }
 
 export async function signIn(email: string, password: string) {
@@ -28,8 +28,6 @@ export async function signIn(email: string, password: string) {
     await auth.api.signInEmail({
       body: { email, password },
     });
-
-    redirect("/dashboard/restaurants");
   } catch (error: any) {
     console.error("SIGN_IN_ERROR:", error);
 
@@ -38,6 +36,8 @@ export async function signIn(email: string, password: string) {
       error: error?.message || "Email o password non validi.",
     };
   }
+
+  redirect("/dashboard/restaurants");
 }
 
 export async function signOut() {
@@ -45,8 +45,6 @@ export async function signOut() {
     await auth.api.signOut({
       headers: await headers(),
     });
-
-    redirect("/");
   } catch (error: any) {
     console.error("SIGN_OUT_ERROR:", error);
 
@@ -55,6 +53,8 @@ export async function signOut() {
       error: "Errore durante il logout. Riprova.",
     };
   }
+  
+  redirect("/");
 }
 
 export async function updatePassword(oldPassword: string, newPassword: string) {

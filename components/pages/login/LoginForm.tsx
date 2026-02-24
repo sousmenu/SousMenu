@@ -24,25 +24,20 @@ export default function LoginForm() {
     formState: { isValid },
   } = useForm<FormValues>();
 
-  const onSubmit = (data: FormValues) => {
+  function onSubmit(data: FormValues) {
     startTransition(async () => {
-      try {
-        const result = await signIn(data.email, data.password);
+      const result = await signIn(data.email, data.password);
 
-        if (!result.success) throw new Error(result.error);
-      } catch (error: any) {
-        if (error.message === "NEXT_REDIRECT") return;
-
-        console.error(error);
+      if (result?.success === false) {
         addToast({
           title: "Accesso non riuscito",
-          description: error.message,
+          description: result.error,
           color: "danger",
           radius: "lg",
         });
       }
     });
-  };
+  }
 
   function toggleVisibility() {
     setIsVisible((prevState) => !prevState);

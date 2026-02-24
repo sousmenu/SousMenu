@@ -27,17 +27,12 @@ export default function RegisterForm() {
 
   const onSubmit = (data: FormValues) => {
     startTransition(async () => {
-      try {
-        const result = await signUp(data.name, data.email, data.password);
+      const result = await signUp(data.name, data.email, data.password);
 
-        if (!result.success) throw new Error(result.error);
-      } catch (error: any) {
-        if (error.message === "NEXT_REDIRECT") return;
-
-        console.error(error);
+      if (result?.success === false) {
         addToast({
           title: "Registrazione non riuscita",
-          description: error.message,
+          description: result.error,
           color: "danger",
           radius: "lg",
         });
