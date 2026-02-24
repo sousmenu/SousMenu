@@ -8,7 +8,7 @@ export default function ManageAccount() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-2">
         <div
           onClick={signOut}
-          className="flex justify-between items-center cursor-pointer bg-background border border-default rounded-xl p-2 hover:bg-background/80 transition-colors"
+          className="select-none flex justify-between items-center cursor-pointer bg-background border border-default rounded-xl p-2 hover:bg-background/80 transition-colors"
         >
           <div>
             <p>Esci</p>
