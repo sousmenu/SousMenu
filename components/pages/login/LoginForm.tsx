@@ -27,7 +27,9 @@ export default function LoginForm() {
   const onSubmit = (data: FormValues) => {
     startTransition(async () => {
       try {
-        await signIn(data.email, data.password);
+        const result = await signIn(data.email, data.password);
+
+        if (!result.success) throw new Error(result.error);
       } catch (error: any) {
         if (error.message === "NEXT_REDIRECT") return;
 
@@ -151,7 +153,10 @@ export default function LoginForm() {
       </form>
       <p className="text-xs md:text-sm text-center mt-4">
         Non hai un account?{" "}
-        <Link href="mailto:sousmenu@gmail.com" className="underline text-primary">
+        <Link
+          href="mailto:sousmenu@gmail.com"
+          className="underline text-primary"
+        >
           Contattaci
         </Link>
       </p>
