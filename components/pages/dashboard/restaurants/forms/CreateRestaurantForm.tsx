@@ -117,6 +117,7 @@ export function CreateRestaurantForm({ onClose }: CreateRestaurantFormProps) {
         color="primary"
         className="w-full md:w-min self-end"
         disabled={isLoading}
+        isLoading={isLoading}
       >
         Crea ristorante
       </Button>
