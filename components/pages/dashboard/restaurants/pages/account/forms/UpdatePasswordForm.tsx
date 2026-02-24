@@ -6,6 +6,7 @@ import { Input } from "@heroui/input";
 import { useState } from "react";
 import { Eye, EyeClosed } from "lucide-react";
 import { updatePassword } from "@/actions/auth/auth";
+import { addToast } from "@heroui/react";
 
 type FormValues = {
   oldPassword: string;
@@ -20,7 +21,7 @@ export function UpdatePasswordForm({ onClose }: UpdatePasswordFormProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [isOldPasswordVisible, setIsOldPasswordVisible] = useState(false);
   const [isNewPasswordVisible, setIsNewPasswordVisible] = useState(false);
-  const { control, handleSubmit } = useForm<FormValues>({
+  const { control, handleSubmit, reset } = useForm<FormValues>({
     defaultValues: {
       oldPassword: "",
       newPassword: "",
@@ -30,9 +31,24 @@ export function UpdatePasswordForm({ onClose }: UpdatePasswordFormProps) {
   async function onSubmit(data: FormValues) {
     setIsLoading(true);
     try {
-      await updatePassword(data.oldPassword, data.newPassword);
-    } catch (error) {
-      console.error("Errore durante la modifica della password", error);
+      const result = await updatePassword(data.oldPassword, data.newPassword);
+
+      if (!result.success) throw new Error(result.error);
+      onClose();
+      reset();
+      addToast({
+        title: "Password cambiata con successo",
+        color: "success",
+        radius: "lg",
+      });
+    } catch (error: any) {
+      console.error(error);
+      addToast({
+        title: "Cambio password non riuscito",
+        description: error.message,
+        color: "danger",
+        radius: "lg",
+      });
     } finally {
       setIsLoading(false);
     }

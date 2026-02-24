@@ -63,7 +63,6 @@ export async function updatePassword(oldPassword: string, newPassword: string) {
       body: {
         newPassword,
         currentPassword: oldPassword,
-        revokeOtherSessions: true,
       },
       headers: await headers(),
     });
