@@ -21,3 +21,14 @@ export async function signOut() {
 
   redirect("/");
 }
+
+export async function updatePassword(oldPassword: string, newPassword: string) {
+  await auth.api.changePassword({
+    body: {
+      newPassword: newPassword,
+      currentPassword: oldPassword,
+      revokeOtherSessions: true,
+    },
+    headers: await headers(),
+  });
+}

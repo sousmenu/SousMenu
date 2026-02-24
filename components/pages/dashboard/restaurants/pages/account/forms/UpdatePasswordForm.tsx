@@ -5,6 +5,7 @@ import { Button } from "@heroui/button";
 import { Input } from "@heroui/input";
 import { useState } from "react";
 import { Eye, EyeClosed } from "lucide-react";
+import { updatePassword } from "@/actions/auth/auth";
 
 type FormValues = {
   oldPassword: string;
@@ -29,14 +30,11 @@ export function UpdatePasswordForm({ onClose }: UpdatePasswordFormProps) {
   async function onSubmit(data: FormValues) {
     setIsLoading(true);
     try {
-      //   const result = await createRestaurant(data);
-      //   if (result.success) {
-      //     onClose();
-      //   }
+      await updatePassword(data.oldPassword, data.newPassword);
     } catch (error) {
-      console.error("Errore durante il salvataggio", error);
+      console.error("Errore durante la modifica della password", error);
     } finally {
-      setIsLoading(true);
+      setIsLoading(false);
     }
   }
 
@@ -143,6 +141,7 @@ export function UpdatePasswordForm({ onClose }: UpdatePasswordFormProps) {
         color="primary"
         className="w-full md:w-min self-end"
         disabled={isLoading}
+        isLoading={isLoading}
       >
         Modifica password
       </Button>
