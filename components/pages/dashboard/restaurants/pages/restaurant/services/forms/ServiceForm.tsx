@@ -169,6 +169,7 @@ export function ServiceForm({
                   <NumberInput
                     {...field}
                     minValue={0}
+                    step={0.5}
                     label="Prezzo"
                     isRequired
                     isInvalid={fieldState.invalid}

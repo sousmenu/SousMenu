@@ -174,6 +174,7 @@ export function DishForm({
                     {...field}
                     minValue={0}
                     label="Prezzo"
+                    step={0.5}
                     isRequired
                     isInvalid={fieldState.invalid}
                     validationBehavior="aria"
