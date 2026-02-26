@@ -168,7 +168,6 @@ export function ExtraForm({
                 render={({ field, fieldState }) => (
                   <NumberInput
                     {...field}
-                    minValue={0}
                     label="Prezzo"
                     step={0.5}
                     isRequired

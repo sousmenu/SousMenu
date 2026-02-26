@@ -168,7 +168,6 @@ export function ServiceForm({
                 render={({ field, fieldState }) => (
                   <NumberInput
                     {...field}
-                    minValue={0}
                     step={0.5}
                     label="Prezzo"
                     isRequired
