@@ -168,7 +168,7 @@ export function ServiceForm({
                 render={({ field, fieldState }) => (
                   <NumberInput
                     {...field}
-                    step={0.5}
+                    step={0.1}
                     label="Prezzo"
                     isRequired
                     isInvalid={fieldState.invalid}

@@ -170,7 +170,7 @@ export function DrinkForm({
                   <NumberInput
                     {...field}
                     label="Prezzo"
-                    step={0.5}
+                    step={0.1}
                     isRequired
                     isInvalid={fieldState.invalid}
                     validationBehavior="aria"
