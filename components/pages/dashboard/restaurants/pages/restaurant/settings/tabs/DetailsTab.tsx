@@ -126,6 +126,7 @@ export default function DetailsTab({ restaurant }: DetailsTabProps) {
             placeholder="Inserisci la descrizione del ristorante"
             isInvalid={invalid}
             errorMessage={error?.message}
+            minRows={5}
             classNames={{
               base: "w-full lg:w-96",
               inputWrapper: "rounded-xl border border-default",

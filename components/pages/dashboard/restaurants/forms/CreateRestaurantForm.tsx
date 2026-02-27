@@ -105,6 +105,7 @@ export function CreateRestaurantForm({ onClose }: CreateRestaurantFormProps) {
             placeholder="Inserisci la descrizione del ristorante"
             isInvalid={invalid}
             errorMessage={error?.message}
+            minRows={5}
             classNames={{
               base: "w-full",
               inputWrapper: "rounded-xl border border-default",
