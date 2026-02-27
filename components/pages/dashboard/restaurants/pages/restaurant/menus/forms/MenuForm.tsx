@@ -7,6 +7,7 @@ import { ProductsSelector } from "./ProductsSelector";
 import { Category, Menu, Product } from "@/types/models";
 import { useRouter } from "next/navigation";
 import { createMenu, updateMenu } from "@/actions/menus/menus";
+import { useTransition } from "react";
 
 type FormValues = {
   name: string;
@@ -27,6 +28,7 @@ export function MenuForm({
   initialData,
   restaurantId,
 }: MenuFormProps) {
+  const [isPending, startTransition] = useTransition();
   const router = useRouter();
   const isEditMode = !!initialData;
 
@@ -51,20 +53,24 @@ export function MenuForm({
   }
 
   async function onSubmit(data: FormValues) {
-    try {
-      const result = isEditMode
-        ? await updateMenu(
-            initialData._id,
-            { ...data, status: initialData.status },
-            restaurantId,
-          )
-        : await createMenu(data, restaurantId);
-      if (result.success) {
-        router.back();
+    if (isPending) return;
+
+    startTransition(async () => {
+      try {
+        const result = isEditMode
+          ? await updateMenu(
+              initialData._id,
+              { ...data, status: initialData.status },
+              restaurantId,
+            )
+          : await createMenu(data, restaurantId);
+        if (result.success) {
+          router.back();
+        }
+      } catch (error) {
+        console.error("Errore durante il salvataggio", error);
       }
-    } catch (error) {
-      console.error("Errore durante il salvataggio", error);
-    }
+    });
   }
 
   return (
@@ -120,6 +126,8 @@ export function MenuForm({
           type="submit"
           color="primary"
           className="w-full md:w-min self-end"
+          isLoading={isPending}
+          isDisabled={isPending}
         >
           {isEditMode ? "Modifica menu" : "Crea menu"}
         </Button>

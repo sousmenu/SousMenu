@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 import { Trash2 } from "lucide-react";
 import { createDrink, updateDrink } from "@/actions/products/drinks";
 import { init } from "next/dist/compiled/webpack/webpack";
+import { useTransition } from "react";
 
 type FormValues = {
   name: string;
@@ -29,6 +30,7 @@ export function DrinkForm({
   initialData,
   restaurantId,
 }: DrinkFormProps) {
+  const [isPending, startTransition] = useTransition();
   const router = useRouter();
   const isEditMode = !!initialData;
 
@@ -47,20 +49,24 @@ export function DrinkForm({
   });
 
   async function onSubmit(data: FormValues) {
-    try {
-      const result = isEditMode
-        ? await updateDrink(
-            initialData._id,
-            { ...data, status: initialData.status },
-            restaurantId,
-          )
-        : await createDrink(data, restaurantId);
-      if (result.success) {
-        router.back();
+    if (isPending) return;
+
+    startTransition(async () => {
+      try {
+        const result = isEditMode
+          ? await updateDrink(
+              initialData._id,
+              { ...data, status: initialData.status },
+              restaurantId,
+            )
+          : await createDrink(data, restaurantId);
+        if (result.success) {
+          router.back();
+        }
+      } catch (error) {
+        console.error("Errore durante il salvataggio", error);
       }
-    } catch (error) {
-      console.error("Errore durante il salvataggio", error);
-    }
+    });
   }
 
   return (
@@ -223,6 +229,8 @@ export function DrinkForm({
         type="submit"
         color="primary"
         className="w-full md:w-min self-end"
+        isLoading={isPending}
+        isDisabled={isPending}
       >
         {isEditMode ? "Modifica bevanda" : "Crea bevanda"}
       </Button>

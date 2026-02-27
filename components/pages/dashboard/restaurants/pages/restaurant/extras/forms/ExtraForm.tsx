@@ -9,6 +9,7 @@ import { Category, Extra, Price } from "@/types/models";
 import { createExtra, updateExtra } from "@/actions/products/extras";
 import { Trash2 } from "lucide-react";
 import { Select, SelectItem } from "@heroui/select";
+import { useTransition } from "react";
 
 type FormValues = {
   name: string;
@@ -28,6 +29,7 @@ export function ExtraForm({
   initialData,
   restaurantId,
 }: ExtraFormProps) {
+  const [isPending, startTransition] = useTransition();
   const router = useRouter();
   const isEditMode = !!initialData;
 
@@ -46,20 +48,24 @@ export function ExtraForm({
   });
 
   async function onSubmit(data: FormValues) {
-    try {
-      const result = isEditMode
-        ? await updateExtra(
-            initialData._id,
-            { ...data, status: initialData.status },
-            restaurantId,
-          )
-        : await createExtra(data, restaurantId);
-      if (result.success) {
-        router.back();
+    if (isPending) return;
+
+    startTransition(async () => {
+      try {
+        const result = isEditMode
+          ? await updateExtra(
+              initialData._id,
+              { ...data, status: initialData.status },
+              restaurantId,
+            )
+          : await createExtra(data, restaurantId);
+        if (result.success) {
+          router.back();
+        }
+      } catch (error) {
+        console.error("Errore durante il salvataggio", error);
       }
-    } catch (error) {
-      console.error("Errore durante il salvataggio", error);
-    }
+    });
   }
 
   return (
@@ -222,6 +228,8 @@ export function ExtraForm({
         type="submit"
         color="primary"
         className="w-full md:w-min self-end"
+        isLoading={isPending}
+        isDisabled={isPending}
       >
         {isEditMode ? "Modifica supplemento" : "Crea supplemento"}
       </Button>

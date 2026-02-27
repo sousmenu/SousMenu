@@ -10,6 +10,7 @@ import {
   updateCategory,
 } from "@/actions/categories/categories";
 import { Select, SelectItem } from "@heroui/select";
+import { useTransition } from "react";
 
 type FormValues = {
   name: string;
@@ -28,6 +29,7 @@ export function CategoryForm({
   restaurantId,
   type,
 }: CategoryFormProps) {
+  const [isPending, startTransition] = useTransition();
   const router = useRouter();
   const isEditMode = !!initialData;
 
@@ -40,16 +42,21 @@ export function CategoryForm({
   });
 
   async function onSubmit(data: FormValues) {
-    try {
-      const result = isEditMode
-        ? await updateCategory(initialData._id, data, restaurantId)
-        : await createCategory(data, restaurantId, type);
-      if (result.success) {
-        router.back();
+    if (isPending) return;
+
+    startTransition(async () => {
+      try {
+        const result = isEditMode
+          ? await updateCategory(initialData._id, data, restaurantId)
+          : await createCategory(data, restaurantId, type);
+
+        if (result.success) {
+          router.back();
+        }
+      } catch (error) {
+        console.error("Errore durante il salvataggio", error);
       }
-    } catch (error) {
-      console.error("Errore durante il salvataggio", error);
-    }
+    });
   }
 
   return (
@@ -144,6 +151,8 @@ export function CategoryForm({
         type="submit"
         color="primary"
         className="w-full md:w-min self-end"
+        isLoading={isPending}
+        isDisabled={isPending}
       >
         {isEditMode ? "Modifica categoria" : "Crea categoria"}
       </Button>
