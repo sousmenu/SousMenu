@@ -59,6 +59,22 @@ export function mapRestaurantModelToDocument(
   };
 }
 
+export function mapRestaurantModelToUpdate(
+  restaurant: Omit<
+    Restaurant,
+    "_id" | "slug" | "menusOrder" | "allowedUsers" | "createdAt" | "updatedAt"
+  >,
+): Pick<RestaurantDocument, "name" | "address" | "description"> & {
+  updatedAt: Date;
+} {
+  return {
+    name: restaurant.name,
+    address: restaurant.address,
+    description: restaurant.description,
+    updatedAt: new Date(),
+  };
+}
+
 export function mapMenuDocumentToModel(doc: MenuDocument): Menu {
   return {
     _id: doc._id!.toString(),

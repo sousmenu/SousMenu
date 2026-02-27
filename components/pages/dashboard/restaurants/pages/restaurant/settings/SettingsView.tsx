@@ -28,7 +28,7 @@ export default function SettingsView({ restaurant }: SettingsViewProps) {
         }
         className="flex flex-col gap-4"
       >
-        <DetailsTab />
+        <DetailsTab restaurant={restaurant} />
       </Tab>
       <Tab
         key="info"

@@ -7,7 +7,12 @@ import { headers } from "next/headers";
 import { RestaurantDocument } from "@/types/documents";
 import { slugify } from "@/utils/helpers";
 import { Restaurant } from "@/types/models";
-import { mapRestaurantModelToDocument } from "@/utils/mappers";
+import {
+  mapRestaurantModelToDocument,
+  mapRestaurantModelToUpdate,
+} from "@/utils/mappers";
+import { ensureRestaurantAccess } from "@/services/auth/auth";
+import { ObjectId } from "mongodb";
 
 async function generateUniqueSlug(db: any, name: string) {
   const baseSlug = slugify(name);
@@ -57,5 +62,36 @@ export async function createRestaurant(
       success: false,
       error: "Errore durante la creazione del ristorante",
     };
+  }
+}
+
+export async function updateRestaurant(
+  restaurantId: string,
+  restaurant: Omit<
+    Restaurant,
+    "_id" | "slug" | "menusOrder" | "allowedUsers" | "createdAt" | "updatedAt"
+  >,
+) {
+  try {
+    await ensureRestaurantAccess(restaurantId);
+
+    if (!ObjectId.isValid(restaurantId))
+      return { success: false, error: "Invalid id" };
+
+    const db = await getDatabase();
+    const update = mapRestaurantModelToUpdate(restaurant);
+
+    await db.collection<RestaurantDocument>("restaurants").updateOne(
+      {
+        _id: new ObjectId(restaurantId),
+      },
+      { $set: update },
+    );
+
+    revalidatePath(`/dashboard/restaurants`);
+    return { success: true };
+  } catch (error: any) {
+    console.error("Update restaurant error:", error);
+    return { success: false, error: error.message };
   }
 }
