@@ -12,6 +12,7 @@ import {
   LucideIcon,
   Milk,
   Nut,
+  Settings,
   Shell,
   Shrimp,
   Sprout,
@@ -22,7 +23,10 @@ import {
 export const ROUTES = [
   {
     label: "Menu",
-    items: [{ label: "Menu", path: "menus", icon: BookOpen }],
+    items: [
+      { label: "Menu", path: "menus", icon: BookOpen },
+      { label: "Categorie", path: "categories", icon: ChartBarStacked },
+    ],
   },
   {
     label: "Prodotti",
@@ -35,7 +39,7 @@ export const ROUTES = [
   },
   {
     label: "Configurazione",
-    items: [{ label: "Categorie", path: "categories", icon: ChartBarStacked }],
+    items: [{ label: "Impostazioni", path: "settings", icon: Settings }],
   },
 ];
 
