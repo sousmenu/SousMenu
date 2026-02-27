@@ -39,6 +39,9 @@ export function SortableCategory({
 
   const productIds = products.map((p) => p._id);
   const isAllSelected = productIds.every((id) => selectedValues.includes(id));
+  const selectedInCategory = selectedValues.filter((id) =>
+    products.some((p) => p._id === id),
+  );
 
   return (
     <div ref={setNodeRef} style={style}>
@@ -57,6 +60,10 @@ export function SortableCategory({
             {products.map((product) => {
               const isActive = selectedValues.includes(product._id);
 
+              const localIndex = isActive
+                ? selectedInCategory.indexOf(product._id) + 1
+                : null;
+
               return (
                 <div
                   key={product._id}
@@ -68,6 +75,12 @@ export function SortableCategory({
                       : "border-default bg-content2 hover:border-foreground/50"
                   }`}
                 >
+                  {isActive && (
+                    <span className="absolute -top-2 -right-2 text-xs bg-primary text-white rounded-full w-5 h-5 flex items-center justify-center">
+                      {localIndex}
+                    </span>
+                  )}
+
                   <p className="p-2 text-sm">{product.name}</p>
                 </div>
               );

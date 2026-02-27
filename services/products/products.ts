@@ -38,7 +38,13 @@ export async function fetchProductsByMenu(
     })
     .toArray();
 
-  return docs.map(mapProductDocumentToModel);
+  // Sorting products
+  const docsMap = new Map(docs.map((doc) => [doc._id.toString(), doc]));
+  const orderedDocs = productIds
+    .map((id) => docsMap.get(id.toString()))
+    .filter(Boolean) as ProductDocument[];
+
+  return orderedDocs.map(mapProductDocumentToModel);
 }
 
 export async function fetchProductById(
