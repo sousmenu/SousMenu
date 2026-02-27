@@ -32,6 +32,7 @@ export function mapRestaurantDocumentToModel(
     address: doc.address,
     menusOrder: doc.menusOrder.map((menu) => menu.toString()),
     allowedUsers: doc.allowedUsers.map((user) => user.toString()),
+    info: doc.info,
     createdAt: doc.createdAt,
     updatedAt: doc.updatedAt,
   };
@@ -64,13 +65,14 @@ export function mapRestaurantModelToUpdate(
     Restaurant,
     "_id" | "slug" | "menusOrder" | "allowedUsers" | "createdAt" | "updatedAt"
   >,
-): Pick<RestaurantDocument, "name" | "address" | "description"> & {
+): Pick<RestaurantDocument, "name" | "address" | "description" | "info"> & {
   updatedAt: Date;
 } {
   return {
     name: restaurant.name,
     address: restaurant.address,
     description: restaurant.description,
+    info: restaurant.info,
     updatedAt: new Date(),
   };
 }

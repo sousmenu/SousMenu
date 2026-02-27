@@ -1,5 +1,14 @@
 import { AllergenKey } from "@/utils/constants";
 
+export type RestaurantInfo = {
+  phone?: string;
+  wifi?: {
+    name?: string;
+    password?: string;
+  };
+  coverCharge?: number;
+};
+
 export type Restaurant = {
   _id: string;
   name: string;
@@ -8,6 +17,7 @@ export type Restaurant = {
   address: string;
   menusOrder: string[];
   allowedUsers: string[];
+  info?: RestaurantInfo;
   createdAt: Date;
   updatedAt?: Date;
 };
