@@ -18,6 +18,7 @@ export default async function Menus({ params }: MenusProps) {
     fetchOrderedMenus(restaurantId),
     fetchRestaurantById(restaurantId),
   ]);
+  if (!restaurant) redirect("/dashboard/restaurants");
 
   return (
     <div className="flex flex-col gap-4">
@@ -25,7 +26,7 @@ export default async function Menus({ params }: MenusProps) {
       <MenusView
         menus={menus}
         restaurantId={restaurantId}
-        restaurantSlug={restaurant!.slug}
+        restaurantSlug={restaurant.slug}
       />
     </div>
   );
