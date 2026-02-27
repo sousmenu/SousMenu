@@ -33,7 +33,7 @@ export default function DetailsTab({ restaurant }: DetailsTabProps) {
 
       if (!result.success) throw new Error(result.error);
       addToast({
-        title: "Informazioni aggiornate con successo",
+        title: "Dettagli aggiornate con successo",
         color: "success",
         radius: "lg",
       });
