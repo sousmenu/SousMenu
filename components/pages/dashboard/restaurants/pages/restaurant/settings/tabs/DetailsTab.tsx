@@ -31,7 +31,7 @@ export default function DetailsTab({ restaurant }: DetailsTabProps) {
     defaultValues: {
       name: restaurant.name,
       address: restaurant.address,
-      countryCode: restaurant.phoneNumber?.countryCode ?? "+39",
+      countryCode: restaurant.phoneNumber?.countryCode ?? "",
       number: restaurant.phoneNumber?.number ?? "",
       description: restaurant.description,
     },

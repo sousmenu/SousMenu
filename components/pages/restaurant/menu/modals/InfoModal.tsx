@@ -34,10 +34,10 @@ export default function InfoModal({
                 {restaurant.address && (
                   <InfoAddress address={restaurant.address} />
                 )}
-                {restaurant.phoneNumber && (
+                {restaurant.phoneNumber?.number && (
                   <InfoPhoneNumber phoneNumber={restaurant.phoneNumber} />
                 )}
-                {restaurant.wifi && <InfoWifi wifi={restaurant.wifi} />}
+                {restaurant.wifi?.name && <InfoWifi wifi={restaurant.wifi} />}
               </div>
             </ModalBody>
           </>
