@@ -42,6 +42,7 @@ export default function DetailsTab({ restaurant }: DetailsTabProps) {
     try {
       const result = await updateRestaurant(restaurant._id, {
         ...restaurant,
+        ...data,
         phoneNumber: {
           countryCode: data.countryCode,
           number: data.number,

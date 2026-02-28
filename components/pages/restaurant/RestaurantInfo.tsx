@@ -1,5 +1,10 @@
+"use client"
+
 import { RestaurantAvatar } from "@/components/common/RestaurantAvatar";
 import { Restaurant } from "@/types/models";
+import { ChevronRight, Info } from "lucide-react";
+import InfoModal from "./menu/modals/InfoModal";
+import { useDisclosure } from "@heroui/react";
 
 interface RestaurantInfoProps {
   restaurant: Restaurant;
@@ -7,14 +12,55 @@ interface RestaurantInfoProps {
 
 export default function RestaurantInfo({ restaurant }: RestaurantInfoProps) {
   return (
-    <div className="flex flex-col gap-1 px-4">
-      <RestaurantAvatar
-        restaurantId={restaurant._id}
-        name={restaurant.name}
-        size={72}
+    <>
+      <div className="flex flex-col gap-1 px-4">
+        <RestaurantAvatar
+          restaurantId={restaurant._id}
+          name={restaurant.name}
+          size={72}
+        />
+        <p className="font-semibold text-2xl">{restaurant.name}</p>
+        <p className="text-sm whitespace-pre-wrap">{restaurant.description}</p>
+      </div>
+      <OtherInfo restaurant={restaurant} />
+    </>
+  );
+}
+
+function OtherInfo({ restaurant }: RestaurantInfoProps) {
+  const { isOpen, onOpen, onOpenChange } = useDisclosure();
+
+  const availableInfo = [
+    restaurant.address ? "Indirizzo" : null,
+    ,
+    restaurant.phoneNumber?.number ? "Telefono" : null,
+    restaurant.wifi?.name ? "WiFi" : null,
+  ].filter(Boolean);
+
+  if (availableInfo.length == 0) return null;
+
+  return (
+    <>
+      <div
+        onClick={onOpen}
+        className="flex justify-between items-center px-4 mb-2 cursor-pointer"
+      >
+        <div className="flex gap-2 items-center">
+          <Info color="#11181C90" size={18} />
+          <div className="flex flex-col">
+            <p className="text-sm">Info</p>
+            <p className="text-xs text-foreground/80">
+              {availableInfo.join(", ")}
+            </p>
+          </div>
+        </div>
+        <ChevronRight color="#11181C90" size={18} />
+      </div>
+      <InfoModal
+        restaurant={restaurant}
+        isOpen={isOpen}
+        onOpenChange={onOpenChange}
       />
-      <p className="font-semibold text-2xl">{restaurant.name}</p>
-      <p className="text-sm whitespace-pre-wrap">{restaurant.description}</p>
-    </div>
+    </>
   );
 }
