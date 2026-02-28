@@ -41,7 +41,7 @@ export default function DetailsTab({ restaurant }: DetailsTabProps) {
     setIsLoading(true);
     try {
       const result = await updateRestaurant(restaurant._id, {
-        ...data,
+        ...restaurant,
         phoneNumber: {
           countryCode: data.countryCode,
           number: data.number,
@@ -142,14 +142,13 @@ export default function DetailsTab({ restaurant }: DetailsTabProps) {
           <Controller
             control={control}
             name="countryCode"
-            rules={{ required: "Seleziona un prefisso" }}
             render={({ field, fieldState: { invalid } }) => (
               <Select
                 {...field}
                 label="Prefisso"
                 labelPlacement="outside-top"
                 placeholder="+"
-                isInvalid={invalid || !!errors.number}
+                isInvalid={invalid || (!!errors.number && !!field.value)}
                 selectedKeys={field.value ? new Set([field.value]) : new Set()}
                 onSelectionChange={(keys) => {
                   const value = Array.from(keys)[0] as string;
@@ -168,7 +167,18 @@ export default function DetailsTab({ restaurant }: DetailsTabProps) {
                 <SelectItem key="+44">+44</SelectItem>
               </Select>
             )}
+            rules={{
+              validate: (value) => {
+                const number = getValues("number");
+
+                if (!value && !number) return true;
+                if (number && !value) return "Inserisci il prefisso";
+
+                return true;
+              },
+            }}
           />
+
           <Controller
             control={control}
             name="number"
@@ -182,11 +192,11 @@ export default function DetailsTab({ restaurant }: DetailsTabProps) {
                 isInvalid={invalid}
                 label="Numero"
                 name={name}
-                value={value}
+                value={value || ""}
                 onBlur={onBlur}
                 onChange={(e) => {
                   onChange(e);
-                  if (getValues("countryCode")) trigger("countryCode");
+                  trigger("countryCode");
                 }}
                 classNames={{
                   inputWrapper: "bg-content2 border border-default rounded-xl",
@@ -201,21 +211,20 @@ export default function DetailsTab({ restaurant }: DetailsTabProps) {
                 const countryCode = getValues("countryCode");
 
                 if (!value && !countryCode) return true;
-                if (!value || !countryCode) {
-                  return "Inserisci sia prefisso che numero";
+                if (!value && countryCode) return "Inserisci il numero";
+                if (value && !countryCode) return "Inserisci il prefisso";
+                if (value) {
+                  if (!/^[0-9]+$/.test(value)) return "Solo cifre concesse";
+                  if (value.length < 6) return "Troppo corto";
+                  if (value.length > 15) return "Troppo lungo";
                 }
-                if (!/^[0-9]+$/.test(value)) {
-                  return "Il numero deve contenere solo cifre";
-                }
-                if (value.length < 6) return "Numero troppo corto";
-                if (value.length > 15) return "Numero troppo lungo";
 
                 return true;
               },
             }}
           />
         </div>
-        {(errors.number || errors.countryCode) && (
+        {(errors.number?.message || errors.countryCode?.message) && (
           <p className="text-danger text-sm mt-1">
             {errors.number?.message || errors.countryCode?.message}
           </p>
