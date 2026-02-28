@@ -4,7 +4,6 @@ import { Restaurant } from "@/types/models";
 import { Tab, Tabs } from "@heroui/tabs";
 import { Building2, Store } from "lucide-react";
 import DetailsTab from "./tabs/DetailsTab";
-import InfoTab from "./tabs/InfoTab";
 
 interface SettingsViewProps {
   restaurant: Restaurant;
@@ -40,9 +39,7 @@ export default function SettingsView({ restaurant }: SettingsViewProps) {
           </div>
         }
         className="flex flex-col gap-4"
-      >
-        <InfoTab restaurant={restaurant} />
-      </Tab>
+      ></Tab>
     </Tabs>
   );
 }

@@ -1,4 +1,4 @@
-import { CategoryType, Price, RestaurantInfo } from "@/types/models";
+import { CategoryType, Price } from "@/types/models";
 import { AllergenKey } from "@/utils/constants";
 import { ObjectId } from "mongodb";
 
@@ -14,7 +14,6 @@ export type RestaurantDocument = {
   };
   menusOrder: ObjectId[];
   allowedUsers: ObjectId[];
-  info?: RestaurantInfo;
   createdAt: Date;
   updatedAt?: Date;
 };
