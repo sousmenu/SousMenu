@@ -8,6 +8,10 @@ export type RestaurantDocument = {
   description: string;
   slug: string;
   address: string;
+  phoneNumber?: {
+    countryCode: string;
+    number: string;
+  };
   menusOrder: ObjectId[];
   allowedUsers: ObjectId[];
   info?: RestaurantInfo;

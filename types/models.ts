@@ -15,6 +15,10 @@ export type Restaurant = {
   description: string;
   slug: string;
   address: string;
+  phoneNumber?: {
+    countryCode: string;
+    number: string;
+  };
   menusOrder: string[];
   allowedUsers: string[];
   info?: RestaurantInfo;

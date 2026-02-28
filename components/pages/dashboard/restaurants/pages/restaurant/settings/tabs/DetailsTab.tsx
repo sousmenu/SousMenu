@@ -3,12 +3,15 @@ import { Input, Textarea } from "@heroui/input";
 import { Button } from "@heroui/button";
 import { Controller, useForm } from "react-hook-form";
 import { updateRestaurant } from "@/actions/restaurants/restaurants";
-import { addToast } from "@heroui/react";
+import { Select, SelectItem } from "@heroui/select";
 import { useState } from "react";
+import { addToast } from "@heroui/toast";
 
 type FormValues = {
   name: string;
   address: string;
+  countryCode: string;
+  number: string;
   description: string;
 };
 
@@ -18,10 +21,18 @@ interface DetailsTabProps {
 
 export default function DetailsTab({ restaurant }: DetailsTabProps) {
   const [isLoading, setIsLoading] = useState(false);
-  const { control, handleSubmit } = useForm<FormValues>({
+  const {
+    control,
+    handleSubmit,
+    getValues,
+    trigger,
+    formState: { errors },
+  } = useForm<FormValues>({
     defaultValues: {
       name: restaurant.name,
       address: restaurant.address,
+      countryCode: restaurant.phoneNumber?.countryCode ?? "+39",
+      number: restaurant.phoneNumber?.number ?? "",
       description: restaurant.description,
     },
   });
@@ -29,11 +40,17 @@ export default function DetailsTab({ restaurant }: DetailsTabProps) {
   async function onSubmit(data: FormValues) {
     setIsLoading(true);
     try {
-      const result = await updateRestaurant(restaurant._id, data);
+      const result = await updateRestaurant(restaurant._id, {
+        ...data,
+        phoneNumber: {
+          countryCode: data.countryCode,
+          number: data.number,
+        },
+      });
 
       if (!result.success) throw new Error(result.error);
       addToast({
-        title: "Dettagli aggiornate con successo",
+        title: "Dettagli aggiornati con successo",
         color: "success",
         radius: "lg",
       });
@@ -115,6 +132,90 @@ export default function DetailsTab({ restaurant }: DetailsTabProps) {
         )}
         rules={{ required: "L'indirizzo è obbligatorio" }}
       />
+      <div className="flex flex-col w-full lg:w-96">
+        <div className="flex gap-2">
+          <Controller
+            control={control}
+            name="countryCode"
+            rules={{ required: "Seleziona un prefisso" }}
+            render={({ field, fieldState: { invalid } }) => (
+              <Select
+                {...field}
+                label="Prefisso"
+                labelPlacement="outside-top"
+                placeholder="+"
+                isInvalid={invalid || !!errors.number}
+                selectedKeys={field.value ? new Set([field.value]) : new Set()}
+                onSelectionChange={(keys) => {
+                  const value = Array.from(keys)[0] as string;
+                  field.onChange(value);
+                  trigger("number");
+                }}
+                classNames={{
+                  trigger: "bg-content2 border border-default rounded-xl",
+                }}
+                className="w-28"
+              >
+                <SelectItem key="+39">+39</SelectItem>
+                <SelectItem key="+33">+33</SelectItem>
+                <SelectItem key="+49">+49</SelectItem>
+                <SelectItem key="+34">+34</SelectItem>
+                <SelectItem key="+44">+44</SelectItem>
+              </Select>
+            )}
+          />
+          <Controller
+            control={control}
+            name="number"
+            render={({
+              field: { name, value, onChange, onBlur, ref },
+              fieldState: { invalid },
+            }) => (
+              <Input
+                ref={ref}
+                validationBehavior="aria"
+                isInvalid={invalid}
+                label="Numero"
+                name={name}
+                value={value}
+                onBlur={onBlur}
+                onChange={(e) => {
+                  onChange(e);
+                  if (getValues("countryCode")) trigger("countryCode");
+                }}
+                classNames={{
+                  inputWrapper: "bg-content2 border border-default rounded-xl",
+                  base: "w-full",
+                }}
+                labelPlacement="outside-top"
+                placeholder="Inserisci il numero del ristorante"
+              />
+            )}
+            rules={{
+              validate: (value) => {
+                const countryCode = getValues("countryCode");
+
+                if (!value && !countryCode) return true;
+                if (!value || !countryCode) {
+                  return "Inserisci sia prefisso che numero";
+                }
+                if (!/^[0-9]+$/.test(value)) {
+                  return "Il numero deve contenere solo cifre";
+                }
+                if (value.length < 6) return "Numero troppo corto";
+                if (value.length > 15) return "Numero troppo lungo";
+
+                return true;
+              },
+            }}
+          />
+        </div>
+        {(errors.number || errors.countryCode) && (
+          <p className="text-danger text-sm mt-1">
+            {errors.number?.message || errors.countryCode?.message}
+          </p>
+        )}
+      </div>
       <Controller
         control={control}
         name="description"
