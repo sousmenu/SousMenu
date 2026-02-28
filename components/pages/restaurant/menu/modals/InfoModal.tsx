@@ -30,7 +30,7 @@ export default function InfoModal({
                   Visualizza altre informazioni su questo locale
                 </p>
               </div>
-              <div className="flex flex-col">
+              <div className="flex flex-col gap-4 mt-4 pb-4">
                 {restaurant.address && (
                   <InfoAddress address={restaurant.address} />
                 )}
@@ -56,7 +56,7 @@ function InfoAddress({ address }: InfoAddressProps) {
 
   return (
     <div
-      className="flex gap-2 items-center py-4 border-y border-default cursor-pointer justify-between"
+      className="flex gap-2 items-center cursor-pointer justify-between"
       onClick={() => window.open(mapsUrl, "_blank")}
       role="link"
       tabIndex={0}
@@ -68,7 +68,7 @@ function InfoAddress({ address }: InfoAddressProps) {
         <MapPin size={18} />
         <p className="text-sm">{address}</p>
       </div>
-      <ChevronRight color="#11181C90" size={18} />
+      <ChevronRight size={18} />
     </div>
   );
 }
@@ -88,7 +88,7 @@ function InfoPhoneNumber({ phoneNumber }: InfoPhoneNumberProps) {
       onClick={() => {
         window.location.href = `tel:${fullPhone}`;
       }}
-      className="flex gap-4 justify-between items-center py-4 border-b border-default cursor-pointer"
+      className="flex gap-4 justify-between items-center cursor-pointer"
     >
       <div className="flex gap-2 items-center">
         <Phone size={18} />
@@ -96,7 +96,7 @@ function InfoPhoneNumber({ phoneNumber }: InfoPhoneNumberProps) {
           {phoneNumber.countryCode} {phoneNumber.number}
         </p>
       </div>
-      <ChevronRight color="#11181C90" size={18} />
+      <ChevronRight size={18} />
     </div>
   );
 }
@@ -135,7 +135,7 @@ function InfoWifi({ wifi }: InfoWifiProps) {
 
   return (
     <div
-      className="flex gap-4 justify-between items-center py-4 border-b border-default cursor-pointer"
+      className="flex gap-4 justify-between items-center cursor-pointer"
       onClick={handleCopy}
       role="button"
       tabIndex={0}
@@ -147,7 +147,7 @@ function InfoWifi({ wifi }: InfoWifiProps) {
         <Wifi size={18} />
         <p className="text-sm">{wifi.name}</p>
       </div>
-      <Copy color="#11181C90" size={18} />
+      <Copy size={18} />
     </div>
   );
 }

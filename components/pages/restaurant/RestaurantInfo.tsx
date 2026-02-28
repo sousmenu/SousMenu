@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { RestaurantAvatar } from "@/components/common/RestaurantAvatar";
 import { Restaurant } from "@/types/models";
@@ -20,7 +20,11 @@ export default function RestaurantInfo({ restaurant }: RestaurantInfoProps) {
           size={72}
         />
         <p className="font-semibold text-2xl">{restaurant.name}</p>
-        <p className="text-sm whitespace-pre-wrap">{restaurant.description}</p>
+        {restaurant.description && (
+          <p className="text-sm whitespace-pre-wrap">
+            {restaurant.description}
+          </p>
+        )}
       </div>
       <OtherInfo restaurant={restaurant} />
     </>
@@ -46,7 +50,7 @@ function OtherInfo({ restaurant }: RestaurantInfoProps) {
         className="flex justify-between items-center px-4 mb-2 cursor-pointer"
       >
         <div className="flex gap-2 items-center">
-          <Info color="#11181C90" size={18} />
+          <Info size={18} />
           <div className="flex flex-col">
             <p className="text-sm">Info</p>
             <p className="text-xs text-foreground/80">
@@ -54,7 +58,7 @@ function OtherInfo({ restaurant }: RestaurantInfoProps) {
             </p>
           </div>
         </div>
-        <ChevronRight color="#11181C90" size={18} />
+        <ChevronRight size={18} />
       </div>
       <InfoModal
         restaurant={restaurant}
