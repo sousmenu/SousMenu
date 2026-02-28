@@ -12,6 +12,10 @@ export type RestaurantDocument = {
     countryCode: string;
     number: string;
   };
+  wifi?: {
+    name: string;
+    password: string;
+  };
   menusOrder: ObjectId[];
   allowedUsers: ObjectId[];
   createdAt: Date;

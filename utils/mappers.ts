@@ -31,6 +31,7 @@ export function mapRestaurantDocumentToModel(
     slug: doc.slug,
     address: doc.address,
     phoneNumber: doc.phoneNumber,
+    wifi: doc.wifi,
     menusOrder: doc.menusOrder.map((menu) => menu.toString()),
     allowedUsers: doc.allowedUsers.map((user) => user.toString()),
     createdAt: doc.createdAt,
@@ -67,7 +68,7 @@ export function mapRestaurantModelToUpdate(
   >,
 ): Pick<
   RestaurantDocument,
-  "name" | "address" | "description" | "phoneNumber"
+  "name" | "address" | "description" | "phoneNumber" | "wifi"
 > & {
   updatedAt: Date;
 } {
@@ -75,6 +76,7 @@ export function mapRestaurantModelToUpdate(
     name: restaurant.name,
     address: restaurant.address,
     phoneNumber: restaurant.phoneNumber,
+    wifi: restaurant.wifi,
     description: restaurant.description,
     updatedAt: new Date(),
   };

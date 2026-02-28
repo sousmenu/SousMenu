@@ -10,6 +10,10 @@ export type Restaurant = {
     countryCode: string;
     number: string;
   };
+  wifi?: {
+    name: string;
+    password: string;
+  };
   menusOrder: string[];
   allowedUsers: string[];
   createdAt: Date;

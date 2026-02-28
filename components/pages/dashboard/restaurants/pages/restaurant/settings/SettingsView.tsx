@@ -2,8 +2,9 @@
 
 import { Restaurant } from "@/types/models";
 import { Tab, Tabs } from "@heroui/tabs";
-import { Building2, Store } from "lucide-react";
+import { Building2, Wifi } from "lucide-react";
 import DetailsTab from "./tabs/DetailsTab";
+import WifiTab from "./tabs/WifiTab";
 
 interface SettingsViewProps {
   restaurant: Restaurant;
@@ -34,12 +35,14 @@ export default function SettingsView({ restaurant }: SettingsViewProps) {
         key="info"
         title={
           <div className="flex items-center space-x-2">
-            <Store size={16} />
-            <span>Informazioni</span>
+            <Wifi size={16} />
+            <span>WiFi</span>
           </div>
         }
         className="flex flex-col gap-4"
-      ></Tab>
+      >
+        <WifiTab restaurant={restaurant} />
+      </Tab>
     </Tabs>
   );
 }
