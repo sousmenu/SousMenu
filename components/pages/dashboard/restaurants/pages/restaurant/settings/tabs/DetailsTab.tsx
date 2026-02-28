@@ -54,8 +54,13 @@ export default function DetailsTab({ restaurant }: DetailsTabProps) {
         color: "success",
         radius: "lg",
       });
-    } catch (error) {
+    } catch (error: any) {
       console.error("Errore durante il salvataggio", error);
+      addToast({
+        title: "Errore durante il salvataggio",
+        description: error.message || "Riprova più tardi",
+        color: "danger",
+      });
     } finally {
       setIsLoading(false);
     }
