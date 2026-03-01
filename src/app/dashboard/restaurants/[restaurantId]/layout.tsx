@@ -1,5 +1,5 @@
-import Sidebar from "@/components/navigation/Sidebar";
-import Navbar from "@/components/navigation/Navbar";
+import Sidebar from "@/components/layout/Sidebar";
+import Navbar from "@/components/layout/Navbar";
 
 export default function DashboardLayout({
   children,
