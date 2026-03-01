@@ -27,11 +27,13 @@ export default function RegisterForm() {
   const {
     register,
     handleSubmit,
-    formState: { isValid },
+    formState: { isValid, errors },
   } = useForm<FormValues>({
     resolver: zodResolver(registerSchema),
     mode: "onChange",
   });
+  const firstError =
+    errors.name?.message || errors.email?.message || errors.password?.message;
 
   function onSubmit(data: FormValues) {
     startTransition(async () => {
@@ -62,50 +64,61 @@ export default function RegisterForm() {
         </p>
       </div>
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-0">
-        <Input
-          {...register("name")}
-          label="Nome"
-          isRequired
-          placeholder="Inserisci il nome"
-          classNames={{
-            ...inputClasses,
-            inputWrapper: `${inputClasses.inputWrapper} rounded-t-xl rounded-b-none`,
-          }}
-        />
-        <Input
-          {...register("email")}
-          label="Email"
-          type="email"
-          isRequired
-          placeholder="Inserisci la email"
-          classNames={{
-            ...inputClasses,
-            inputWrapper: `${inputClasses.inputWrapper} rounded-none border-t-0`,
-          }}
-        />
-        <Input
-          {...register("password")}
-          label="Password"
-          type={isPasswordVisible ? "text" : "password"}
-          isRequired
-          placeholder="Inserisci la password"
-          classNames={{
-            ...inputClasses,
-            inputWrapper: `${inputClasses.inputWrapper} rounded-b-xl rounded-t-none border-t-0`,
-          }}
-          endContent={
-            <PasswordVisibilityToggle
-              isVisible={isPasswordVisible}
-              handleToggle={() => setIsPasswordVisible((prev) => !prev)}
-            />
-          }
-        />
+        <div className="flex flex-col w-full">
+          <Input
+            {...register("name")}
+            label="Nome"
+            isRequired
+            placeholder="Inserisci il nome"
+            isInvalid={!!errors.name}
+            errorMessage={null}
+            classNames={{
+              ...inputClasses,
+              inputWrapper: `${inputClasses.inputWrapper} rounded-t-xl rounded-b-none`,
+            }}
+          />
+          <Input
+            {...register("email")}
+            label="Email"
+            type="email"
+            isRequired
+            placeholder="Inserisci la email"
+            isInvalid={!!errors.email}
+            errorMessage={null}
+            classNames={{
+              ...inputClasses,
+              inputWrapper: `${inputClasses.inputWrapper} rounded-none border-t-0`,
+            }}
+          />
+          <Input
+            {...register("password")}
+            label="Password"
+            type={isPasswordVisible ? "text" : "password"}
+            isRequired
+            placeholder="Inserisci la password"
+            isInvalid={!!errors.password}
+            errorMessage={null}
+            classNames={{
+              ...inputClasses,
+              inputWrapper: `${inputClasses.inputWrapper} rounded-b-xl rounded-t-none border-t-0`,
+            }}
+            endContent={
+              <PasswordVisibilityToggle
+                isVisible={isPasswordVisible}
+                handleToggle={() => setIsPasswordVisible((prev) => !prev)}
+              />
+            }
+          />
+        </div>
+        {firstError && (
+          <p className="text-danger text-tiny mt-1">{firstError}</p>
+        )}
         <Button
           type="submit"
           color="primary"
           isDisabled={!isValid || isPending}
           isLoading={isPending}
-          className="w-full mt-6"
+          className="w-full mt-4"
         >
           Registrati
         </Button>

@@ -6,14 +6,15 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import Link from "next/link";
 import { Button } from "@heroui/button";
-import { ArrowLeft, Eye, EyeClosed } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { useState, useTransition } from "react";
 import { addToast } from "@heroui/react";
 import { signIn } from "@/features/auth/actions";
 import PasswordVisibilityToggle from "@/components/UI/PasswordVisibilityToggle";
 
+// Corretto: z.string().email()
 const loginSchema = z.object({
-  email: z.email("Email non valida").min(1, "L'email è obbligatoria"),
+  email: z.string().email("Email non valida").min(1, "L'email è obbligatoria"),
   password: z.string().min(6, "La password deve contenere almeno 6 caratteri"),
 });
 
@@ -26,15 +27,16 @@ export default function LoginForm() {
   const {
     register,
     handleSubmit,
-    formState: { isValid },
+    formState: { isValid, errors },
   } = useForm<FormValues>({
     resolver: zodResolver(loginSchema),
+    mode: "onChange",
   });
+  const firstError = errors.email?.message || errors.password?.message;
 
   function onSubmit(data: FormValues) {
     startTransition(async () => {
       const result = await signIn(data.email, data.password);
-
       if (result?.success === false) {
         addToast({
           title: "Accesso non riuscito",
@@ -53,49 +55,60 @@ export default function LoginForm() {
       >
         <ArrowLeft className="size-4" /> Torna alla home
       </Link>
+
       <div className="flex flex-col my-4">
         <h1 className="font-bold text-2xl md:text-3xl">Accedi</h1>
         <p className="text-sm text-default-600">
           Accedi per gestire i tuoi menu
         </p>
       </div>
+
       <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-0">
-        <Input
-          {...register("email")}
-          label="Email"
-          type="email"
-          isRequired
-          placeholder="Inserisci la email"
-          classNames={{
-            ...inputClasses,
-            inputWrapper: `${inputClasses.inputWrapper} rounded-t-xl rounded-b-none`,
-          }}
-        />
-        <Input
-          {...register("password")}
-          label="Password"
-          type={isPasswordVisible ? "text" : "password"}
-          isRequired
-          placeholder="Inserisci la password"
-          classNames={{
-            ...inputClasses,
-            inputWrapper: `${inputClasses.inputWrapper} rounded-b-xl rounded-t-none border-t-0`,
-          }}
-          endContent={
-            <PasswordVisibilityToggle
-              isVisible={isPasswordVisible}
-              handleToggle={() =>
-                setIsPasswordVisible((prevState) => !prevState)
-              }
-            />
-          }
-        />
+        <div className="flex flex-col w-full">
+          <Input
+            {...register("email")}
+            label="Email"
+            type="email"
+            isRequired
+            placeholder="Inserisci la email"
+            isInvalid={!!errors.email}
+            errorMessage={null}
+            classNames={{
+              ...inputClasses,
+              inputWrapper: `${inputClasses.inputWrapper} rounded-t-xl rounded-b-none`,
+            }}
+          />
+          <Input
+            {...register("password")}
+            label="Password"
+            type={isPasswordVisible ? "text" : "password"}
+            isRequired
+            placeholder="Inserisci la password"
+            isInvalid={!!errors.password}
+            errorMessage={null}
+            classNames={{
+              ...inputClasses,
+              inputWrapper: `${inputClasses.inputWrapper} rounded-b-xl rounded-t-none border-t-0`,
+            }}
+            endContent={
+              <PasswordVisibilityToggle
+                isVisible={isPasswordVisible}
+                handleToggle={() => setIsPasswordVisible((prev) => !prev)}
+              />
+            }
+          />
+        </div>
+        {firstError && (
+          <p className="text-danger text-tiny mt-1">
+            {firstError}
+          </p>
+        )}
         <Button
           type="submit"
           color="primary"
           isDisabled={!isValid || isPending}
           isLoading={isPending}
-          className="w-full mt-6"
+          className="w-full mt-4"
         >
           Accedi
         </Button>

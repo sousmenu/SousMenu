@@ -1,7 +1,7 @@
 import { Avatar } from "@heroui/avatar";
 import { User } from "better-auth";
-import PersonalDetails from "./AccountDetails";
 import ManageAccount from "./ManageAccount";
+import AccountDetails from "./AccountDetails";
 
 interface AccountViewProps {
   user: User;
@@ -22,7 +22,7 @@ export default function AccountView({ user }: AccountViewProps) {
           <p className="text-sm text-foreground/80">{user.email}</p>
         </div>
       </div>
-      <PersonalDetails user={user} />
+      <AccountDetails user={user} />
       <ManageAccount />
     </div>
   );
