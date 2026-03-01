@@ -1,7 +1,7 @@
 import MenusView from "@/components/pages/dashboard/restaurants/pages/restaurant/menus/MenusView";
-import { canAccessRestaurant } from "@/features/auth/services";
-import { fetchOrderedMenus } from "@/services/menus/menus";
-import { fetchRestaurantById } from "@/features/restaurants/services";
+import { canAccessRestaurant } from "@/services/auth";
+import { fetchOrderedMenus } from "@/services/menus";
+import { fetchRestaurantById } from "@/services/restaurants";
 import { redirect } from "next/navigation";
 
 interface MenusProps {

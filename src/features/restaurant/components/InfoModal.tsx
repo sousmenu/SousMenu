@@ -1,5 +1,5 @@
 import Modal from "@/components/UI/Modal";
-import { Restaurant } from "@/features/restaurants/types";
+import { Restaurant } from "@/types/models";
 import { addToast } from "@heroui/react";
 import {
   ChevronRight,

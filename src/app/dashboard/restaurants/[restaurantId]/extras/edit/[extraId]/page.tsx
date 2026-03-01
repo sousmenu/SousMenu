@@ -1,7 +1,7 @@
 import { ExtraForm } from "@/components/pages/dashboard/restaurants/pages/restaurant/extras/forms/ExtraForm";
-import { canAccessRestaurant } from "@/features/auth/services";
-import { fetchCategories } from "@/services/categories/categories";
-import { fetchExtraById } from "@/services/products/extras";
+import { canAccessRestaurant } from "@/services/auth";
+import { fetchCategories } from "@/services/categories";
+import { fetchExtraById } from "@/services/extras";
 import { notFound, redirect } from "next/navigation";
 
 interface ExtraEditProps {

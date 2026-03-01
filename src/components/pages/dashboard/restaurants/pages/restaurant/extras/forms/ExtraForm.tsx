@@ -6,7 +6,7 @@ import { Input, Textarea } from "@heroui/input";
 import { NumberInput } from "@heroui/number-input";
 import { useRouter } from "next/navigation";
 import { Category, Extra, Price } from "@/types/models";
-import { createExtra, updateExtra } from "@/actions/products/extras";
+import { createExtra, updateExtra } from "@/actions/extras";
 import { Trash2 } from "lucide-react";
 import { Select, SelectItem } from "@heroui/select";
 import { useTransition } from "react";

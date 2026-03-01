@@ -1,7 +1,7 @@
 "use server";
 
 import { getDatabase } from "@/lib/mongodb";
-import { ensureRestaurantAccess } from "@/features/auth/services";
+import { ensureRestaurantAccess } from "@/services/auth";
 import { MenuDocument, RestaurantDocument } from "@/types/documents";
 import { mapMenuModelToDocument, mapMenuModelToUpdate } from "@/utils/mappers";
 import { Menu } from "@/types/models";

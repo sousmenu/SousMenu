@@ -1,5 +1,5 @@
 import { CategoryForm } from "@/components/pages/dashboard/restaurants/pages/restaurant/categories/forms/CategoryForm";
-import { canAccessRestaurant } from "@/features/auth/services";
+import { canAccessRestaurant } from "@/services/auth";
 import { CategoryType } from "@/types/models";
 import { CATEGORY_TYPES } from "@/utils/constants";
 import { redirect } from "next/navigation";

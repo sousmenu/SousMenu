@@ -6,7 +6,7 @@ import { Input } from "@heroui/input";
 import { ProductsSelector } from "./ProductsSelector";
 import { Category, Menu, Product } from "@/types/models";
 import { useRouter } from "next/navigation";
-import { createMenu, updateMenu } from "@/actions/menus/menus";
+import { createMenu, updateMenu } from "@/actions/menus";
 import { useTransition } from "react";
 
 type FormValues = {

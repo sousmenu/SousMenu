@@ -1,7 +1,7 @@
 import ExtrasView from "@/components/pages/dashboard/restaurants/pages/restaurant/extras/ExtrasView";
-import { canAccessRestaurant } from "@/features/auth/services";
-import { fetchCategories } from "@/services/categories/categories";
-import { fetchExtras } from "@/services/products/extras";
+import { canAccessRestaurant } from "@/services/auth";
+import { fetchCategories } from "@/services/categories";
+import { fetchExtras } from "@/services/extras";
 import { redirect } from "next/navigation";
 
 interface ExtrasProps {

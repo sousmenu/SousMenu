@@ -3,7 +3,7 @@ import { Modal, ModalBody, ModalContent, ModalFooter } from "@heroui/modal";
 import { Button } from "@heroui/button";
 import { useState } from "react";
 import { useParams } from "next/navigation";
-import { deleteDrink } from "@/actions/products/drinks";
+import { deleteDrink } from "@/actions/drinks";
 
 interface DeleteDrinkModalProps {
   isOpen: boolean;

@@ -17,7 +17,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import { createCategoriesMap } from "@/utils/helpers";
 import StatusSwitch from "@/components/common/StatusSwitch";
-import { updateDish } from "@/actions/products/dishes";
+import { updateDish } from "@/actions/dishes";
 import { DropdownItem } from "@heroui/react";
 import MoreActions from "@/components/common/MoreActions";
 

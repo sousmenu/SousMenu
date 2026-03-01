@@ -1,7 +1,7 @@
 import { DishForm } from "@/components/pages/dashboard/restaurants/pages/restaurant/dishes/forms/DishForm";
-import { canAccessRestaurant } from "@/features/auth/services";
-import { fetchCategories } from "@/services/categories/categories";
-import { fetchDishById } from "@/services/products/dishes";
+import { canAccessRestaurant } from "@/services/auth";
+import { fetchCategories } from "@/services/categories";
+import { fetchDishById } from "@/services/dishes";
 import { notFound, redirect } from "next/navigation";
 
 interface DishEditProps {

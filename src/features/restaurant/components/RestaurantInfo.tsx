@@ -3,8 +3,8 @@
 import { RestaurantAvatar } from "@/components/common/RestaurantAvatar";
 import { ChevronRight, Info } from "lucide-react";
 import { useDisclosure } from "@heroui/react";
-import { Restaurant } from "@/features/restaurants/types";
 import InfoModal from "./InfoModal";
+import { Restaurant } from "@/types/models";
 
 interface RestaurantInfoProps {
   restaurant: Restaurant;

@@ -1,7 +1,7 @@
 import DrinksView from "@/components/pages/dashboard/restaurants/pages/restaurant/drinks/DrinksView";
-import { canAccessRestaurant } from "@/features/auth/services";
-import { fetchCategories } from "@/services/categories/categories";
-import { fetchDrinks } from "@/services/products/drinks";
+import { canAccessRestaurant } from "@/services/auth";
+import { fetchCategories } from "@/services/categories";
+import { fetchDrinks } from "@/services/drinks";
 import { redirect } from "next/navigation";
 
 interface DrinksProps {

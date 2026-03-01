@@ -1,7 +1,6 @@
-import { Menu } from "@/types/models";
+import { Menu, Restaurant } from "@/types/models";
 import Header from "./Header";
 import MenusList from "./MenusList";
-import { Restaurant } from "@/features/restaurants/types";
 import RestaurantInfo from "./RestaurantInfo";
 
 interface MenusViewProps {

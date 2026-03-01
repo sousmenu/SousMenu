@@ -1,6 +1,6 @@
 import CategoriesView from "@/components/pages/dashboard/restaurants/pages/restaurant/categories/CategoriesView";
-import { canAccessRestaurant } from "@/features/auth/services";
-import { fetchCategories } from "@/services/categories/categories";
+import { canAccessRestaurant } from "@/services/auth";
+import { fetchCategories } from "@/services/categories";
 import { redirect } from "next/navigation";
 
 interface CategoriesProps {

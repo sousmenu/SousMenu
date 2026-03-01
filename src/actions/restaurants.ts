@@ -9,9 +9,9 @@ import {
   mapRestaurantModelToDocument,
   mapRestaurantModelToUpdate,
 } from "@/utils/mappers";
-import { ensureRestaurantAccess } from "@/features/auth/services";
+import { ensureRestaurantAccess } from "@/services/auth";
 import { ObjectId } from "mongodb";
-import { Restaurant, RestaurantDocument } from "./types";
+import { Restaurant, RestaurantDocument } from "../features/restaurants/types";
 
 async function generateUniqueSlug(db: any, name: string) {
   const baseSlug = slugify(name);

@@ -1,4 +1,4 @@
-import { fetchRestaurantBySlug } from "@/features/restaurants/services";
+import { fetchRestaurantBySlug } from "@/services/restaurants";
 import { Metadata } from "next";
 
 export async function generateMetadata(props: {

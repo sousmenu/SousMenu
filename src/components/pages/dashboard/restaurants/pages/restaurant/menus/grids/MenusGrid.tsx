@@ -10,7 +10,7 @@ import { Menu } from "@/types/models";
 import { useDisclosure } from "@heroui/react";
 import { useEffect, useId, useMemo, useState } from "react";
 import DeleteMenuModal from "../modals/DeleteMenuModal";
-import { reorderMenus } from "@/actions/menus/menus";
+import { reorderMenus } from "@/actions/menus";
 import { createMenusMap } from "@/utils/helpers";
 import SortableMenu from "./SortableMenu";
 import { restrictToWindowEdges } from "@dnd-kit/modifiers";

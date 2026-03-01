@@ -8,7 +8,7 @@ import { NumberInput } from "@heroui/number-input";
 import { Dish, Category, Price } from "@/types/models";
 import { useRouter } from "next/navigation";
 import { Trash2 } from "lucide-react";
-import { createDish, updateDish } from "@/actions/products/dishes";
+import { createDish, updateDish } from "@/actions/dishes";
 import { AllergensSelector } from "./AllergensSelector";
 import { AllergenKey } from "@/utils/constants";
 import { useState, useTransition } from "react";

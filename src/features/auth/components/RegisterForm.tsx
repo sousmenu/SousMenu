@@ -9,7 +9,7 @@ import { Button } from "@heroui/button";
 import { ArrowLeft } from "lucide-react";
 import { useState, useTransition } from "react";
 import { addToast } from "@heroui/react";
-import { signUp } from "@/features/auth/actions";
+import { signUp } from "@/actions/auth";
 import PasswordVisibilityToggle from "@/components/UI/PasswordVisibilityToggle";
 
 const registerSchema = z.object({

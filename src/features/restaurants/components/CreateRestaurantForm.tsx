@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Button } from "@heroui/button";
 import { useTransition } from "react";
-import { createRestaurant } from "@/features/restaurants/actions";
+import { createRestaurant } from "@/actions/restaurants";
 import Input from "@/components/UI/Input";
 
 const createRestaurantSchema = z.object({

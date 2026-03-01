@@ -7,7 +7,7 @@ import { Plus } from "lucide-react";
 import { useDisclosure } from "@heroui/react";
 import CreateRestaurantModal from "./CreateRestaurantModal";
 import RestaurantsGrid from "./RestaurantsGrid";
-import { Restaurant } from "../types";
+import { Restaurant } from "@/types/models";
 
 interface RestaurantsViewProps {
   restaurants: Restaurant[];

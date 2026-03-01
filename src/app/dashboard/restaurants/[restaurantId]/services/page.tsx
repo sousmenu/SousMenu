@@ -1,7 +1,7 @@
 import ServicesView from "@/components/pages/dashboard/restaurants/pages/restaurant/services/ServicesView";
-import { canAccessRestaurant } from "@/features/auth/services";
-import { fetchCategories } from "@/services/categories/categories";
-import { fetchServices } from "@/services/products/services";
+import { canAccessRestaurant } from "@/services/auth";
+import { fetchCategories } from "@/services/categories";
+import { fetchServices } from "@/services/services";
 import { redirect } from "next/navigation";
 
 interface ServicesProps {

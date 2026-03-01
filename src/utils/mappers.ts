@@ -5,6 +5,7 @@ import {
   ExtraDocument,
   MenuDocument,
   ProductDocument,
+  RestaurantDocument,
   ServiceDocument,
 } from "@/types/documents";
 import {
@@ -15,10 +16,10 @@ import {
   Extra,
   Menu,
   Product,
+  Restaurant,
   Service,
 } from "../types/models";
 import { ObjectId } from "mongodb";
-import { Restaurant, RestaurantDocument } from "@/features/restaurants/types";
 
 export function mapRestaurantDocumentToModel(
   doc: RestaurantDocument,

@@ -1,11 +1,11 @@
 import { Input } from "@heroui/input";
 import { Button } from "@heroui/button";
 import { Controller, useForm } from "react-hook-form";
-import { updateRestaurant } from "@/features/restaurants/actions";
+import { updateRestaurant } from "@/actions/restaurants";
 import { useState } from "react";
 import { addToast } from "@heroui/toast";
 import { Eye, EyeClosed } from "lucide-react";
-import { Restaurant } from "@/features/restaurants/types";
+import { Restaurant } from "@/types/models";
 
 type FormValues = {
   name: string;

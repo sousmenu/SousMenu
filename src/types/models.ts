@@ -1,5 +1,25 @@
 import { AllergenKey } from "@/utils/constants";
 
+export type Restaurant = {
+  _id: string;
+  name: string;
+  description: string;
+  slug: string;
+  address: string;
+  phoneNumber?: {
+    countryCode: string;
+    number: string;
+  };
+  wifi?: {
+    name: string;
+    password: string;
+  };
+  menusOrder: string[];
+  allowedUsers: string[];
+  createdAt: Date;
+  updatedAt?: Date;
+};
+
 export type Menu = {
   _id: string;
   name: string;

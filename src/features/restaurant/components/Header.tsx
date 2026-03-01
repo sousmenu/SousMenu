@@ -6,7 +6,7 @@ import { Share } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import RestaurantCover from "./RestaurantCover";
-import { Restaurant } from "@/features/restaurants/types";
+import { Restaurant } from "@/types/models";
 
 interface HeaderProps {
   restaurant: Restaurant;

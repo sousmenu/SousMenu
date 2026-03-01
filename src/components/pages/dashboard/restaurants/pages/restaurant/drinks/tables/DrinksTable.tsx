@@ -17,7 +17,7 @@ import { usePathname } from "next/navigation";
 import DeleteDrinkModal from "../modals/DeleteDrinkModal";
 import { createCategoriesMap } from "@/utils/helpers";
 import StatusSwitch from "@/components/common/StatusSwitch";
-import { updateDrink } from "@/actions/products/drinks";
+import { updateDrink } from "@/actions/drinks";
 import MoreActions from "@/components/common/MoreActions";
 import { DropdownItem } from "@heroui/react";
 

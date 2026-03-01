@@ -5,7 +5,7 @@ import { Button } from "@heroui/button";
 import { Input, Textarea } from "@heroui/input";
 import { NumberInput } from "@heroui/number-input";
 import { useRouter } from "next/navigation";
-import { createService, updateService } from "@/actions/products/services";
+import { createService, updateService } from "@/actions/services";
 import { Category, Price, Service } from "@/types/models";
 import { Trash2 } from "lucide-react";
 import { Select, SelectItem } from "@heroui/select";

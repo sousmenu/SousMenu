@@ -9,7 +9,7 @@ import { Button } from "@heroui/button";
 import { ArrowLeft } from "lucide-react";
 import { useState, useTransition } from "react";
 import { addToast } from "@heroui/react";
-import { signIn } from "@/features/auth/actions";
+import { signIn } from "@/actions/auth";
 import PasswordVisibilityToggle from "@/components/UI/PasswordVisibilityToggle";
 
 // Corretto: z.string().email()

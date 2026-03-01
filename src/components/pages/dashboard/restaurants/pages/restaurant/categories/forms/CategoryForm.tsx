@@ -8,7 +8,7 @@ import { Category, CategoryType } from "@/types/models";
 import {
   createCategory,
   updateCategory,
-} from "@/actions/categories/categories";
+} from "@/actions/categories";
 import { Select, SelectItem } from "@heroui/select";
 import { useTransition } from "react";
 

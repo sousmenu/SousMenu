@@ -6,7 +6,7 @@ import * as z from "zod";
 import { Button } from "@heroui/button";
 import { useState } from "react";
 import { addToast } from "@heroui/react";
-import { updatePassword } from "@/features/auth/actions";
+import { updatePassword } from "@/actions/auth";
 import PasswordInput from "@/components/UI/PasswordInput";
 
 // Schema di validazione

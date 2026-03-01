@@ -2,6 +2,26 @@ import { CategoryType, Price } from "@/types/models";
 import { AllergenKey } from "@/utils/constants";
 import { ObjectId } from "mongodb";
 
+export type RestaurantDocument = {
+  _id?: ObjectId;
+  name: string;
+  description: string;
+  slug: string;
+  address: string;
+  phoneNumber?: {
+    countryCode: string;
+    number: string;
+  };
+  wifi?: {
+    name: string;
+    password: string;
+  };
+  menusOrder: ObjectId[];
+  allowedUsers: ObjectId[];
+  createdAt: Date;
+  updatedAt?: Date;
+};
+
 export type MenuDocument = {
   _id?: ObjectId;
   name: string;

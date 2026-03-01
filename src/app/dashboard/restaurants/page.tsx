@@ -1,7 +1,7 @@
 import Header from "@/features/restaurants/components/Header";
 import RestaurantsView from "@/features/restaurants/components/RestaurantsView";
 import { auth } from "@/lib/auth";
-import { fetchRestaurants } from "@/features/restaurants/services";
+import { fetchRestaurants } from "@/services/restaurants";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 

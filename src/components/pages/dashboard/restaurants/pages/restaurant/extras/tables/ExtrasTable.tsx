@@ -16,7 +16,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 import DeleteExtraModal from "../modals/DeleteExtraModal";
 import StatusSwitch from "@/components/common/StatusSwitch";
-import { updateExtra } from "@/actions/products/extras";
+import { updateExtra } from "@/actions/extras";
 import { createCategoriesMap } from "@/utils/helpers";
 import MoreActions from "@/components/common/MoreActions";
 import { DropdownItem } from "@heroui/react";

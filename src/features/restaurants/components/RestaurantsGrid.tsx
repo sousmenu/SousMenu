@@ -2,9 +2,9 @@
 
 import { RestaurantAvatar } from "@/components/common/RestaurantAvatar";
 import EmptyState from "@/components/UI/EmptyState";
+import { Restaurant } from "@/types/models";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Restaurant } from "../types";
 
 interface RestaurantsGridProps {
   restaurants: Restaurant[];

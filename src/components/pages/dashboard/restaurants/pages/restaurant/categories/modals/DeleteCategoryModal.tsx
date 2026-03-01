@@ -3,7 +3,7 @@ import { Modal, ModalBody, ModalContent, ModalFooter } from "@heroui/modal";
 import { Button } from "@heroui/button";
 import { useState } from "react";
 import { useParams } from "next/navigation";
-import { deleteCategory } from "@/actions/categories/categories";
+import { deleteCategory } from "@/actions/categories";
 
 interface DeleteCategoryModalProps {
   isOpen: boolean;

@@ -1,4 +1,4 @@
-import { updateMenu } from "@/actions/menus/menus";
+import { updateMenu } from "@/actions/menus";
 import MoreActions from "@/components/common/MoreActions";
 import StatusSwitch from "@/components/common/StatusSwitch";
 import { Menu } from "@/types/models";
