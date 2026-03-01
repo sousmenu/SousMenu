@@ -1,5 +1,5 @@
 import { ExtraForm } from "@/components/pages/dashboard/restaurants/pages/restaurant/extras/forms/ExtraForm";
-import { canAccessRestaurant } from "@/services/auth/auth";
+import { canAccessRestaurant } from "@/features/auth/services";
 import { fetchCategories } from "@/services/categories/categories";
 import { fetchExtraById } from "@/services/products/extras";
 import { notFound, redirect } from "next/navigation";

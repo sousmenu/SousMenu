@@ -1,4 +1,4 @@
-import LoginForm from "@/components/pages/login/LoginForm";
+import LoginForm from "@/features/auth/components/LoginForm";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import Image from "next/image";
@@ -25,9 +25,7 @@ export default async function Login() {
           />
         </div>
       </div>
-      <div className="flex-1 flex flex-col justify-center px-4 md:px-16 border-l border-default">
-        <LoginForm />
-      </div>
+      <LoginForm />
     </div>
   );
 }

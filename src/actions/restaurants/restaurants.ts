@@ -11,7 +11,7 @@ import {
   mapRestaurantModelToDocument,
   mapRestaurantModelToUpdate,
 } from "@/utils/mappers";
-import { ensureRestaurantAccess } from "@/services/auth/auth";
+import { ensureRestaurantAccess } from "@/features/auth/services";
 import { ObjectId } from "mongodb";
 
 async function generateUniqueSlug(db: any, name: string) {

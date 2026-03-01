@@ -1,6 +1,6 @@
 import { DishForm } from "@/components/pages/dashboard/restaurants/pages/restaurant/dishes/forms/DishForm";
 import { ServiceForm } from "@/components/pages/dashboard/restaurants/pages/restaurant/services/forms/ServiceForm";
-import { canAccessRestaurant } from "@/services/auth/auth";
+import { canAccessRestaurant } from "@/features/auth/services";
 import { fetchCategories } from "@/services/categories/categories";
 import { redirect } from "next/navigation";
 

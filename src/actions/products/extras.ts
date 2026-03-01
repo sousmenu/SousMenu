@@ -3,7 +3,7 @@
 import { getDatabase } from "@/lib/mongodb";
 import { revalidatePath } from "next/cache";
 import { ObjectId } from "mongodb";
-import { ensureRestaurantAccess } from "@/services/auth/auth";
+import { ensureRestaurantAccess } from "@/features/auth/services";
 import { Extra } from "@/types/models";
 import { ExtraDocument, MenuDocument } from "@/types/documents";
 import {

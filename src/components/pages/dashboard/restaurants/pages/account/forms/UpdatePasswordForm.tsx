@@ -5,8 +5,8 @@ import { Button } from "@heroui/button";
 import { Input } from "@heroui/input";
 import { useState } from "react";
 import { Eye, EyeClosed } from "lucide-react";
-import { updatePassword } from "@/actions/auth/auth";
 import { addToast } from "@heroui/react";
+import { updatePassword } from "@/features/auth/actions";
 
 type FormValues = {
   oldPassword: string;

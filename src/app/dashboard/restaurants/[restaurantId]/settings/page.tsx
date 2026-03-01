@@ -1,5 +1,5 @@
 import SettingsView from "@/components/pages/dashboard/restaurants/pages/restaurant/settings/SettingsView";
-import { canAccessRestaurant } from "@/services/auth/auth";
+import { canAccessRestaurant } from "@/features/auth/services";
 import { fetchRestaurantById } from "@/services/restaurants/restaurants";
 import { redirect } from "next/navigation";
 

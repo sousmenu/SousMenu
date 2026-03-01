@@ -1,4 +1,4 @@
-import { signOut } from "@/actions/auth/auth";
+import { signOut } from "@/features/auth/actions";
 import { ChevronRight } from "lucide-react";
 
 export default function ManageAccount() {
