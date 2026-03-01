@@ -1,10 +1,10 @@
 "use client";
 
-import { Restaurant } from "@/types/models";
 import { Tab, Tabs } from "@heroui/tabs";
 import { Building2, Wifi } from "lucide-react";
 import DetailsTab from "./tabs/DetailsTab";
 import WifiTab from "./tabs/WifiTab";
+import { Restaurant } from "@/features/restaurants/types";
 
 interface SettingsViewProps {
   restaurant: Restaurant;

@@ -3,7 +3,7 @@ import QRFloating from "@/components/pages/restaurant/QRFloating";
 import { fetchOrderedCategories } from "@/services/categories/categories";
 import { fetchMenuById } from "@/services/menus/menus";
 import { fetchProductsByMenu } from "@/services/products/products";
-import { fetchRestaurantBySlug } from "@/services/restaurants/restaurants";
+import { fetchRestaurantBySlug } from "@/features/restaurants/services";
 import { redirect } from "next/navigation";
 
 interface RestaurantMenuProps {

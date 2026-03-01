@@ -4,15 +4,14 @@ import { auth } from "@/lib/auth";
 import { getDatabase } from "@/lib/mongodb";
 import { revalidatePath } from "next/cache";
 import { headers } from "next/headers";
-import { RestaurantDocument } from "@/types/documents";
 import { slugify } from "@/utils/helpers";
-import { Restaurant } from "@/types/models";
 import {
   mapRestaurantModelToDocument,
   mapRestaurantModelToUpdate,
 } from "@/utils/mappers";
 import { ensureRestaurantAccess } from "@/features/auth/services";
 import { ObjectId } from "mongodb";
+import { Restaurant, RestaurantDocument } from "./types";
 
 async function generateUniqueSlug(db: any, name: string) {
   const baseSlug = slugify(name);
@@ -29,7 +28,13 @@ async function generateUniqueSlug(db: any, name: string) {
 export async function createRestaurant(
   restaurant: Omit<
     Restaurant,
-    "_id" | "allowedUsers" | "createdAt" | "updatedAt" | "slug" | "menusOrder"
+    | "_id"
+    | "allowedUsers"
+    | "description"
+    | "createdAt"
+    | "updatedAt"
+    | "slug"
+    | "menusOrder"
   >,
 ) {
   try {

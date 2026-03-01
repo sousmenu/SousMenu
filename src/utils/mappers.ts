@@ -5,7 +5,6 @@ import {
   ExtraDocument,
   MenuDocument,
   ProductDocument,
-  RestaurantDocument,
   ServiceDocument,
 } from "@/types/documents";
 import {
@@ -16,10 +15,10 @@ import {
   Extra,
   Menu,
   Product,
-  Restaurant,
   Service,
 } from "../types/models";
 import { ObjectId } from "mongodb";
+import { Restaurant, RestaurantDocument } from "@/features/restaurants/types";
 
 export function mapRestaurantDocumentToModel(
   doc: RestaurantDocument,
@@ -42,7 +41,13 @@ export function mapRestaurantDocumentToModel(
 export function mapRestaurantModelToDocument(
   restaurant: Omit<
     Restaurant,
-    "_id" | "allowedUsers" | "createdAt" | "updatedAt" | "slug" | "menusOrder"
+    | "_id"
+    | "allowedUsers"
+    | "description"
+    | "createdAt"
+    | "updatedAt"
+    | "slug"
+    | "menusOrder"
   >,
   slug: string,
   userId: string,
@@ -51,7 +56,7 @@ export function mapRestaurantModelToDocument(
 
   return {
     name: restaurant.name,
-    description: restaurant.description,
+    description: "",
     address: restaurant.address,
     slug,
     menusOrder: [],

@@ -1,5 +1,5 @@
 import AccountView from "@/components/pages/dashboard/restaurants/pages/account/AccountView";
-import Header from "@/components/pages/dashboard/restaurants/pages/account/Header";
+import Header from "@/features/account/components/Header";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";

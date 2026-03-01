@@ -11,10 +11,10 @@ const Input = forwardRef<HTMLInputElement, Props>((props, ref) => {
     <HeroInput
       ref={ref}
       validationBehavior="aria"
-      labelPlacement="inside"
+      labelPlacement="outside-top"
       classNames={{
-        inputWrapper: ["bg-content2", "border", "border-default"],
-        base: ["w-full"],
+        base: "w-full",
+        inputWrapper: "bg-content2 border border-default rounded-xl",
       }}
       {...props}
     />

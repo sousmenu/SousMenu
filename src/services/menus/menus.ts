@@ -1,5 +1,6 @@
+import { RestaurantDocument } from "@/features/restaurants/types";
 import { getDatabase } from "@/lib/mongodb";
-import { MenuDocument, RestaurantDocument } from "@/types/documents";
+import { MenuDocument } from "@/types/documents";
 import { Menu } from "@/types/models";
 import { mapMenuDocumentToModel } from "@/utils/mappers";
 import { Filter, ObjectId, WithId } from "mongodb";

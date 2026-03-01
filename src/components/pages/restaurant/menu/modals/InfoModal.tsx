@@ -1,4 +1,4 @@
-import { Restaurant } from "@/types/models";
+import { Restaurant } from "@/features/restaurants/types";
 import { Modal, ModalBody, ModalContent } from "@heroui/modal";
 import { addToast } from "@heroui/react";
 import { ChevronRight, Copy, MapPin, Phone, Wifi } from "lucide-react";

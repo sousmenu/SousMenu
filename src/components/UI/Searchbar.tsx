@@ -13,9 +13,9 @@ export default function Searchbar({
   return (
     <Input
       classNames={{
-        mainWrapper: ["border", "border-default", "rounded-xl"],
-        inputWrapper: ["bg-background"],
-        base: ["w-full", "lg:w-80"],
+        mainWrapper: "border border-default rounded-xl",
+        inputWrapper: "bg-background",
+        base: "w-full lg:w-80",
       }}
       placeholder={placeholder || "Cerca"}
       startContent={<Search />}

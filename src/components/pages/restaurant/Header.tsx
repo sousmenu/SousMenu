@@ -1,12 +1,12 @@
 "use client";
 
-import { Restaurant } from "@/types/models";
 import { addToast } from "@heroui/toast";
 import { Button } from "@heroui/button";
 import { Share } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import RestaurantCover from "./RestaurantCover";
+import { Restaurant } from "@/features/restaurants/types";
 
 interface HeaderProps {
   restaurant: Restaurant;

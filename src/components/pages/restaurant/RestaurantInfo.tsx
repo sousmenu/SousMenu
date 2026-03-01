@@ -1,10 +1,10 @@
 "use client";
 
 import { RestaurantAvatar } from "@/components/common/RestaurantAvatar";
-import { Restaurant } from "@/types/models";
 import { ChevronRight, Info } from "lucide-react";
 import InfoModal from "./menu/modals/InfoModal";
 import { useDisclosure } from "@heroui/react";
+import { Restaurant } from "@/features/restaurants/types";
 
 interface RestaurantInfoProps {
   restaurant: Restaurant;
