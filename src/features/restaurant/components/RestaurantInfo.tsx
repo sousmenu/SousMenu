@@ -2,9 +2,9 @@
 
 import { RestaurantAvatar } from "@/components/common/RestaurantAvatar";
 import { ChevronRight, Info } from "lucide-react";
-import InfoModal from "./menu/modals/InfoModal";
 import { useDisclosure } from "@heroui/react";
 import { Restaurant } from "@/features/restaurants/types";
+import InfoModal from "./InfoModal";
 
 interface RestaurantInfoProps {
   restaurant: Restaurant;
@@ -50,15 +50,15 @@ function OtherInfo({ restaurant }: RestaurantInfoProps) {
         className="flex justify-between items-center px-4 mb-2 cursor-pointer"
       >
         <div className="flex gap-2 items-center">
-          <Info size={18} />
+          <Info size={18} color="#52525b" />
           <div className="flex flex-col">
-            <p className="text-sm">Info</p>
-            <p className="text-xs text-foreground/80">
-              {availableInfo.join(", ")}
+            <p className="text-sm font-medium">Info</p>
+            <p className="text-xs text-default-600">
+              {availableInfo.join(" · ")}
             </p>
           </div>
         </div>
-        <ChevronRight size={18} />
+        <ChevronRight size={18} color="#52525b" />
       </div>
       <InfoModal
         restaurant={restaurant}
