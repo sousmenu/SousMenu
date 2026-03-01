@@ -1,16 +1,16 @@
 "use client";
 
-import { Input } from "@heroui/input";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import Link from "next/link";
 import { Button } from "@heroui/button";
 import { ArrowLeft } from "lucide-react";
-import { useState, useTransition } from "react";
+import { useTransition } from "react";
 import { addToast } from "@heroui/react";
 import { signUp } from "@/actions/auth";
-import PasswordVisibilityToggle from "@/components/UI/PasswordVisibilityToggle";
+import Input from "@/components/UI/Input";
+import PasswordInput from "@/components/UI/PasswordInput";
 
 const registerSchema = z.object({
   name: z.string().min(1, "Il nome è obbligatorio"),
@@ -21,19 +21,15 @@ const registerSchema = z.object({
 type FormValues = z.infer<typeof registerSchema>;
 
 export default function RegisterForm() {
-  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [isPending, startTransition] = useTransition();
 
   const {
     register,
     handleSubmit,
-    formState: { isValid, errors },
+    formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(registerSchema),
-    mode: "onChange",
   });
-  const firstError =
-    errors.name?.message || errors.email?.message || errors.password?.message;
 
   function onSubmit(data: FormValues) {
     startTransition(async () => {
@@ -63,60 +59,36 @@ export default function RegisterForm() {
           Registrati per iniziare a gestire i tuoi menu
         </p>
       </div>
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-0">
-        <div className="flex flex-col w-full">
-          <Input
-            {...register("name")}
-            label="Nome"
-            isRequired
-            placeholder="Inserisci il nome"
-            isInvalid={!!errors.name}
-            errorMessage={null}
-            classNames={{
-              ...inputClasses,
-              inputWrapper: `${inputClasses.inputWrapper} rounded-t-xl rounded-b-none`,
-            }}
-          />
-          <Input
-            {...register("email")}
-            label="Email"
-            type="email"
-            isRequired
-            placeholder="Inserisci la email"
-            isInvalid={!!errors.email}
-            errorMessage={null}
-            classNames={{
-              ...inputClasses,
-              inputWrapper: `${inputClasses.inputWrapper} rounded-none border-t-0`,
-            }}
-          />
-          <Input
-            {...register("password")}
-            label="Password"
-            type={isPasswordVisible ? "text" : "password"}
-            isRequired
-            placeholder="Inserisci la password"
-            isInvalid={!!errors.password}
-            errorMessage={null}
-            classNames={{
-              ...inputClasses,
-              inputWrapper: `${inputClasses.inputWrapper} rounded-b-xl rounded-t-none border-t-0`,
-            }}
-            endContent={
-              <PasswordVisibilityToggle
-                isVisible={isPasswordVisible}
-                handleToggle={() => setIsPasswordVisible((prev) => !prev)}
-              />
-            }
-          />
-        </div>
-        {firstError && (
-          <p className="text-danger text-tiny mt-1">{firstError}</p>
-        )}
+      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-2">
+        <Input
+          {...register("name")}
+          label="Nome"
+          isRequired
+          placeholder="Inserisci il nome"
+          isInvalid={!!errors.name}
+          errorMessage={errors.name?.message}
+        />
+        <Input
+          {...register("email")}
+          label="Email"
+          type="email"
+          isRequired
+          placeholder="Inserisci la email"
+          isInvalid={!!errors.email}
+          errorMessage={errors.email?.message}
+        />
+        <PasswordInput
+          {...register("password")}
+          label="Password"
+          isRequired
+          placeholder="Inserisci la password"
+          errorMessage={errors.password?.message}
+          isInvalid={!!errors.password}
+        />
         <Button
           type="submit"
           color="primary"
-          isDisabled={!isValid || isPending}
+          isDisabled={isPending}
           isLoading={isPending}
           className="w-full mt-4"
         >
@@ -126,8 +98,3 @@ export default function RegisterForm() {
     </div>
   );
 }
-
-const inputClasses = {
-  base: "w-full",
-  inputWrapper: "bg-content2 border border-default",
-};

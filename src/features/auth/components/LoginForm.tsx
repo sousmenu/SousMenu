@@ -1,6 +1,5 @@
 "use client";
 
-import { Input } from "@heroui/input";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -10,7 +9,8 @@ import { ArrowLeft } from "lucide-react";
 import { useState, useTransition } from "react";
 import { addToast } from "@heroui/react";
 import { signIn } from "@/actions/auth";
-import PasswordVisibilityToggle from "@/components/UI/PasswordVisibilityToggle";
+import Input from "@/components/UI/Input";
+import PasswordInput from "@/components/UI/PasswordInput";
 
 // Corretto: z.string().email()
 const loginSchema = z.object({
@@ -21,18 +21,15 @@ const loginSchema = z.object({
 type FormValues = z.infer<typeof loginSchema>;
 
 export default function LoginForm() {
-  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
   const [isPending, startTransition] = useTransition();
 
   const {
     register,
     handleSubmit,
-    formState: { isValid, errors },
+    formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(loginSchema),
-    mode: "onChange",
   });
-  const firstError = errors.email?.message || errors.password?.message;
 
   function onSubmit(data: FormValues) {
     startTransition(async () => {
@@ -55,58 +52,34 @@ export default function LoginForm() {
       >
         <ArrowLeft className="size-4" /> Torna alla home
       </Link>
-
       <div className="flex flex-col my-4">
         <h1 className="font-bold text-2xl md:text-3xl">Accedi</h1>
         <p className="text-sm text-default-600">
           Accedi per gestire i tuoi menu
         </p>
       </div>
-
-      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-0">
-        <div className="flex flex-col w-full">
-          <Input
-            {...register("email")}
-            label="Email"
-            type="email"
-            isRequired
-            placeholder="Inserisci la email"
-            isInvalid={!!errors.email}
-            errorMessage={null}
-            classNames={{
-              ...inputClasses,
-              inputWrapper: `${inputClasses.inputWrapper} rounded-t-xl rounded-b-none`,
-            }}
-          />
-          <Input
-            {...register("password")}
-            label="Password"
-            type={isPasswordVisible ? "text" : "password"}
-            isRequired
-            placeholder="Inserisci la password"
-            isInvalid={!!errors.password}
-            errorMessage={null}
-            classNames={{
-              ...inputClasses,
-              inputWrapper: `${inputClasses.inputWrapper} rounded-b-xl rounded-t-none border-t-0`,
-            }}
-            endContent={
-              <PasswordVisibilityToggle
-                isVisible={isPasswordVisible}
-                handleToggle={() => setIsPasswordVisible((prev) => !prev)}
-              />
-            }
-          />
-        </div>
-        {firstError && (
-          <p className="text-danger text-tiny mt-1">
-            {firstError}
-          </p>
-        )}
+      <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-2">
+        <Input
+          {...register("email")}
+          label="Email"
+          type="email"
+          isRequired
+          placeholder="Inserisci la email"
+          errorMessage={errors.email?.message}
+          isInvalid={!!errors.email}
+        />
+        <PasswordInput
+          {...register("password")}
+          label="Password"
+          isRequired
+          placeholder="Inserisci la password"
+          errorMessage={errors.password?.message}
+          isInvalid={!!errors.password}
+        />
         <Button
           type="submit"
           color="primary"
-          isDisabled={!isValid || isPending}
+          isDisabled={isPending}
           isLoading={isPending}
           className="w-full mt-4"
         >
@@ -125,8 +98,3 @@ export default function LoginForm() {
     </div>
   );
 }
-
-const inputClasses = {
-  base: "w-full",
-  inputWrapper: "bg-content2 border border-default",
-};
