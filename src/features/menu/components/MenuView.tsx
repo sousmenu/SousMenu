@@ -1,9 +1,9 @@
 "use client";
 
 import { Category, Menu, Product } from "@/types/models";
-import ProductsList from "./lists/ProductsList";
 import Header from "./Header";
 import { useState } from "react";
+import ProductsList from "./ProductsList";
 
 interface MenuViewProps {
   menu: Menu;

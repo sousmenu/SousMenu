@@ -3,10 +3,10 @@
 import { useEffect, useRef } from "react";
 import { Category, Product } from "@/types/models";
 import { createCategoriesMap } from "@/utils/helpers";
-import DishCard from "../cards/DishCard";
-import DrinkCard from "../cards/DrinkCard";
-import ServiceCard from "../cards/ServiceCard";
-import ExtraCard from "../cards/ExtraCard";
+import DishCard from "./DishCard";
+import DrinkCard from "./DrinkCard";
+import ServiceCard from "./ServiceCard";
+import ExtraCard from "./ExtraCard";
 
 interface ProductsListProps {
   products: Product[];
