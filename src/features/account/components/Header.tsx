@@ -18,7 +18,7 @@ export default function Header() {
         />
       </div>
       <Link href="/dashboard/restaurants/">
-        <Home />
+        <Home className="hover:text-primary transition-colors" />
       </Link>
     </div>
   );

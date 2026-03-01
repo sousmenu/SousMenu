@@ -1,6 +1,6 @@
 import { Avatar } from "@heroui/avatar";
 import { User } from "better-auth";
-import PersonalDetails from "./PersonalDetails";
+import PersonalDetails from "./AccountDetails";
 import ManageAccount from "./ManageAccount";
 
 interface AccountViewProps {

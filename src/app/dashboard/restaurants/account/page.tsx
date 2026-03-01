@@ -1,4 +1,4 @@
-import AccountView from "@/components/pages/dashboard/restaurants/pages/account/AccountView";
+import AccountView from "@/features/account/components/AccountView";
 import Header from "@/features/account/components/Header";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
