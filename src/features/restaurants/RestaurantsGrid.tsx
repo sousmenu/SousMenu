@@ -14,7 +14,7 @@ export default function RestaurantsGrid({ restaurants }: RestaurantsGridProps) {
   const pathname = usePathname();
 
   if (restaurants.length === 0) {
-    return <EmptyState />;
+    return <EmptyState description="Nessun ristorante trovato" />;
   }
 
   return (
