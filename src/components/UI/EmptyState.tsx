@@ -1,12 +1,19 @@
+import { ReactNode } from "react";
 import { Inbox } from "lucide-react";
 
-export default function EmptyState() {
+interface EmptyStateProps {
+  description?: string;
+  icon?: ReactNode;
+}
+
+export default function EmptyState({
+  description = "Nessun contenuto trovato",
+  icon = <Inbox className="text-default-600" size={28} />,
+}: EmptyStateProps) {
   return (
-    <div className="flex flex-col gap-1 items-center">
-      <Inbox color="#52525b" size={32} />
-      <p className="text-default-600 text-sm md:text-base">
-        Nessun ristorante trovato.
-      </p>
+    <div className="flex flex-col gap-1 items-center justify-center p-10 text-center">
+      {icon}
+      <p className="text-default-600 text-sm">{description}</p>
     </div>
   );
 }
