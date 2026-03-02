@@ -2,8 +2,8 @@
 
 import { Tab, Tabs } from "@heroui/tabs";
 import { Building2, Wifi } from "lucide-react";
-import DetailsTab from "./tabs/DetailsTab";
-import WifiTab from "./tabs/WifiTab";
+import DetailsTab from "./DetailsTab";
+import WifiTab from "./WifiTab";
 import { Restaurant } from "@/types/models";
 
 interface SettingsViewProps {
