@@ -1,4 +1,3 @@
-import { DishForm } from "@/features/dishes/forms/DishForm";
 import { ServiceForm } from "@/features/services/ServiceForm";
 import { canAccessRestaurant } from "@/services/auth";
 import { fetchCategories } from "@/services/categories";
