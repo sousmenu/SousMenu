@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Category, CategoryType } from "@/types/models";
 import { usePathname } from "next/navigation";
-import CategoriesTable from "../tables/CategoriesTable";
+import CategoriesTable from "./CategoriesTable";
 
 interface CategoriesTabProps {
   categories: Category[];

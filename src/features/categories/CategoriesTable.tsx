@@ -14,7 +14,7 @@ import Link from "next/link";
 import { useDisclosure } from "@heroui/modal";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import DeleteCategoryModal from "../modals/DeleteCategoryModal";
+import DeleteCategoryModal from "./DeleteCategoryModal";
 import MoreActions from "@/components/common/MoreActions";
 import { DropdownItem } from "@heroui/react";
 

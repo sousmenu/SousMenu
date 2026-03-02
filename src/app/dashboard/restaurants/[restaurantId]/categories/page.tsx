@@ -1,4 +1,4 @@
-import CategoriesView from "@/components/pages/dashboard/restaurants/pages/restaurant/categories/CategoriesView";
+import CategoriesView from "@/features/categories/CategoriesView";
 import { canAccessRestaurant } from "@/services/auth";
 import { fetchCategories } from "@/services/categories";
 import { redirect } from "next/navigation";

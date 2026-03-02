@@ -3,8 +3,8 @@
 import { Category } from "@/types/models";
 import { Tab, Tabs } from "@heroui/tabs";
 import { Beer, HandPlatter, ListPlus, Utensils } from "lucide-react";
-import CategoriesTab from "./tabs/CategoriesTab";
 import { Key, useState } from "react";
+import CategoriesTab from "./CategoriesTab";
 
 interface CategoriesViewProps {
   dishCategories: Category[];
