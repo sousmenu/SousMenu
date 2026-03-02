@@ -1,8 +1,8 @@
-import FAQs from "@/components/pages/landing/FAQs";
-import Footer from "@/components/pages/landing/Footer";
-import Header from "@/components/pages/landing/Header";
-import Hero from "@/components/pages/landing/Hero";
-import HowItWorks from "@/components/pages/landing/HowItWorks";
+import FAQs from "@/features/landing/FAQs";
+import Footer from "@/features/landing/Footer";
+import Header from "@/features/landing/Header";
+import Hero from "@/features/landing/Hero";
+import HowItWorks from "@/features/landing/HowItWorks";
 
 export default function Home() {
   return (
