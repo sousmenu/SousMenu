@@ -1,4 +1,4 @@
-import { DrinkForm } from "@/components/pages/dashboard/restaurants/pages/restaurant/drinks/forms/DrinkForm";
+import { DrinkForm } from "@/features/drinks/DrinkForm";
 import { canAccessRestaurant } from "@/services/auth";
 import { fetchCategories } from "@/services/categories";
 import { fetchDrinkById } from "@/services/drinks";

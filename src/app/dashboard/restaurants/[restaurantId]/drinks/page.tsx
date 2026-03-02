@@ -1,4 +1,4 @@
-import DrinksView from "@/components/pages/dashboard/restaurants/pages/restaurant/drinks/DrinksView";
+import DrinksView from "@/features/drinks/DrinksView";
 import { canAccessRestaurant } from "@/services/auth";
 import { fetchCategories } from "@/services/categories";
 import { fetchDrinks } from "@/services/drinks";

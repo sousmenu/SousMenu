@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Category, Drink } from "@/types/models";
 import { usePathname } from "next/navigation";
-import DrinksTable from "./tables/DrinksTable";
+import DrinksTable from "./DrinksTable";
 
 interface DrinksViewProps {
   drinks: Drink[];
