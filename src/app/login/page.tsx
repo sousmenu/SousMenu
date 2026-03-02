@@ -1,4 +1,4 @@
-import LoginForm from "@/features/auth/components/LoginForm";
+import LoginForm from "@/features/auth/LoginForm";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import Image from "next/image";

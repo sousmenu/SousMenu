@@ -1,5 +1,5 @@
-import Header from "@/features/restaurants/components/Header";
-import RestaurantsView from "@/features/restaurants/components/RestaurantsView";
+import Header from "@/features/restaurants/Header";
+import RestaurantsView from "@/features/restaurants/RestaurantsView";
 import { auth } from "@/lib/auth";
 import { fetchRestaurants } from "@/services/restaurants";
 import { headers } from "next/headers";

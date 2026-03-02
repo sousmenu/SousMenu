@@ -1,4 +1,4 @@
-import RegisterForm from "@/features/auth/components/RegisterForm";
+import RegisterForm from "@/features/auth/RegisterForm";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import Image from "next/image";

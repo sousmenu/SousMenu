@@ -1,5 +1,5 @@
-import MenusView from "@/features/restaurant/components/MenusView";
-import QRFloating from "@/features/restaurant/components/QRFloating";
+import MenusView from "@/features/restaurant/MenusView";
+import QRFloating from "@/features/restaurant/QRFloating";
 import { fetchOrderedMenus } from "@/services/menus";
 import { fetchRestaurantBySlug } from "@/services/restaurants";
 import { redirect } from "next/navigation";

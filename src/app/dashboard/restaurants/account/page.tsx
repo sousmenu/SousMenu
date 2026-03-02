@@ -1,5 +1,5 @@
-import AccountView from "@/features/account/components/AccountView";
-import Header from "@/features/account/components/Header";
+import AccountView from "@/features/account/AccountView";
+import Header from "@/features/account/Header";
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";

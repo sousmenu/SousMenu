@@ -2,8 +2,8 @@
 
 import { User } from "better-auth";
 import { useDisclosure } from "@heroui/react";
-import UpdatePasswordModal from "./UpdatePasswordModal";
 import { ChevronRight } from "lucide-react";
+import UpdatePasswordModal from "./UpdatePasswordModal";
 
 interface AccountDetailsProps {
   user: User;

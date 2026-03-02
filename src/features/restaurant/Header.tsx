@@ -5,8 +5,8 @@ import { Button } from "@heroui/button";
 import { Share } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import RestaurantCover from "./RestaurantCover";
 import { Restaurant } from "@/types/models";
+import RestaurantCover from "./RestaurantCover";
 
 interface HeaderProps {
   restaurant: Restaurant;
