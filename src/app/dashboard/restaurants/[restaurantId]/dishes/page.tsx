@@ -1,4 +1,4 @@
-import DishesView from "@/components/pages/dashboard/restaurants/pages/restaurant/dishes/DishesView";
+import DishesView from "@/features/dishes/DishesView";
 import { canAccessRestaurant } from "@/services/auth";
 import { fetchCategories } from "@/services/categories";
 import { fetchDishes } from "@/services/dishes";

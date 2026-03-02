@@ -6,7 +6,7 @@ import { Plus } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { Dish, Category } from "@/types/models";
-import DishesTable from "./tables/DishesTable";
+import DishesTable from "./DishesTable";
 import { usePathname } from "next/navigation";
 
 interface DishesViewProps {

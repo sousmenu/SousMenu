@@ -11,7 +11,7 @@ import {
 } from "@heroui/table";
 import { Edit2, Trash2 } from "lucide-react";
 import Link from "next/link";
-import DeleteDishModal from "../modals/DeleteDishModal";
+import DeleteDishModal from "./DeleteDishModal";
 import { useDisclosure } from "@heroui/modal";
 import { useState } from "react";
 import { usePathname } from "next/navigation";

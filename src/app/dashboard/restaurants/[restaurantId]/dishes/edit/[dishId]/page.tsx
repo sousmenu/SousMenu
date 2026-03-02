@@ -1,4 +1,4 @@
-import { DishForm } from "@/components/pages/dashboard/restaurants/pages/restaurant/dishes/forms/DishForm";
+import { DishForm } from "@/features/dishes/forms/DishForm";
 import { canAccessRestaurant } from "@/services/auth";
 import { fetchCategories } from "@/services/categories";
 import { fetchDishById } from "@/services/dishes";
