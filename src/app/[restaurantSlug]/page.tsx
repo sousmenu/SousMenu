@@ -1,8 +1,8 @@
-import MenusView from "@/features/restaurant/MenusView";
 import QRFloating from "@/features/restaurant/QRFloating";
 import { fetchOrderedMenus } from "@/services/menus";
 import { fetchRestaurantBySlug } from "@/services/restaurants";
 import { redirect } from "next/navigation";
+import RestaurantView from "@/features/restaurant/RestaurantView";
 
 interface RestaurantMenusProps {
   params: Promise<{ restaurantSlug: string }>;
@@ -20,8 +20,8 @@ export default async function RestaurantMenus({
 
   return (
     <div className="bg-content2 lg:pt-8">
-      <MenusView restaurant={restaurant} menus={menus} />
-      <QRFloating restaurantSlug={restaurant.slug}/>
+      <RestaurantView restaurant={restaurant} menus={menus} />
+      <QRFloating restaurantSlug={restaurant.slug} />
     </div>
   );
 }

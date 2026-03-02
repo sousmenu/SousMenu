@@ -1,4 +1,4 @@
-import { MenuForm } from "@/components/pages/dashboard/restaurants/pages/restaurant/menus/forms/MenuForm";
+import { MenuForm } from "@/features/menus/MenuForm";
 import { canAccessRestaurant } from "@/services/auth";
 import { fetchCategories } from "@/services/categories";
 import { fetchMenuById } from "@/services/menus";

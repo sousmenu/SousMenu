@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Menu } from "@/types/models";
 import { usePathname } from "next/navigation";
-import MenusGrid from "./grids/MenusGrid";
+import MenusGrid from "./MenusGrid";
 
 interface MenusViewProps {
   menus: Menu[];
@@ -55,10 +55,7 @@ export default function MenusView({
           </Button>
         </div>
       </div>
-      <MenusGrid
-        menus={filteredMenus}
-        restaurantId={restaurantId}
-      />
+      <MenusGrid menus={filteredMenus} restaurantId={restaurantId} />
     </>
   );
 }

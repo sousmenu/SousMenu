@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Category, Service } from "@/types/models";
 import { usePathname } from "next/navigation";
-import ServicesTable from "./tables/ServicesTable";
+import ServicesTable from "./ServicesTable";
 
 interface ServicesViewProps {
   services: Service[];

@@ -3,11 +3,11 @@
 import { useForm, Controller } from "react-hook-form";
 import { Button } from "@heroui/button";
 import { Input } from "@heroui/input";
-import { ProductsSelector } from "./ProductsSelector";
 import { Category, Menu, Product } from "@/types/models";
 import { useRouter } from "next/navigation";
 import { createMenu, updateMenu } from "@/actions/menus";
 import { useTransition } from "react";
+import { ProductsSelector } from "./ProductsSelector";
 
 type FormValues = {
   name: string;

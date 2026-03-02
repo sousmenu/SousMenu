@@ -9,7 +9,7 @@ import {
 import { Menu } from "@/types/models";
 import { useDisclosure } from "@heroui/react";
 import { useEffect, useId, useMemo, useState } from "react";
-import DeleteMenuModal from "../modals/DeleteMenuModal";
+import DeleteMenuModal from "./DeleteMenuModal";
 import { reorderMenus } from "@/actions/menus";
 import { createMenusMap } from "@/utils/helpers";
 import SortableMenu from "./SortableMenu";

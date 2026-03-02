@@ -14,7 +14,7 @@ import Link from "next/link";
 import { useDisclosure } from "@heroui/modal";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import DeleteServiceModal from "../modals/DeleteServiceModal";
+import DeleteServiceModal from "./DeleteServiceModal";
 import StatusSwitch from "@/components/common/StatusSwitch";
 import { updateService } from "@/actions/services";
 import { createCategoriesMap } from "@/utils/helpers";
