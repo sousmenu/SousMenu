@@ -1,4 +1,4 @@
-import ExtrasView from "@/components/pages/dashboard/restaurants/pages/restaurant/extras/ExtrasView";
+import ExtrasView from "@/features/extras/ExtrasView";
 import { canAccessRestaurant } from "@/services/auth";
 import { fetchCategories } from "@/services/categories";
 import { fetchExtras } from "@/services/extras";

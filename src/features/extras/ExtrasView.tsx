@@ -7,7 +7,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Category, Extra } from "@/types/models";
 import { usePathname } from "next/navigation";
-import ExtrasTable from "./tables/ExtrasTable";
+import ExtrasTable from "./ExtrasTable";
 
 interface ExtrasViewProps {
   extras: Extra[];
