@@ -1,3 +1,4 @@
+import QRFloating from "@/features/restaurant/QRFloating";
 import { fetchRestaurantBySlug } from "@/services/restaurants";
 import { Metadata } from "next";
 
@@ -16,13 +17,11 @@ export async function generateMetadata(props: {
   return {
     title: `${restaurant.name} | SousMenu`,
     description:
-      restaurant.description.replaceAll("\\n", " ") ??
-      `Scopri il menu di ${restaurant.name}`,
+      restaurant.description ?? `Scopri il menu di ${restaurant.name}`,
     openGraph: {
       title: `${restaurant.name} | SousMenu`,
       description:
-        restaurant.description.replaceAll("\\n", " ") ??
-        `Scopri il menu di ${restaurant.name}`,
+        restaurant.description ?? `Scopri il menu di ${restaurant.name}`,
       images: [
         {
           url: `${process.env.NEXT_PUBLIC_CDN_URL}/restaurants/${restaurant._id}/logo.jpg`,
@@ -39,10 +38,19 @@ export async function generateMetadata(props: {
   };
 }
 
-export default function RestaurantLayout({
+export default async function RestaurantLayout({
   children,
-}: Readonly<{
+  params,
+}: {
   children: React.ReactNode;
-}>) {
-  return <div>{children}</div>;
+  params: Promise<{ restaurantSlug: string }>;
+}) {
+  const { restaurantSlug } = await params;
+
+  return (
+    <div className="bg-content2 lg:pt-8">
+      {children}
+      <QRFloating restaurantSlug={restaurantSlug} />
+    </div>
+  );
 }

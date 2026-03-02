@@ -25,8 +25,8 @@ export default function InfoModal({
   return (
     <Modal isOpen={isOpen} onOpenChange={onOpenChange}>
       <div>
-        <h2 className="font-bold text-xl">{restaurant.name}</h2>
-        <p className="text-sm text-default-500">
+        <h2 className="font-semibold text-xl">{restaurant.name}</h2>
+        <p className="text-sm text-default-600">
           Informazioni e contatti del locale
         </p>
       </div>
@@ -62,7 +62,7 @@ function InfoRow({
       className="w-full flex items-center justify-between p-2 rounded-xl transition-colors hover:bg-default-100 active:scale-[0.98] text-left"
     >
       <div className="flex items-center gap-3">
-        <div className="text-primary">{icon}</div>
+        <div className="text-default-600">{icon}</div>
         <div>
           <p className="text-sm font-medium">{title}</p>
           {subtitle && <p className="text-xs text-default-600">{subtitle}</p>}

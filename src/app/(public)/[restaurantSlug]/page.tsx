@@ -18,10 +18,5 @@ export default async function RestaurantMenus({
 
   const menus = await fetchOrderedMenus(restaurant._id, { status: true });
 
-  return (
-    <div className="bg-content2 lg:pt-8">
-      <RestaurantView restaurant={restaurant} menus={menus} />
-      <QRFloating restaurantSlug={restaurant.slug} />
-    </div>
-  );
+  return <RestaurantView restaurant={restaurant} menus={menus} />;
 }
