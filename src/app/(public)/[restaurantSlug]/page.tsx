@@ -1,4 +1,3 @@
-import QRFloating from "@/features/restaurant/QRFloating";
 import { fetchOrderedMenus } from "@/services/menus";
 import { fetchRestaurantBySlug } from "@/services/restaurants";
 import { redirect } from "next/navigation";
@@ -28,10 +27,5 @@ export default async function RestaurantMenus({
     await trackRestaurantView(restaurantSlug, userAgent);
   });
 
-  return (
-    <div className="bg-content2 lg:pt-8">
-      <RestaurantView restaurant={restaurant} menus={menus} />
-      <QRFloating restaurantSlug={restaurant.slug} />
-    </div>
-  );
+  return <RestaurantView restaurant={restaurant} menus={menus} />;
 }
