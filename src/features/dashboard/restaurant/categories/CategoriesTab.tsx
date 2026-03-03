@@ -10,11 +10,13 @@ import { usePathname } from "next/navigation";
 import CategoriesTable from "./CategoriesTable";
 
 interface CategoriesTabProps {
+  restaurantId: string;
   categories: Category[];
   type: CategoryType;
 }
 
 export default function CategoriesTab({
+  restaurantId,
   categories,
   type,
 }: CategoriesTabProps) {
@@ -30,7 +32,7 @@ export default function CategoriesTab({
   }
 
   return (
-    <>
+    <div className="flex flex-col gap-4">
       <div className="flex justify-between gap-2">
         <Searchbar handleSearch={handleSearch} placeholder="Cerca categorie" />
         <Button
@@ -43,7 +45,11 @@ export default function CategoriesTab({
           <Plus />
         </Button>
       </div>
-      <CategoriesTable categories={filteredCategories} type={type} />
-    </>
+      <CategoriesTable
+        restaurantId={restaurantId}
+        categories={filteredCategories}
+        type={type}
+      />
+    </div>
   );
 }
