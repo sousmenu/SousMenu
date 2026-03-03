@@ -11,15 +11,16 @@ import {
 } from "@heroui/table";
 import { Edit2, Trash2 } from "lucide-react";
 import Link from "next/link";
-import DeleteDishModal from "./DeleteDishModal";
-import { useDisclosure } from "@heroui/modal";
-import { useState } from "react";
+import { useMemo } from "react";
 import { usePathname } from "next/navigation";
 import { createCategoriesMap } from "@/utils/helpers";
 import StatusSwitch from "@/components/common/StatusSwitch";
-import { updateDish } from "@/actions/dishes";
+import { deleteDish, updateDish } from "@/actions/dishes";
 import { DropdownItem } from "@heroui/react";
 import MoreActions from "@/components/common/MoreActions";
+import EmptyState from "@/components/UI/EmptyState";
+import DeleteModal from "@/components/common/DeleteModal";
+import { useDeleteModal } from "@/hooks/useDeleteModal";
 
 interface DishesTableProps {
   dishes: Dish[];
@@ -33,15 +34,20 @@ export default function DishesTable({
   restaurantId,
 }: DishesTableProps) {
   const pathname = usePathname();
-  const { isOpen, onOpen, onOpenChange } = useDisclosure();
-  const [selectedDish, setSelectedDish] = useState<Dish | null>(null);
+  const {
+    isOpen,
+    onClose,
+    onOpenChange,
+    selectedItem,
+    isLoading,
+    openModal,
+    handleConfirm,
+  } = useDeleteModal<Dish>(deleteDish, restaurantId);
 
-  const dishCategoriesMap = createCategoriesMap(dishCategories);
-
-  const handleDeleteClick = (dish: Dish) => {
-    setSelectedDish(dish);
-    onOpen();
-  };
+  const dishCategoriesMap = useMemo(
+    () => createCategoriesMap(dishCategories),
+    [dishCategories],
+  );
 
   return (
     <>
@@ -58,7 +64,9 @@ export default function DishesTable({
           <TableColumn>Stato</TableColumn>
           <TableColumn align="end">Azioni</TableColumn>
         </TableHeader>
-        <TableBody emptyContent="Nessun piatto trovato">
+        <TableBody
+          emptyContent={<EmptyState description="Nessun piatto trovato" />}
+        >
           {dishes.map((dish) => (
             <TableRow key={dish._id}>
               <TableCell>{dish.name}</TableCell>
@@ -95,7 +103,7 @@ export default function DishesTable({
                     className="text-danger"
                     color="danger"
                     startContent={<Trash2 size={15} />}
-                    onPress={() => handleDeleteClick(dish)}
+                    onPress={() => openModal(dish)}
                   >
                     Elimina
                   </DropdownItem>
@@ -105,10 +113,14 @@ export default function DishesTable({
           ))}
         </TableBody>
       </Table>
-      <DeleteDishModal
+      <DeleteModal
         isOpen={isOpen}
+        onClose={onClose}
         onOpenChange={onOpenChange}
-        dish={selectedDish}
+        onConfirm={handleConfirm}
+        isLoading={isLoading}
+        title="Elimina piatto"
+        itemName={selectedItem?.name ?? "il piatto"}
       />
     </>
   );

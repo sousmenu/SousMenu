@@ -1,4 +1,4 @@
-import { DishForm } from "@/features/dishes/DishForm";
+import { DishForm } from "@/features/dashboard/restaurant/dishes/DishForm";
 import { canAccessRestaurant } from "@/services/auth";
 import { fetchCategories } from "@/services/categories";
 import { redirect } from "next/navigation";
