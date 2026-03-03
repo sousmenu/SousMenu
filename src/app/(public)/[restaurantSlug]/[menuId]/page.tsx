@@ -1,4 +1,4 @@
-import MenuView from "@/features/public/restaurant/menu/MenuView";
+import MenuView from "@/features/public/menu/MenuView";
 import { fetchOrderedCategories } from "@/services/categories";
 import { fetchMenuById } from "@/services/menus";
 import { fetchProductsByMenu } from "@/services/products";
