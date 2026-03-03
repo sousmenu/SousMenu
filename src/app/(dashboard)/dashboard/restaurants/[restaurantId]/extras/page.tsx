@@ -1,4 +1,4 @@
-import ExtrasView from "@/features/extras/ExtrasView";
+import ExtrasView from "@/features/dashboard/restaurant/extras/ExtrasView";
 import { canAccessRestaurant } from "@/services/auth";
 import { fetchCategories } from "@/services/categories";
 import { fetchExtras } from "@/services/extras";
@@ -21,7 +21,7 @@ export default async function Extras({ params }: ExtrasProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-foreground font-bold text-lg md:text-xl">
+      <p className="text-foreground font-medium text-lg md:text-xl">
         Supplementi
       </p>
       <ExtrasView

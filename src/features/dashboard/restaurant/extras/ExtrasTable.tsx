@@ -11,15 +11,16 @@ import {
 } from "@heroui/table";
 import { Edit2, Trash2 } from "lucide-react";
 import Link from "next/link";
-import { useDisclosure } from "@heroui/modal";
-import { useState } from "react";
+import { useMemo } from "react";
 import { usePathname } from "next/navigation";
-import DeleteExtraModal from "./DeleteExtraModal";
 import StatusSwitch from "@/components/common/StatusSwitch";
-import { updateExtra } from "@/actions/extras";
+import { deleteExtra, updateExtra } from "@/actions/extras";
 import { createCategoriesMap } from "@/utils/helpers";
 import MoreActions from "@/components/common/MoreActions";
 import { DropdownItem } from "@heroui/react";
+import { useDeleteModal } from "@/hooks/useDeleteModal";
+import DeleteModal from "@/components/common/DeleteModal";
+import EmptyState from "@/components/UI/EmptyState";
 
 interface ExtrasTableProps {
   extras: Extra[];
@@ -33,15 +34,20 @@ export default function ExtrasTable({
   extraCategories,
 }: ExtrasTableProps) {
   const pathname = usePathname();
-  const { isOpen, onOpen, onOpenChange } = useDisclosure();
-  const [selectedExtra, setSelectedExtra] = useState<Extra | null>(null);
+  const {
+    isOpen,
+    onClose,
+    onOpenChange,
+    selectedItem,
+    isLoading,
+    openModal,
+    handleConfirm,
+  } = useDeleteModal<Extra>(deleteExtra, restaurantId);
 
-  const extraCategoriesMap = createCategoriesMap(extraCategories);
-
-  const handleDeleteClick = (extra: Extra) => {
-    setSelectedExtra(extra);
-    onOpen();
-  };
+  const extraCategoriesMap = useMemo(
+    () => createCategoriesMap(extraCategories),
+    [extraCategories],
+  );
 
   return (
     <>
@@ -58,7 +64,9 @@ export default function ExtrasTable({
           <TableColumn>Stato</TableColumn>
           <TableColumn align="end">Azioni</TableColumn>
         </TableHeader>
-        <TableBody emptyContent="Nessun menu trovato">
+        <TableBody
+          emptyContent={<EmptyState description="Nessun supplemento trovato" />}
+        >
           {extras.map((extra) => (
             <TableRow key={extra._id}>
               <TableCell>{extra.name}</TableCell>
@@ -95,7 +103,7 @@ export default function ExtrasTable({
                     className="text-danger"
                     color="danger"
                     startContent={<Trash2 size={15} />}
-                    onPress={() => handleDeleteClick(extra)}
+                    onPress={() => openModal(extra)}
                   >
                     Elimina
                   </DropdownItem>
@@ -105,10 +113,14 @@ export default function ExtrasTable({
           ))}
         </TableBody>
       </Table>
-      <DeleteExtraModal
+      <DeleteModal
         isOpen={isOpen}
+        onClose={onClose}
         onOpenChange={onOpenChange}
-        extra={selectedExtra}
+        onConfirm={handleConfirm}
+        isLoading={isLoading}
+        title="Elimina supplemento"
+        itemName={selectedItem?.name ?? "il supplemento"}
       />
     </>
   );
