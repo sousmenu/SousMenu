@@ -1,4 +1,4 @@
-import SettingsView from "@/features/settings/SettingsView";
+import SettingsView from "@/features/dashboard/settings/SettingsView";
 import { canAccessRestaurant } from "@/services/auth";
 import { fetchRestaurantById } from "@/services/restaurants";
 import { redirect } from "next/navigation";
@@ -18,7 +18,7 @@ export default async function Settings({ params }: SettingsProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-foreground font-bold text-lg md:text-xl">
+      <p className="text-foreground font-medium text-lg md:text-xl">
         Impostazioni
       </p>
       <SettingsView restaurant={restaurant} />
