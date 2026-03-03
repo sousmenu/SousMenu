@@ -1,4 +1,4 @@
-import DishesView from "@/features/dishes/DishesView";
+import DishesView from "@/features/dashboard/restaurant/dishes/DishesView";
 import { canAccessRestaurant } from "@/services/auth";
 import { fetchCategories } from "@/services/categories";
 import { fetchDishes } from "@/services/dishes";
@@ -21,7 +21,7 @@ export default async function Dishes({ params }: DishesProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-foreground font-bold text-lg md:text-xl">Piatti</p>
+      <p className="text-foreground font-medium text-lg md:text-xl">Piatti</p>
       <DishesView
         dishes={dishes}
         dishCategories={dishCategories}
