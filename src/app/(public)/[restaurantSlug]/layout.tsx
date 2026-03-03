@@ -1,4 +1,4 @@
-import QRFloating from "@/features/restaurant/QRFloating";
+import QRFloating from "@/features/public/restaurant/QRFloating";
 import { fetchRestaurantBySlug } from "@/services/restaurants";
 import { Metadata } from "next";
 
@@ -49,7 +49,9 @@ export default async function RestaurantLayout({
 
   return (
     <div className="bg-content2 lg:pt-8">
-      {children}
+      <div className="flex flex-col bg-background min-h-svh mx-auto lg:shadow-md lg:rounded-t-2xl lg:border lg:border-default lg:w-[45%] xl:w-[30%]">
+        {children}
+      </div>
       <QRFloating restaurantSlug={restaurantSlug} />
     </div>
   );

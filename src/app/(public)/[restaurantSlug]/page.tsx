@@ -1,8 +1,8 @@
-import QRFloating from "@/features/restaurant/QRFloating";
+import QRFloating from "@/features/public/restaurant/QRFloating";
 import { fetchOrderedMenus } from "@/services/menus";
 import { fetchRestaurantBySlug } from "@/services/restaurants";
 import { redirect } from "next/navigation";
-import RestaurantView from "@/features/restaurant/RestaurantView";
+import RestaurantView from "@/features/public/restaurant/RestaurantView";
 
 interface RestaurantMenusProps {
   params: Promise<{ restaurantSlug: string }>;

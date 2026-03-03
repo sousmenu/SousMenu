@@ -52,23 +52,23 @@ export type Allergen = {
   color: string;
 };
 export const ALLERGENS: Record<string, Allergen> = {
-  gluten: { label: "Glutine", icon: Wheat, color: "#FFAA00" },
-  crustaceans: { label: "Crostacei", icon: Shrimp, color: "#F16D34" },
-  eggs: { label: "Uova", icon: Egg, color: "#C1856D" },
-  fish: { label: "Pesce", icon: Fish, color: "#1C4D8D" },
-  peanuts: { label: "Arachidi", icon: Nut, color: "#6E5034" },
-  soy: { label: "Soia", icon: Bean, color: "#628141" },
-  milk: { label: "Latte e derivati", icon: Milk, color: "#0992C2" },
-  nuts: { label: "Frutta a guscio", icon: Nut, color: "#B6771D" },
-  celery: { label: "Sedano", icon: Carrot, color: "#005F02" },
-  mustard: { label: "Senape", icon: Sprout, color: "#E2852E" },
-  sesame: { label: "Sesamo", icon: Sprout, color: "#562F00" },
+  gluten: { label: "Glutine", icon: Wheat, color: "#F2A65A" },
+  crustaceans: { label: "Crostacei", icon: Shrimp, color: "#E97F4A" },
+  eggs: { label: "Uova", icon: Egg, color: "#C4A484" },
+  fish: { label: "Pesce", icon: Fish, color: "#434E78" },
+  peanuts: { label: "Arachidi", icon: Nut, color: "#B17F59" },
+  soy: { label: "Soia", icon: Bean, color: "#729762" },
+  milk: { label: "Latte e derivati", icon: Milk, color: "#5A9CB5" },
+  nuts: { label: "Frutta a guscio", icon: Nut, color: "#DE8F5F" },
+  celery: { label: "Sedano", icon: Carrot, color: "#597445" },
+  mustard: { label: "Senape", icon: Sprout, color: "#E9B63B" },
+  sesame: { label: "Sesamo", icon: Sprout, color: "#493628" },
   sulphites: {
     label: "Anidride solforosa e solfiti",
     icon: FlaskConical,
-    color: "#355872",
+    color: "#2A528A",
   },
-  lupin: { label: "Lupini", icon: Bean, color: "#FFA240" },
-  molluscs: { label: "Molluschi", icon: Shell, color: "#47A992" },
+  lupin: { label: "Lupini", icon: Bean, color: "#DEAA79" },
+  molluscs: { label: "Molluschi", icon: Shell, color: "#55AD9B" },
 };
 export type AllergenKey = keyof typeof ALLERGENS;
