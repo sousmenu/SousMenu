@@ -1,4 +1,4 @@
-import AllergenChip from "@/features/public/restaurant/menu/AllergenChip";
+import AllergenChip from "@/features/public/menu/AllergenChip";
 import { Product } from "@/types/models";
 import { ALLERGENS } from "@/utils/constants";
 
