@@ -40,14 +40,9 @@ function RestaurantCard({
   return (
     <Link
       href={`${baseUrl}/${restaurant._id}/menus`}
-      className="p-2 rounded-xl bg-background border border-default hover:border-primary/50 transition-all group flex gap-3 items-center"
+      className="p-2 rounded-xl bg-background border border-default hover:border-primary/50 transition-color flex gap-2 items-center"
     >
-      <div className="shrink-0 transition-transform group-hover:scale-105">
-        <RestaurantAvatar
-          restaurantId={restaurant._id}
-          name={restaurant.name}
-        />
-      </div>
+      <RestaurantAvatar restaurantId={restaurant._id} name={restaurant.name} />
       <div className="flex flex-col min-w-0">
         <p className="font-medium text-foreground truncate">
           {restaurant.name}
