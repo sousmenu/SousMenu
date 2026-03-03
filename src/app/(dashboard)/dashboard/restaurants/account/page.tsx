@@ -14,9 +14,9 @@ export default async function Account() {
   }
 
   return (
-    <>
+    <div className="min-h-screen">
       <Header />
       <AccountView user={session.user} />
-    </>
+    </div>
   );
 }
