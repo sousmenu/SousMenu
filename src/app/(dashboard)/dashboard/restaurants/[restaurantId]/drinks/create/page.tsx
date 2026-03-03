@@ -1,4 +1,4 @@
-import { DrinkForm } from "@/features/drinks/DrinkForm";
+import { DrinkForm } from "@/features/dashboard/restaurant/drinks/DrinkForm";
 import { canAccessRestaurant } from "@/services/auth";
 import { fetchCategories } from "@/services/categories";
 import { redirect } from "next/navigation";
@@ -17,7 +17,7 @@ export default async function DrinksCreate({ params }: DrinksCreateProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-foreground font-bold text-lg md:text-xl">
+      <p className="text-foreground font-medium text-lg md:text-xl">
         Nuova bevanda
       </p>
       <DrinkForm

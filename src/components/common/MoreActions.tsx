@@ -16,10 +16,10 @@ export default function MoreActions({ children }: MoreActionsProps) {
           className="bg-content2 border border-default"
           isIconOnly
         >
-          <EllipsisVertical size={18} className="stroke-foreground/80" />
+          <EllipsisVertical size={18} className="text-default-600" />
         </Button>
       </DropdownTrigger>
-      <DropdownMenu aria-label="Dish actions">{children}</DropdownMenu>
+      <DropdownMenu aria-label="Actions">{children}</DropdownMenu>
     </Dropdown>
   );
 }

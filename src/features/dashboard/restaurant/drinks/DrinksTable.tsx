@@ -11,15 +11,16 @@ import {
 } from "@heroui/table";
 import { Edit2, Trash2 } from "lucide-react";
 import Link from "next/link";
-import { useDisclosure } from "@heroui/modal";
-import { useState } from "react";
+import { useMemo } from "react";
 import { usePathname } from "next/navigation";
-import DeleteDrinkModal from "./DeleteDrinkModal";
 import { createCategoriesMap } from "@/utils/helpers";
 import StatusSwitch from "@/components/common/StatusSwitch";
-import { updateDrink } from "@/actions/drinks";
+import { deleteDrink, updateDrink } from "@/actions/drinks";
 import MoreActions from "@/components/common/MoreActions";
 import { DropdownItem } from "@heroui/react";
+import EmptyState from "@/components/UI/EmptyState";
+import DeleteModal from "@/components/common/DeleteModal";
+import { useDeleteModal } from "@/hooks/useDeleteModal";
 
 interface DrinksTableProps {
   drinks: Drink[];
@@ -33,50 +34,51 @@ export default function DrinksTable({
   restaurantId,
 }: DrinksTableProps) {
   const pathname = usePathname();
-  const { isOpen, onOpen, onOpenChange } = useDisclosure();
-  const [selectedDrink, setSelectedDrink] = useState<Drink | null>(null);
+  const {
+    isOpen,
+    onClose,
+    onOpenChange,
+    selectedItem,
+    isLoading,
+    openModal,
+    handleConfirm,
+  } = useDeleteModal<Drink>(deleteDrink, restaurantId);
 
-  const drinkCategoriesMap = createCategoriesMap(drinkCategories);
-
-  const handleDeleteClick = (drink: Drink) => {
-    setSelectedDrink(drink);
-    onOpen();
-  };
+  const drinkCategoriesMap = useMemo(
+    () => createCategoriesMap(drinkCategories),
+    [drinkCategories],
+  );
 
   return (
     <>
-      <Table aria-label="Dishes table">
+      <Table aria-label="Tabella bevande">
         <TableHeader>
           <TableColumn>Nome</TableColumn>
           <TableColumn className="hidden md:table-cell">Categoria</TableColumn>
-          <TableColumn className="hidden md:table-cell">
-            Descrizione
-          </TableColumn>
-          <TableColumn className="hidden md:table-cell" align="end">
+          <TableColumn className="hidden md:table-cell text-right">
             Prezzo (€)
           </TableColumn>
           <TableColumn>Stato</TableColumn>
           <TableColumn align="end">Azioni</TableColumn>
         </TableHeader>
-        <TableBody emptyContent="Nessuna bevanda trovata">
+        <TableBody
+          emptyContent={<EmptyState description="Nessuna bevanda trovata" />}
+        >
           {drinks.map((drink) => (
             <TableRow key={drink._id}>
               <TableCell>{drink.name}</TableCell>
               <TableCell className="hidden md:table-cell">
                 {drinkCategoriesMap[drink.category]?.name || "[N.D]"}
               </TableCell>
-              <TableCell className="hidden md:table-cell">
-                {drink.description}
-              </TableCell>
               <TableCell className="hidden md:table-cell text-right">
-                {drink.prices.map((price) => price.value).join(" | ")}
+                {drink.prices.map((p) => p.value).join(" | ")}
               </TableCell>
               <TableCell>
                 <StatusSwitch
                   id={drink._id}
                   status={drink.status}
                   onChange={(id, status) =>
-                    updateDrink(id, { ...drink, status: status }, restaurantId)
+                    updateDrink(id, { ...drink, status }, restaurantId)
                   }
                 />
               </TableCell>
@@ -95,7 +97,7 @@ export default function DrinksTable({
                     className="text-danger"
                     color="danger"
                     startContent={<Trash2 size={15} />}
-                    onPress={() => handleDeleteClick(drink)}
+                    onPress={() => openModal(drink)}
                   >
                     Elimina
                   </DropdownItem>
@@ -105,10 +107,14 @@ export default function DrinksTable({
           ))}
         </TableBody>
       </Table>
-      <DeleteDrinkModal
+      <DeleteModal
         isOpen={isOpen}
+        onClose={onClose}
         onOpenChange={onOpenChange}
-        drink={selectedDrink}
+        onConfirm={handleConfirm}
+        isLoading={isLoading}
+        title="Elimina bevanda"
+        itemName={selectedItem?.name ?? "la bevanda"}
       />
     </>
   );
