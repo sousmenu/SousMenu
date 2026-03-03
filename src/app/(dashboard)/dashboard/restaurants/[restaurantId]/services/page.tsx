@@ -1,4 +1,4 @@
-import ServicesView from "@/features/services/ServicesView";
+import ServicesView from "@/features/dashboard/restaurant/services/ServicesView";
 import { canAccessRestaurant } from "@/services/auth";
 import { fetchCategories } from "@/services/categories";
 import { fetchServices } from "@/services/services";
@@ -21,7 +21,7 @@ export default async function Services({ params }: ServicesProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-foreground font-bold text-lg md:text-xl">Servizi</p>
+      <p className="text-foreground font-medium text-lg md:text-xl">Servizi</p>
       <ServicesView
         services={services}
         restaurantId={restaurantId}
