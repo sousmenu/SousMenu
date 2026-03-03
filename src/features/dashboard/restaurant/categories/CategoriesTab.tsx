@@ -40,7 +40,6 @@ export default function CategoriesTab({
           href={`${pathname}/create?type=${type}`}
           isIconOnly
           color="primary"
-          className="font-semibold"
         >
           <Plus />
         </Button>
