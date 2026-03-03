@@ -11,15 +11,16 @@ import {
 } from "@heroui/table";
 import { Edit2, Trash2 } from "lucide-react";
 import Link from "next/link";
-import { useDisclosure } from "@heroui/modal";
-import { useState } from "react";
+import { useMemo } from "react";
 import { usePathname } from "next/navigation";
-import DeleteServiceModal from "./DeleteServiceModal";
 import StatusSwitch from "@/components/common/StatusSwitch";
-import { updateService } from "@/actions/services";
+import { deleteService, updateService } from "@/actions/services";
 import { createCategoriesMap } from "@/utils/helpers";
 import MoreActions from "@/components/common/MoreActions";
 import { DropdownItem } from "@heroui/react";
+import EmptyState from "@/components/UI/EmptyState";
+import { useDeleteModal } from "@/hooks/useDeleteModal";
+import DeleteModal from "@/components/common/DeleteModal";
 
 interface ServicesTableProps {
   services: Service[];
@@ -33,15 +34,20 @@ export default function ServicesTable({
   serviceCategories,
 }: ServicesTableProps) {
   const pathname = usePathname();
-  const { isOpen, onOpen, onOpenChange } = useDisclosure();
-  const [selectedService, setSelectedService] = useState<Service | null>(null);
+  const {
+    isOpen,
+    onClose,
+    onOpenChange,
+    selectedItem,
+    isLoading,
+    openModal,
+    handleConfirm,
+  } = useDeleteModal<Service>(deleteService, restaurantId);
 
-  const serviceCategoriesMap = createCategoriesMap(serviceCategories);
-
-  const handleDeleteClick = (service: Service) => {
-    setSelectedService(service);
-    onOpen();
-  };
+  const serviceCategoriesMap = useMemo(
+    () => createCategoriesMap(serviceCategories),
+    [serviceCategories],
+  );
 
   return (
     <>
@@ -58,7 +64,9 @@ export default function ServicesTable({
           <TableColumn>Stato</TableColumn>
           <TableColumn align="end">Azioni</TableColumn>
         </TableHeader>
-        <TableBody emptyContent="Nessun menu trovato">
+        <TableBody
+          emptyContent={<EmptyState description="Nessun servizio trovato" />}
+        >
           {services.map((service) => (
             <TableRow key={service._id}>
               <TableCell>{service.name}</TableCell>
@@ -99,7 +107,7 @@ export default function ServicesTable({
                     className="text-danger"
                     color="danger"
                     startContent={<Trash2 size={15} />}
-                    onPress={() => handleDeleteClick(service)}
+                    onPress={() => openModal(service)}
                   >
                     Elimina
                   </DropdownItem>
@@ -109,10 +117,14 @@ export default function ServicesTable({
           ))}
         </TableBody>
       </Table>
-      <DeleteServiceModal
+      <DeleteModal
         isOpen={isOpen}
+        onClose={onClose}
         onOpenChange={onOpenChange}
-        service={selectedService}
+        onConfirm={handleConfirm}
+        isLoading={isLoading}
+        title="Elimina servizio"
+        itemName={selectedItem?.name ?? "il servizio"}
       />
     </>
   );
