@@ -43,7 +43,6 @@ export default function ExtrasView({
           href={`${pathname}/create`}
           isIconOnly
           color="primary"
-          className="font-semibold"
         >
           <Plus />
         </Button>

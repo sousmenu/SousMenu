@@ -40,7 +40,6 @@ export default function DishesView({
           href={`${pathname}/create`}
           isIconOnly
           color="primary"
-          className="font-semibold"
         >
           <Plus />
         </Button>
