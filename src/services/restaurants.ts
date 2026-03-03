@@ -1,24 +1,21 @@
 import { getDatabase } from "@/lib/mongodb";
-import { auth } from "@/lib/auth";
-import { headers } from "next/headers";
 import { RestaurantDocument } from "@/types/documents";
 import { mapRestaurantDocumentToModel } from "@/utils/mappers";
 import { Restaurant } from "@/types/models";
 import { ObjectId } from "mongodb";
 
-export async function fetchRestaurants(): Promise<Restaurant[]> {
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
-
-  if (!session) return [];
+export async function fetchRestaurants(
+  userId: string,
+  userRole: string | undefined | null,
+): Promise<Restaurant[]> {
+  if (!ObjectId.isValid(userId)) return [];
 
   const db = await getDatabase();
-  const isAdmin = session.user.role === "admin";
+  const isAdmin = userRole === "admin";
 
   const docs = await db
     .collection<RestaurantDocument>("restaurants")
-    .find(!isAdmin ? { allowedUsers: new ObjectId(session.user.id) } : {})
+    .find(!isAdmin ? { allowedUsers: new ObjectId(userId) } : {})
     .toArray();
 
   return docs.map(mapRestaurantDocumentToModel);

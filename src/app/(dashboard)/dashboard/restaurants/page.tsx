@@ -1,5 +1,5 @@
-import Header from "@/features/restaurants/Header";
-import RestaurantsView from "@/features/restaurants/RestaurantsView";
+import Header from "@/features/dashboard/restaurants/Header";
+import RestaurantsView from "@/features/dashboard/restaurants/RestaurantsView";
 import { auth } from "@/lib/auth";
 import { fetchRestaurants } from "@/services/restaurants";
 import { headers } from "next/headers";
@@ -14,7 +14,10 @@ export default async function Restaurants() {
     redirect("/login");
   }
 
-  const restaurants = await fetchRestaurants();
+  const restaurants = await fetchRestaurants(
+    session.user.id,
+    session.user.role,
+  );
 
   return (
     <div className="min-h-screen">

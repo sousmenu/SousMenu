@@ -25,7 +25,7 @@ export function CreateRestaurantForm({ onSuccess }: CreateRestaurantFormProps) {
   const {
     register,
     handleSubmit,
-    formState: { errors, isValid },
+    formState: { errors },
   } = useForm<FormValues>({
     resolver: zodResolver(createRestaurantSchema),
     mode: "onChange",
