@@ -7,13 +7,13 @@ import {
   arrayMove,
 } from "@dnd-kit/sortable";
 import { Menu } from "@/types/models";
-import { useDisclosure } from "@heroui/react";
 import { useEffect, useId, useMemo, useState } from "react";
-import DeleteMenuModal from "./DeleteMenuModal";
-import { reorderMenus } from "@/actions/menus";
+import { deleteMenu, reorderMenus } from "@/actions/menus";
 import { createMenusMap } from "@/utils/helpers";
 import SortableMenu from "./SortableMenu";
 import { restrictToWindowEdges } from "@dnd-kit/modifiers";
+import { useDeleteModal } from "@/hooks/useDeleteModal";
+import DeleteModal from "@/components/common/DeleteModal";
 
 interface MenusGridProps {
   menus: Menu[];
@@ -22,17 +22,18 @@ interface MenusGridProps {
 
 export default function MenusGrid({ menus, restaurantId }: MenusGridProps) {
   const id = useId();
+  const {
+    isOpen,
+    onClose,
+    onOpenChange,
+    selectedItem,
+    isLoading,
+    openModal,
+    handleConfirm,
+  } = useDeleteModal<Menu>(deleteMenu, restaurantId);
 
   const menusMap = useMemo(() => createMenusMap(menus), [menus]);
   const [menuOrder, setMenuOrder] = useState<string[]>(menus.map((m) => m._id));
-
-  const { isOpen, onOpen, onOpenChange } = useDisclosure();
-  const [selectedMenu, setSelectedMenu] = useState<Menu | null>(null);
-
-  const handleDeleteClick = (menu: Menu) => {
-    setSelectedMenu(menu);
-    onOpen();
-  };
 
   function handleDragEnd(event: DragEndEvent) {
     const { active, over } = event;
@@ -75,17 +76,21 @@ export default function MenusGrid({ menus, restaurantId }: MenusGridProps) {
                   id={menuId}
                   menu={menu}
                   restaurantId={restaurantId}
-                  handleDeleteClick={handleDeleteClick}
+                  handleDeleteClick={openModal}
                 />
               );
             })}
           </div>
         </SortableContext>
       </DndContext>
-      <DeleteMenuModal
+      <DeleteModal
         isOpen={isOpen}
+        onClose={onClose}
         onOpenChange={onOpenChange}
-        menu={selectedMenu}
+        onConfirm={handleConfirm}
+        isLoading={isLoading}
+        title="Elimina menu"
+        itemName={selectedItem?.name ?? "il menu"}
       />
     </>
   );

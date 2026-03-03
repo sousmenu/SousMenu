@@ -1,4 +1,4 @@
-import MenusView from "@/features/menus/MenusView";
+import MenusView from "@/features/dashboard/restaurant/menus/MenusView";
 import { canAccessRestaurant } from "@/services/auth";
 import { fetchOrderedMenus } from "@/services/menus";
 import { fetchRestaurantById } from "@/services/restaurants";
@@ -22,7 +22,7 @@ export default async function Menus({ params }: MenusProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-foreground font-bold text-lg md:text-xl">Menu</p>
+      <p className="text-foreground font-medium text-lg md:text-xl">Menu</p>
       <MenusView
         menus={menus}
         restaurantId={restaurantId}
