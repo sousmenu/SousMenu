@@ -11,32 +11,35 @@ import {
 } from "@heroui/table";
 import { Edit2, Trash2 } from "lucide-react";
 import Link from "next/link";
-import { useDisclosure } from "@heroui/modal";
-import { useState } from "react";
 import { usePathname } from "next/navigation";
-import DeleteCategoryModal from "./DeleteCategoryModal";
 import MoreActions from "@/components/common/MoreActions";
 import { DropdownItem } from "@heroui/react";
+import EmptyState from "@/components/UI/EmptyState";
+import { useDeleteModal } from "@/hooks/useDeleteModal";
+import { deleteCategory } from "@/actions/categories";
+import DeleteModal from "@/components/common/DeleteModal";
 
 interface CategoriesTableProps {
+  restaurantId: string;
   categories: Category[];
   type: CategoryType;
 }
 
 export default function CategoriesTable({
+  restaurantId,
   categories,
   type,
 }: CategoriesTableProps) {
   const pathname = usePathname();
-  const { isOpen, onOpen, onOpenChange } = useDisclosure();
-  const [selectedCategory, setSelectedCategory] = useState<Category | null>(
-    null,
-  );
-
-  const handleDeleteClick = (category: Category) => {
-    setSelectedCategory(category);
-    onOpen();
-  };
+  const {
+    isOpen,
+    onClose,
+    onOpenChange,
+    selectedItem,
+    isLoading,
+    openModal,
+    handleConfirm,
+  } = useDeleteModal<Category>(deleteCategory, restaurantId);
 
   return (
     <>
@@ -48,7 +51,9 @@ export default function CategoriesTable({
           </TableColumn>
           <TableColumn align="end">Azioni</TableColumn>
         </TableHeader>
-        <TableBody emptyContent="Nessuna categoria trovata">
+        <TableBody
+          emptyContent={<EmptyState description="Nessuna categoria trovata" />}
+        >
           {categories.map((category) => (
             <TableRow key={category._id}>
               <TableCell>{category.name}</TableCell>
@@ -70,7 +75,7 @@ export default function CategoriesTable({
                     className="text-danger"
                     color="danger"
                     startContent={<Trash2 size={15} />}
-                    onPress={() => handleDeleteClick(category)}
+                    onPress={() => openModal(category)}
                   >
                     Elimina
                   </DropdownItem>
@@ -80,10 +85,14 @@ export default function CategoriesTable({
           ))}
         </TableBody>
       </Table>
-      <DeleteCategoryModal
+      <DeleteModal
         isOpen={isOpen}
+        onClose={onClose}
         onOpenChange={onOpenChange}
-        category={selectedCategory}
+        onConfirm={handleConfirm}
+        isLoading={isLoading}
+        title="Elimina categoria"
+        itemName={selectedItem?.name ?? "la categoria"}
       />
     </>
   );

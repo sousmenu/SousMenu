@@ -67,11 +67,7 @@ export async function updateCategory(
   }
 }
 
-export async function deleteCategory(
-  id: string,
-  restaurantId: string,
-  type: CategoryType,
-) {
+export async function deleteCategory(id: string, restaurantId: string) {
   try {
     await ensureRestaurantAccess(restaurantId);
 
@@ -84,7 +80,6 @@ export async function deleteCategory(
     await db.collection<CategoryDocument>("categories").deleteOne({
       _id: new ObjectId(id),
       restaurantId: new ObjectId(restaurantId),
-      type,
     });
 
     revalidatePath(`/dashboard/restaurants/${restaurantId}/categories`);
