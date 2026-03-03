@@ -1,8 +1,8 @@
 import { auth } from "@/lib/auth";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import AuthWrapper from "@/features/auth/AuthWrapper";
-import LoginForm from "@/features/auth/LoginForm";
+import AuthWrapper from "@/features/public/auth/AuthWrapper";
+import LoginForm from "@/features/public/auth/LoginForm";
 import Link from "next/link";
 
 export default async function Login() {

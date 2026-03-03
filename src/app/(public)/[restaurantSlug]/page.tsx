@@ -1,10 +1,10 @@
 import { fetchOrderedMenus } from "@/services/menus";
 import { fetchRestaurantBySlug } from "@/services/restaurants";
 import { redirect } from "next/navigation";
-import RestaurantView from "@/features/restaurant/RestaurantView";
 import { after } from "next/server";
 import { trackRestaurantView } from "@/actions/analytics";
 import { headers } from "next/headers";
+import RestaurantView from "@/features/public/restaurant/RestaurantView";
 
 interface RestaurantMenusProps {
   params: Promise<{ restaurantSlug: string }>;
