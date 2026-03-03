@@ -1,7 +1,6 @@
 "use client";
 
 import { signOut } from "@/actions/auth";
-import { addToast } from "@heroui/toast";
 import { Spinner } from "@heroui/spinner";
 import { ChevronRight } from "lucide-react";
 import { useState } from "react";
