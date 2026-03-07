@@ -2,21 +2,25 @@
 
 import { useForm, Controller } from "react-hook-form";
 import { Button } from "@heroui/button";
-import { Input, Textarea } from "@heroui/input";
 import { useRouter } from "next/navigation";
 import { Category, CategoryType } from "@/types/models";
-import {
-  createCategory,
-  updateCategory,
-} from "@/actions/categories";
+import { createCategory, updateCategory } from "@/actions/categories";
 import { Select, SelectItem } from "@heroui/select";
 import { useTransition } from "react";
+import z from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import Input from "@/components/UI/Input";
+import Textarea from "@/components/UI/Textarea";
 
-type FormValues = {
-  name: string;
-  type: CategoryType;
-  description?: string;
-};
+export const CategorySchema = z.object({
+  name: z.string().min(1, "Il nome è obbligatorio"),
+  type: z.enum(["dish", "drink", "extra", "service"] as const, {
+    message: "Seleziona una tipologia",
+  }),
+  description: z.string(),
+});
+
+export type FormValues = z.infer<typeof CategorySchema>;
 
 interface CategoryFormProps {
   initialData?: Category;
@@ -33,7 +37,13 @@ export function CategoryForm({
   const router = useRouter();
   const isEditMode = !!initialData;
 
-  const { control, handleSubmit } = useForm<FormValues>({
+  const {
+    register,
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<FormValues>({
+    resolver: zodResolver(CategorySchema),
     defaultValues: {
       name: initialData?.name ?? "",
       type: initialData?.type ?? type,
@@ -64,38 +74,13 @@ export function CategoryForm({
       onSubmit={handleSubmit(onSubmit)}
       className="flex flex-col gap-4 bg-background p-4 rounded-xl border border-default"
     >
-      <Controller
-        control={control}
-        name="name"
-        render={({
-          field: { name, value, onChange, onBlur, ref },
-          fieldState: { invalid, error },
-        }) => (
-          <Input
-            ref={ref}
-            isRequired
-            errorMessage={error?.message}
-            validationBehavior="aria" // Let React Hook Form handle validation instead of the browser.
-            isInvalid={invalid}
-            label="Nome"
-            name={name}
-            value={value}
-            onBlur={onBlur}
-            onChange={onChange}
-            classNames={{
-              inputWrapper: [
-                "bg-content2",
-                "border",
-                "border-default",
-                "rounded-xl",
-              ],
-              base: ["w-full", "lg:w-96"],
-            }}
-            labelPlacement="outside-top"
-            placeholder="Inserisci il nome della categoria"
-          />
-        )}
-        rules={{ required: "Il nome è obbligatorio" }}
+      <Input
+        {...register("name")}
+        label="Nome"
+        placeholder="Inserisci il nome della categoria"
+        isRequired
+        isInvalid={!!errors.name}
+        errorMessage={errors.name?.message}
       />
       <Controller
         control={control}
@@ -129,23 +114,12 @@ export function CategoryForm({
           </Select>
         )}
       />
-      <Controller
-        control={control}
-        name="description"
-        render={({ field, fieldState: { invalid, error } }) => (
-          <Textarea
-            {...field}
-            label="Descrizione"
-            labelPlacement="outside"
-            placeholder="Inserisci la descrizione della categoria"
-            isInvalid={invalid}
-            errorMessage={error?.message}
-            classNames={{
-              base: "w-full lg:w-96",
-              inputWrapper: "rounded-xl border border-default",
-            }}
-          />
-        )}
+      <Textarea
+        {...register("description")}
+        label="Descrizione"
+        placeholder="Inserisci la descrizione della categoria"
+        isInvalid={!!errors.description}
+        errorMessage={errors.description?.message}
       />
       <Button
         type="submit"
