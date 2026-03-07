@@ -52,6 +52,10 @@ export default function LoginForm() {
         placeholder="Inserisci la email"
         errorMessage={errors.email?.message}
         isInvalid={!!errors.email}
+        classNames={{
+          base: "w-full",
+          inputWrapper: "bg-content2 border border-default rounded-xl",
+        }}
       />
       <PasswordInput
         {...register("password")}
@@ -60,6 +64,10 @@ export default function LoginForm() {
         placeholder="Inserisci la password"
         errorMessage={errors.password?.message}
         isInvalid={!!errors.password}
+        classNames={{
+          base: "w-full",
+          inputWrapper: "bg-content2 border border-default rounded-xl",
+        }}
       />
       <Button
         type="submit"

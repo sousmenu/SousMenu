@@ -13,8 +13,8 @@ const Input = forwardRef<HTMLInputElement, Props>((props, ref) => {
       validationBehavior="aria"
       labelPlacement="outside-top"
       classNames={{
-        base: "w-full",
-        inputWrapper: "bg-content2 border border-default rounded-xl",
+        inputWrapper: ["bg-content2", "border", "border-default", "rounded-xl"],
+        base: ["w-full", "lg:w-96"],
       }}
       {...props}
     />
