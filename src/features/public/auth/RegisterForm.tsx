@@ -5,10 +5,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Button } from "@heroui/button";
 import { useTransition } from "react";
-import { addToast } from "@heroui/react";
+import { addToast } from "@heroui/toast";
 import { signUp } from "@/actions/auth";
-import Input from "@/components/UI/Input";
 import PasswordInput from "@/components/UI/PasswordInput";
+import Input from "@/components/UI/Input";
 
 const registerSchema = z.object({
   name: z.string().min(1, "Il nome è obbligatorio"),
@@ -52,6 +52,10 @@ export default function RegisterForm() {
         placeholder="Inserisci il nome"
         isInvalid={!!errors.name}
         errorMessage={errors.name?.message}
+        classNames={{
+          base: "w-full",
+          inputWrapper: "bg-content2 border border-default rounded-xl",
+        }}
       />
       <Input
         {...register("email")}
@@ -61,6 +65,10 @@ export default function RegisterForm() {
         placeholder="Inserisci la email"
         isInvalid={!!errors.email}
         errorMessage={errors.email?.message}
+        classNames={{
+          base: "w-full",
+          inputWrapper: "bg-content2 border border-default rounded-xl",
+        }}
       />
       <PasswordInput
         {...register("password")}
@@ -69,6 +77,10 @@ export default function RegisterForm() {
         placeholder="Inserisci la password"
         errorMessage={errors.password?.message}
         isInvalid={!!errors.password}
+        classNames={{
+          base: "w-full",
+          inputWrapper: "bg-content2 border border-default rounded-xl",
+        }}
       />
       <Button
         type="submit"

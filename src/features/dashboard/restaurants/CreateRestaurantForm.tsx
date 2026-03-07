@@ -58,6 +58,10 @@ export function CreateRestaurantForm({ onSuccess }: CreateRestaurantFormProps) {
         isRequired
         isInvalid={!!errors.name}
         errorMessage={errors.name?.message}
+        classNames={{
+          base: "w-full",
+          inputWrapper: "bg-content2 border border-default rounded-xl",
+        }}
       />
       <Input
         {...register("address")}
@@ -66,6 +70,10 @@ export function CreateRestaurantForm({ onSuccess }: CreateRestaurantFormProps) {
         isRequired
         isInvalid={!!errors.address}
         errorMessage={errors.address?.message}
+        classNames={{
+          base: "w-full",
+          inputWrapper: "bg-content2 border border-default rounded-xl",
+        }}
       />
       <Button
         type="submit"
