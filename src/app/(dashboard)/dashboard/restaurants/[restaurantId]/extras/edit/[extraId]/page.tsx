@@ -24,7 +24,7 @@ export default async function ExtraEdit({ params }: ExtraEditProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-foreground font-bold text-lg md:text-xl">
+      <p className="text-foreground font-medium text-lg md:text-xl">
         Modifica supplemento
       </p>
       <ExtraForm

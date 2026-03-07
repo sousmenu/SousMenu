@@ -37,7 +37,7 @@ export default async function CategoryEdit({
 
   return (
     <div className="flex flex-col gap-4">
-      <p className="text-foreground font-bold text-lg md:text-xl">
+      <p className="text-foreground font-medium text-lg md:text-xl">
         Modifica categoria
       </p>
       <CategoryForm
