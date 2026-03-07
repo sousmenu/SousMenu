@@ -13,14 +13,14 @@ import { Edit2, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
 import { usePathname } from "next/navigation";
-import StatusSwitch from "@/components/common/StatusSwitch";
+import StatusSwitch from "@/components/forms/StatusSwitch";
 import { deleteExtra, updateExtra } from "@/actions/extras";
 import { createCategoriesMap } from "@/utils/helpers";
 import MoreActions from "@/components/common/MoreActions";
 import { DropdownItem } from "@heroui/react";
 import { useDeleteModal } from "@/hooks/useDeleteModal";
-import DeleteModal from "@/components/common/DeleteModal";
-import EmptyState from "@/components/UI/EmptyState";
+import DeleteModal from "@/components/modals/DeleteModal";
+import EmptyState from "@/components/common/EmptyState";
 
 interface ExtrasTableProps {
   extras: Extra[];

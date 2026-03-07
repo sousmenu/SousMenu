@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { InputProps } from "@heroui/input";
 import { Eye, EyeClosed } from "lucide-react";
-import Input from "./Input";
+import Input from "../forms/Input";
 
 export default function PasswordInput(props: InputProps) {
   const [isVisible, setIsVisible] = useState(false);

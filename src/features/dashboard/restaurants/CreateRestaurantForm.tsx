@@ -6,7 +6,7 @@ import * as z from "zod";
 import { Button } from "@heroui/button";
 import { useTransition } from "react";
 import { createRestaurant } from "@/actions/restaurants";
-import Input from "@/components/UI/Input";
+import Input from "@/components/forms/Input";
 
 const createRestaurantSchema = z.object({
   name: z.string().min(1, "Il nome è obbligatorio"),

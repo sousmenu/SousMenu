@@ -14,12 +14,12 @@ import Link from "next/link";
 import { useMemo } from "react";
 import { usePathname } from "next/navigation";
 import { createCategoriesMap } from "@/utils/helpers";
-import StatusSwitch from "@/components/common/StatusSwitch";
+import StatusSwitch from "@/components/forms/StatusSwitch";
 import { deleteDish, updateDish } from "@/actions/dishes";
 import { DropdownItem } from "@heroui/react";
 import MoreActions from "@/components/common/MoreActions";
-import EmptyState from "@/components/UI/EmptyState";
-import DeleteModal from "@/components/common/DeleteModal";
+import EmptyState from "@/components/common/EmptyState";
+import DeleteModal from "@/components/modals/DeleteModal";
 import { useDeleteModal } from "@/hooks/useDeleteModal";
 
 interface DishesTableProps {

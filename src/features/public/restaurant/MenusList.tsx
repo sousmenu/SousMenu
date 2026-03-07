@@ -1,6 +1,6 @@
 import { Menu } from "@/types/models";
 import Link from "next/link";
-import EmptyState from "@/components/UI/EmptyState";
+import EmptyState from "@/components/common/EmptyState";
 
 interface MenusListProps {
   menus: Menu[];

@@ -9,7 +9,7 @@ import { useTransition } from "react";
 import { ProductsSelector } from "./ProductsSelector";
 import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import Input from "@/components/UI/Input";
+import Input from "@/components/forms/Input";
 
 export const MenuSchema = z.object({
   name: z.string().min(1, "Il nome è obbligatorio"),

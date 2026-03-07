@@ -7,8 +7,8 @@ import { Button } from "@heroui/button";
 import { useTransition } from "react";
 import { addToast } from "@heroui/react";
 import { signIn } from "@/actions/auth";
-import Input from "@/components/UI/Input";
-import PasswordInput from "@/components/UI/PasswordInput";
+import Input from "@/components/forms/Input";
+import PasswordInput from "@/components/forms/PasswordInput";
 
 const loginSchema = z.object({
   email: z.email("Email non valida").min(1, "L'email è obbligatoria"),

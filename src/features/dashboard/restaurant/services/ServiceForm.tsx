@@ -9,9 +9,9 @@ import { Select, SelectItem } from "@heroui/select";
 import { useTransition } from "react";
 import z from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import Input from "@/components/UI/Input";
-import Textarea from "@/components/UI/Textarea";
-import { PricesField } from "@/components/common/PricesField";
+import Input from "@/components/forms/Input";
+import Textarea from "@/components/forms/Textarea";
+import { PricesField } from "@/components/forms/PricesField";
 
 export const ServiceSchema = z.object({
   name: z.string().min(1, "Il nome è obbligatorio"),

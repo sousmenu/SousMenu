@@ -7,7 +7,7 @@ import { Button } from "@heroui/button";
 import { useState } from "react";
 import { addToast } from "@heroui/react";
 import { updatePassword } from "@/actions/auth";
-import PasswordInput from "@/components/UI/PasswordInput";
+import PasswordInput from "@/components/forms/PasswordInput";
 
 // Schema di validazione
 const updatePasswordSchema = z.object({
