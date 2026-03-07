@@ -9,10 +9,10 @@ import { useRouter } from "next/navigation";
 import { createDish, updateDish } from "@/actions/dishes";
 import { AllergensSelector } from "./AllergensSelector";
 import { useTransition } from "react";
-import Textarea from "@/components/UI/Textarea";
+import Textarea from "@/components/forms/Textarea";
 import z from "zod";
-import { PricesField } from "@/components/common/PricesField";
-import Input from "@/components/UI/Input";
+import { PricesField } from "@/components/forms/PricesField";
+import Input from "@/components/forms/Input";
 
 export const DishSchema = z.object({
   name: z.string().min(1, "Il nome è obbligatorio"),

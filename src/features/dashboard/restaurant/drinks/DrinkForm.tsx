@@ -8,9 +8,9 @@ import { useRouter } from "next/navigation";
 import { createDrink, updateDrink } from "@/actions/drinks";
 import { useTransition } from "react";
 import z from "zod";
-import Input from "@/components/UI/Input";
-import Textarea from "@/components/UI/Textarea";
-import { PricesField } from "@/components/common/PricesField";
+import Input from "@/components/forms/Input";
+import Textarea from "@/components/forms/Textarea";
+import { PricesField } from "@/components/forms/PricesField";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 export const DrinkSchema = z.object({

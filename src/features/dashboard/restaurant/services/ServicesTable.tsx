@@ -13,14 +13,14 @@ import { Edit2, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useMemo } from "react";
 import { usePathname } from "next/navigation";
-import StatusSwitch from "@/components/common/StatusSwitch";
+import StatusSwitch from "@/components/forms/StatusSwitch";
 import { deleteService, updateService } from "@/actions/services";
 import { createCategoriesMap } from "@/utils/helpers";
 import MoreActions from "@/components/common/MoreActions";
 import { DropdownItem } from "@heroui/react";
-import EmptyState from "@/components/UI/EmptyState";
+import EmptyState from "@/components/common/EmptyState";
 import { useDeleteModal } from "@/hooks/useDeleteModal";
-import DeleteModal from "@/components/common/DeleteModal";
+import DeleteModal from "@/components/modals/DeleteModal";
 
 interface ServicesTableProps {
   services: Service[];

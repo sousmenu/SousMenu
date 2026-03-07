@@ -1,7 +1,7 @@
 "use client";
 
 import { RestaurantAvatar } from "@/components/common/RestaurantAvatar";
-import EmptyState from "@/components/UI/EmptyState";
+import EmptyState from "@/components/common/EmptyState";
 import { Restaurant } from "@/types/models";
 import Link from "next/link";
 import { usePathname } from "next/navigation";

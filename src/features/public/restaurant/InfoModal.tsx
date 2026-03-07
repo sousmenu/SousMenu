@@ -1,4 +1,4 @@
-import Modal from "@/components/UI/Modal";
+import Modal from "@/components/modals/Modal";
 import { Restaurant } from "@/types/models";
 import { addToast } from "@heroui/react";
 import {

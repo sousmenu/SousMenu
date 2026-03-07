@@ -13,7 +13,7 @@ import { createMenusMap } from "@/utils/helpers";
 import SortableMenu from "./SortableMenu";
 import { restrictToWindowEdges } from "@dnd-kit/modifiers";
 import { useDeleteModal } from "@/hooks/useDeleteModal";
-import DeleteModal from "@/components/common/DeleteModal";
+import DeleteModal from "@/components/modals/DeleteModal";
 
 interface MenusGridProps {
   menus: Menu[];

@@ -7,8 +7,8 @@ import { Button } from "@heroui/button";
 import { useTransition } from "react";
 import { addToast } from "@heroui/toast";
 import { signUp } from "@/actions/auth";
-import PasswordInput from "@/components/UI/PasswordInput";
-import Input from "@/components/UI/Input";
+import Input from "@/components/forms/Input";
+import PasswordInput from "@/components/forms/PasswordInput";
 
 const registerSchema = z.object({
   name: z.string().min(1, "Il nome è obbligatorio"),

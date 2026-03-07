@@ -14,10 +14,10 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import MoreActions from "@/components/common/MoreActions";
 import { DropdownItem } from "@heroui/react";
-import EmptyState from "@/components/UI/EmptyState";
+import EmptyState from "@/components/common/EmptyState";
 import { useDeleteModal } from "@/hooks/useDeleteModal";
 import { deleteCategory } from "@/actions/categories";
-import DeleteModal from "@/components/common/DeleteModal";
+import DeleteModal from "@/components/modals/DeleteModal";
 
 interface CategoriesTableProps {
   restaurantId: string;

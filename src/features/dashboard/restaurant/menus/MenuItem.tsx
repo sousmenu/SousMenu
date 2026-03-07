@@ -1,6 +1,6 @@
 import { updateMenu } from "@/actions/menus";
 import MoreActions from "@/components/common/MoreActions";
-import StatusSwitch from "@/components/common/StatusSwitch";
+import StatusSwitch from "@/components/forms/StatusSwitch";
 import { Menu } from "@/types/models";
 import { DropdownItem } from "@heroui/react";
 import { Edit2, Trash2 } from "lucide-react";

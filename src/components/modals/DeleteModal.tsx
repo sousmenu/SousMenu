@@ -1,7 +1,7 @@
 "use client";
 
 import { Button } from "@heroui/button";
-import Modal from "../UI/Modal";
+import Modal from "./Modal";
 
 interface DeleteModalProps {
   isOpen: boolean;
