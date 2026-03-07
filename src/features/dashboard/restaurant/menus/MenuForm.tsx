@@ -2,18 +2,22 @@
 
 import { useForm, Controller } from "react-hook-form";
 import { Button } from "@heroui/button";
-import { Input } from "@heroui/input";
 import { Category, Menu, Product } from "@/types/models";
 import { useRouter } from "next/navigation";
 import { createMenu, updateMenu } from "@/actions/menus";
 import { useTransition } from "react";
 import { ProductsSelector } from "./ProductsSelector";
+import z from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import Input from "@/components/UI/Input";
 
-type FormValues = {
-  name: string;
-  products: string[];
-  categoryOrder: string[];
-};
+export const MenuSchema = z.object({
+  name: z.string().min(1, "Il nome è obbligatorio"),
+  products: z.array(z.string()),
+  categoryOrder: z.array(z.string()),
+});
+
+export type FormValues = z.infer<typeof MenuSchema>;
 
 interface MenuFormProps {
   categories: Category[];
@@ -32,7 +36,15 @@ export function MenuForm({
   const router = useRouter();
   const isEditMode = !!initialData;
 
-  const { control, handleSubmit, setValue, watch } = useForm<FormValues>({
+  const {
+    register,
+    control,
+    handleSubmit,
+    setValue,
+    watch,
+    formState: { errors },
+  } = useForm<FormValues>({
+    resolver: zodResolver(MenuSchema),
     defaultValues: {
       name: initialData?.name ?? "",
       products: initialData?.products ?? [],
@@ -79,30 +91,13 @@ export function MenuForm({
       className="flex flex-col bg-background rounded-xl border border-default"
     >
       <div className="p-4 border-b border-default">
-        <Controller
-          control={control}
-          name="name"
-          render={({ field, fieldState: { invalid, error } }) => (
-            <Input
-              {...field}
-              isRequired
-              errorMessage={error?.message}
-              isInvalid={invalid}
-              label="Nome"
-              classNames={{
-                inputWrapper: [
-                  "bg-content2",
-                  "border",
-                  "border-default",
-                  "rounded-xl",
-                ],
-                base: ["w-full", "lg:w-96"],
-              }}
-              labelPlacement="outside-top"
-              placeholder="Inserisci il nome del menu"
-            />
-          )}
-          rules={{ required: "Il nome è obbligatorio" }}
+        <Input
+          {...register("name")}
+          label="Nome"
+          placeholder="Inserisci il nome del menu"
+          isRequired
+          isInvalid={!!errors.name}
+          errorMessage={errors.name?.message}
         />
       </div>
       <Controller
