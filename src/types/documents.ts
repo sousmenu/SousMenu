@@ -108,3 +108,14 @@ export type CategoryDocument = {
   createdAt: Date;
   updatedAt?: Date;
 };
+
+export type RestaurantAnalyticsDocument = {
+  _id: ObjectId;
+  slug: string;
+  month: string;
+  totalViews: number;
+  daily: {
+    [day: string]: number;
+  };
+  lastVisit: Date;
+};
