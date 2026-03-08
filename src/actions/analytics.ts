@@ -1,7 +1,7 @@
 "use server";
 
 import { getDatabase } from "@/lib/mongodb";
-import { RestaurantAnalyticsDocument } from "@/types/documents";
+import { AnalyticsDocument } from "@/types/documents";
 
 export async function trackRestaurantView(slug: string, userAgent: string) {
   if (process.env.NODE_ENV === "development") return;
@@ -18,7 +18,7 @@ export async function trackRestaurantView(slug: string, userAgent: string) {
     const db = await getDatabase();
 
     await db
-      .collection<RestaurantAnalyticsDocument>("analytics")
+      .collection<AnalyticsDocument>("analytics")
       .updateOne(
         { slug, month },
         {
