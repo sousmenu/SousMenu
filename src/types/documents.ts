@@ -109,7 +109,7 @@ export type CategoryDocument = {
   updatedAt?: Date;
 };
 
-export type RestaurantAnalyticsDocument = {
+export type AnalyticsDocument = {
   _id: ObjectId;
   slug: string;
   month: string;
