@@ -18,7 +18,7 @@ export async function trackRestaurantView(slug: string, userAgent: string) {
     const db = await getDatabase();
 
     await db
-      .collection<RestaurantAnalyticsDocument>("restaurant_analytics")
+      .collection<RestaurantAnalyticsDocument>("analytics")
       .updateOne(
         { slug, month },
         {
