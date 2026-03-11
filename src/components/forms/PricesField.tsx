@@ -70,22 +70,6 @@ export function PricesField({
                     step={0.1}
                     isRequired
                     isInvalid={fieldState.invalid}
-                    onKeyDown={(e) => {
-                      if (e.key === ",") {
-                        e.preventDefault();
-                        const input = e.currentTarget as HTMLInputElement;
-                        const start = input.selectionStart ?? 0;
-                        const end = input.selectionEnd ?? 0;
-                        input.setRangeText(".", start, end, "end");
-                        input.dispatchEvent(
-                          new InputEvent("input", {
-                            bubbles: true,
-                            data: ".",
-                            inputType: "insertText",
-                          }),
-                        );
-                      }
-                    }}
                     validationBehavior="aria"
                     startContent={
                       <div className="pointer-events-none flex items-center">
