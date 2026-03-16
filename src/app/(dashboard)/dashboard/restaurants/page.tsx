@@ -23,7 +23,7 @@ export default async function Restaurants() {
     <div className="min-h-screen">
       <Header user={session.user} />
       <div className="flex flex-col gap-4 p-4 bg-content2">
-        <p className="text-foreground font-bold text-lg md:text-xl">
+        <p className="text-foreground font-medium text-lg md:text-xl">
           Ristoranti
         </p>
         <RestaurantsView restaurants={restaurants} />
