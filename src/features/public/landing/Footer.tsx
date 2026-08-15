@@ -3,31 +3,68 @@ import Link from "next/link";
 
 export default function Footer() {
   return (
-    <footer className="mt-16 bg-content2 rounded-t-xl border-t border-x border-default md:w-7/8 md:mx-auto">
-      <div className="flex flex-col gap-1 p-4">
-        <div className="relative w-28 h-7 md:w-30 md:h-7">
-          <Image
-            src="/logo_with_text.png"
-            alt="Logo with text"
-            fill
-            priority
-            className="object-contain"
-          />
+    <footer className="border-t border-gray-500/50 bg-white">
+      <div className="mx-auto w-full max-w-screen-7xl p-4 md:py-8">
+        <div className="sm:flex sm:items-center sm:justify-between">
+          <Link
+            href="/"
+            className="mb-4 flex items-center space-x-3 rtl:space-x-reverse sm:mb-0"
+          >
+            <Image
+              src="/logo_with_text.svg"
+              alt="Logo with text"
+              width={130}
+              height={30}
+              priority
+              className="object-contain"
+            />
+          </Link>
+          <ul className="mb-6 flex flex-wrap items-center text-sm font-medium text-gray-600 sm:mb-0">
+            <li>
+              <a
+                href="#"
+                className="hover:text-primary me-4 transition-colors hover:underline md:me-6"
+              >
+                Chi siamo
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                className="hover:text-primary me-4 transition-colors hover:underline md:me-6"
+              >
+                Privacy policy
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                className="hover:text-primary me-4 transition-colors hover:underline md:me-6"
+              >
+                Licenza
+              </a>
+            </li>
+            <li>
+              <a
+                href="#"
+                className="hover:text-primary transition-colors hover:underline"
+              >
+                Contatti
+              </a>
+            </li>
+          </ul>
         </div>
-        <p className="text-sm md:text-md">
-          Il modo più semplice di gestire il tuo menu
-        </p>
-      </div>
-      <div className="flex flex-col gap-0 p-4 pt-0">
-        <p className="text-base font-bold md:text-md">Contatti</p>
-        <Link href="mailto:sousmenu@gmail.com" className="text-sm md:text-md">
-          sousmenu@gmail.com
-        </Link>
-      </div>
-      <div className="border-t border-default mx-4 py-4">
-        <p className="text-center text-xs md:text-sm">
-          © {new Date().getFullYear()} SousMenu - Tutti i diritti riservati
-        </p>
+        <hr className="my-6 border-gray-500/20 sm:mx-auto lg:my-8" />
+        <span className="block text-sm text-gray-500 sm:text-center">
+          © {new Date().getFullYear()}{" "}
+          <a
+            href="/"
+            className="hover:text-primary transition-colors hover:underline"
+          >
+            SousMenu
+          </a>
+          . Tutti i diritti riservati.
+        </span>
       </div>
     </footer>
   );

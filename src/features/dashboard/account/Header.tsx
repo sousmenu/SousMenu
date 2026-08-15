@@ -9,7 +9,7 @@ export default function Header() {
     <div className="flex p-4 justify-between items-center border-b border-default bg-background">
       <div className="flex justify-start items-center">
         <Image
-          src="/logo_with_text.png"
+          src="/logo_with_text.svg"
           alt="Logo with text"
           width={130}
           height={30}

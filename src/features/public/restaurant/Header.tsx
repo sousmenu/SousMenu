@@ -12,9 +12,7 @@ interface HeaderProps {
   restaurant: Restaurant;
 }
 
-export default function Header({
-  restaurant,
-}: HeaderProps) {
+export default function Header({ restaurant }: HeaderProps) {
   async function handleShare() {
     if (!navigator.share) {
       addToast({
@@ -45,15 +43,20 @@ export default function Header({
       <Link
         href="/"
         aria-label="Torna alla home"
-        className="relative w-10 h-10 bg-background/50 backdrop-blur-xs rounded-full border border-default flex justify-center items-center hover:bg-background/30 transition-colors"
+        className="relative w-10 h-10 bg-background rounded-full border border-default flex justify-center items-center overflow-hidden hover:bg-background/80 transition-colors"
       >
-        <Image alt="Logo" src="/logo.png" fill />
+        <Image
+          alt="Logo"
+          src="/logo.png"
+          fill
+          className="object-contain p-1.5"
+        />
       </Link>
       <Button
         isIconOnly
         aria-label="Condividi ristorante"
         onPress={handleShare}
-        className="relative w-10 h-10 bg-background/50 backdrop-blur-xs rounded-full border border-default flex justify-center items-center hover:bg-background/30 transition-colors"
+        className="relative w-10 h-10 bg-background rounded-full border border-default flex justify-center items-center transition-colors"
       >
         <Share size={18} />
       </Button>

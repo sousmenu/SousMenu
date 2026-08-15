@@ -44,19 +44,28 @@ const QUESTIONS = [
 
 export default function FAQs() {
   return (
-    <div id="faqs" className="pt-16 flex flex-col gap-4 mx-4">
-      <div className="flex flex-col gap-1">
-        <p className="text-center font-bold text-2xl md:text-4xl">
-          Le risposte alle domande più comuni
-        </p>
-        <p className="text-center text-sm md:text-lg md:mx-40 lg:mx-100">
-          Abbiamo raccolto le domande che ci vengono fatte più spesso per aiutarti a chiarire ogni dubbio in pochi secondi.
-        </p>
-      </div>
-      <div className="flex flex-col gap-2 w-full items-center">
-        {QUESTIONS.map((question) => (
-          <FAQ key={question.id} question={question} />
-        ))}
+    <div
+      id="faqs"
+      className="relative overflow-hidden bg-transparent py-24 sm:py-32"
+    >
+      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+        <div className="max-w-2xl">
+          <h2 className="text-base/7 font-semibold text-primary">
+            Domande frequenti
+          </h2>
+          <p className="mt-2 text-4xl font-semibold tracking-tight text-pretty text-gray-900 sm:text-5xl">
+            Tutto quello che devi sapere
+          </p>
+          <p className="mt-6 text-lg/8 text-gray-600">
+            Hai qualche dubbio sul menu digitale? Abbiamo raccolto le risposte
+            alle domande più comuni per aiutarti a capire come funziona.
+          </p>
+        </div>
+        <div className="mt-16 flex flex-col gap-4 items-center">
+          {QUESTIONS.map((question) => (
+            <FAQ question={question} key={question.id} />
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -72,7 +81,7 @@ function FAQ({ question }: FAQProps) {
   return (
     <div
       onClick={() => setIsOpen((prevState) => !prevState)}
-      className="cursor-pointer bg-content2/80 border border-default p-4 rounded-xl w-full md:w-4/7 flex flex-col z-30 transition-all duration-300"
+      className="cursor-pointer bg-content2/80 border border-default p-6 rounded-xl w-full md:w-5/7 flex flex-col z-30 transition-all duration-300"
       key={question.question}
     >
       <div className="flex justify-between gap-4 items-center">

@@ -16,7 +16,7 @@ export default function Sidebar() {
     <aside className="hidden lg:block min-w-80 max-w-80 bg-background border-r border-default">
       <div className="p-4 pb-2 flex justify-between items-center">
         <Image
-          src="/logo_with_text.png"
+          src="/logo_with_text.svg"
           alt="Logo with text"
           width={130}
           height={30}

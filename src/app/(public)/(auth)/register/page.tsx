@@ -22,7 +22,7 @@ export default async function Register() {
       <div className="hidden bg-content2 md:flex items-center justify-center border-r border-default">
         <div className="relative w-full h-full mx-16">
           <Image
-            src="/landing/hero_image.svg"
+            src="/landing/auth_image.svg"
             alt="Hero image"
             fill
             className="object-contain"
