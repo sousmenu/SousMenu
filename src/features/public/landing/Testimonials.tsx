@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import { Avatar } from "@heroui/react";
 
@@ -17,11 +17,16 @@ export default function Testimonials() {
             </p>
           </blockquote>
           <figcaption className="mt-10">
-            <Avatar name="Giulia Bianchi" color="primary" className="mx-auto" isBordered />
+            <Avatar
+              name="Giulia Bianchi"
+              color="primary"
+              className="mx-auto"
+              isBordered
+            />
             <div className="mt-4 flex items-center justify-center space-x-3 text-base">
-              <p className="font-semibold text-gray-900">Giulia Bianchi</p>
-              <p>·</p>
-              <p className="text-gray-500">Titolare, Osteria Bianchi</p>
+              <p className="font-semibold text-gray-900 whitespace-nowrap">
+                Giulia Bianchi
+              </p>
             </div>
           </figcaption>
         </figure>
