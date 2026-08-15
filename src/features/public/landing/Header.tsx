@@ -42,7 +42,7 @@ export default function Header() {
           <button
             type="button"
             onClick={onOpen}
-            className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-200 hover:text-white"
+            className="-m-2.5 inline-flex items-center justify-center rounded-2xl p-2.5 text-gray-200 hover:text-white"
           >
             <span className="sr-only">Open main menu</span>
             <Menu className="size-6 text-black" />
@@ -102,7 +102,7 @@ export default function Header() {
                 <button
                   type="button"
                   onClick={onClose}
-                  className="-m-2.5 rounded-md p-2.5"
+                  className="-m-2.5 rounded-2xl p-2.5"
                 >
                   <span className="sr-only">Close menu</span>
                   <X className="size-6 text-black" />
@@ -117,7 +117,7 @@ export default function Header() {
                         key={item.name}
                         href={item.href}
                         onClick={onClose}
-                        className="block rounded-xl pb-3 text-lg font-semibold"
+                        className="block rounded-2xl pb-3 text-lg font-semibold"
                       >
                         {item.name}
                       </a>

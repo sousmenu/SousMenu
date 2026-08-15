@@ -60,7 +60,7 @@ export function CreateRestaurantForm({ onSuccess }: CreateRestaurantFormProps) {
         errorMessage={errors.name?.message}
         classNames={{
           base: "w-full",
-          inputWrapper: "bg-content2 border border-default rounded-xl",
+          inputWrapper: "bg-content2 border border-default rounded-2xl",
         }}
       />
       <Input
@@ -72,7 +72,7 @@ export function CreateRestaurantForm({ onSuccess }: CreateRestaurantFormProps) {
         errorMessage={errors.address?.message}
         classNames={{
           base: "w-full",
-          inputWrapper: "bg-content2 border border-default rounded-xl",
+          inputWrapper: "bg-content2 border border-default rounded-2xl",
         }}
       />
       <Button
@@ -81,6 +81,7 @@ export function CreateRestaurantForm({ onSuccess }: CreateRestaurantFormProps) {
         className="w-full"
         isDisabled={isPending}
         isLoading={isPending}
+        radius="lg"
       >
         Crea ristorante
       </Button>

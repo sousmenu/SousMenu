@@ -98,7 +98,7 @@ export function ExtraForm({
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-4 bg-background p-4 rounded-xl border border-default"
+      className="flex flex-col gap-4 bg-background p-4 rounded-2xl border border-default"
     >
       <Input
         {...register("name")}
@@ -128,7 +128,7 @@ export function ExtraForm({
             placeholder="Seleziona una categoria"
             classNames={{
               base: "w-full lg:w-96",
-              trigger: ["border", "border-default", "rounded-xl"],
+              trigger: ["border", "border-default", "rounded-2xl"],
             }}
           >
             {(category) => (
@@ -151,6 +151,7 @@ export function ExtraForm({
         className="w-full md:w-min self-end"
         isLoading={isPending}
         isDisabled={isPending}
+        radius="lg"
       >
         {isEditMode ? "Modifica supplemento" : "Crea supplemento"}
       </Button>

@@ -54,7 +54,7 @@ export default function RegisterForm() {
         errorMessage={errors.name?.message}
         classNames={{
           base: "w-full",
-          inputWrapper: "bg-content2 border border-default rounded-xl",
+          inputWrapper: "bg-content2 border border-default rounded-2xl",
         }}
       />
       <Input
@@ -67,7 +67,7 @@ export default function RegisterForm() {
         errorMessage={errors.email?.message}
         classNames={{
           base: "w-full",
-          inputWrapper: "bg-content2 border border-default rounded-xl",
+          inputWrapper: "bg-content2 border border-default rounded-2xl",
         }}
       />
       <PasswordInput
@@ -79,7 +79,7 @@ export default function RegisterForm() {
         isInvalid={!!errors.password}
         classNames={{
           base: "w-full",
-          inputWrapper: "bg-content2 border border-default rounded-xl",
+          inputWrapper: "bg-content2 border border-default rounded-2xl",
         }}
       />
       <Button
@@ -88,6 +88,7 @@ export default function RegisterForm() {
         isDisabled={isPending}
         isLoading={isPending}
         className="w-full mt-2"
+        radius="lg"
       >
         Registrati
       </Button>

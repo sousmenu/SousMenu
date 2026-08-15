@@ -99,7 +99,7 @@ export function DrinkForm({
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-4 bg-background p-4 rounded-xl border border-default"
+      className="flex flex-col gap-4 bg-background p-4 rounded-2xl border border-default"
     >
       <Input
         {...register("name")}
@@ -129,7 +129,7 @@ export function DrinkForm({
             placeholder="Seleziona una categoria"
             classNames={{
               base: "w-full lg:w-96",
-              trigger: ["border", "border-default", "rounded-xl"],
+              trigger: ["border", "border-default", "rounded-2xl"],
             }}
           >
             {(category) => (
@@ -152,6 +152,7 @@ export function DrinkForm({
         className="w-full md:w-min self-end"
         isLoading={isPending}
         isDisabled={isPending}
+        radius="lg"
       >
         {isEditMode ? "Modifica bevanda" : "Crea bevanda"}
       </Button>

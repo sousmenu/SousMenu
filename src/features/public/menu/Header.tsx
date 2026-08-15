@@ -57,10 +57,7 @@ export default function Header({
         <ArrowLeft onClick={() => router.back()} className="cursor-pointer" />
         <p className="font-semibold text-lg">{menu.name}</p>
       </div>
-      <div
-        ref={scrollRef}
-        className="flex gap-2 overflow-auto px-4"
-      >
+      <div ref={scrollRef} className="flex gap-2 overflow-auto px-4">
         {categories.map((category) => (
           <Button
             key={category._id}

@@ -43,7 +43,7 @@ export default function Sidebar() {
                     key={item.path}
                     href={href}
                     className={`
-                        flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors font-semibold
+                        flex items-center gap-3 rounded-2xl px-3 py-2 text-sm transition-colors font-semibold
                         ${
                           isActive
                             ? "bg-primary/20 text-primary"

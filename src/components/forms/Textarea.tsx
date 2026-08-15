@@ -13,7 +13,7 @@ const Textarea = forwardRef<HTMLTextAreaElement, Props>((props, ref) => {
       labelPlacement="outside"
       classNames={{
         base: "w-full lg:w-96",
-        inputWrapper: "rounded-xl border border-default",
+        inputWrapper: "rounded-2xl border border-default",
       }}
       {...props}
     />

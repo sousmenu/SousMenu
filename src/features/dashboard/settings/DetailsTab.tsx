@@ -70,7 +70,7 @@ export default function DetailsTab({ restaurant }: DetailsTabProps) {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-4 bg-background p-4 rounded-xl border border-default"
+      className="flex flex-col gap-4 bg-background p-4 rounded-2xl border border-default"
     >
       <Controller
         control={control}
@@ -95,7 +95,7 @@ export default function DetailsTab({ restaurant }: DetailsTabProps) {
                 "bg-content2",
                 "border",
                 "border-default",
-                "rounded-xl",
+                "rounded-2xl",
               ],
               base: ["w-full", "lg:w-96"],
             }}
@@ -128,7 +128,7 @@ export default function DetailsTab({ restaurant }: DetailsTabProps) {
                 "bg-content2",
                 "border",
                 "border-default",
-                "rounded-xl",
+                "rounded-2xl",
               ],
               base: ["w-full", "lg:w-96"],
             }}
@@ -157,7 +157,7 @@ export default function DetailsTab({ restaurant }: DetailsTabProps) {
                   trigger("number");
                 }}
                 classNames={{
-                  trigger: "bg-content2 border border-default rounded-xl",
+                  trigger: "bg-content2 border border-default rounded-2xl",
                 }}
                 className="w-28"
               >
@@ -200,7 +200,7 @@ export default function DetailsTab({ restaurant }: DetailsTabProps) {
                   trigger("countryCode");
                 }}
                 classNames={{
-                  inputWrapper: "bg-content2 border border-default rounded-xl",
+                  inputWrapper: "bg-content2 border border-default rounded-2xl",
                   base: "w-full",
                 }}
                 labelPlacement="outside-top"
@@ -245,7 +245,7 @@ export default function DetailsTab({ restaurant }: DetailsTabProps) {
             minRows={5}
             classNames={{
               base: "w-full lg:w-96",
-              inputWrapper: "rounded-xl border border-default",
+              inputWrapper: "rounded-2xl border border-default",
             }}
           />
         )}
@@ -256,6 +256,7 @@ export default function DetailsTab({ restaurant }: DetailsTabProps) {
         className="w-full md:w-min self-end"
         isLoading={isLoading}
         isDisabled={isLoading}
+        radius="lg"
       >
         Salva
       </Button>

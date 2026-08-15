@@ -69,7 +69,7 @@ export function SortableCategory({
                   key={product._id}
                   onPointerDown={(e) => e.stopPropagation()}
                   onClick={() => onToggleProduct(product._id)}
-                  className={`relative rounded-xl border cursor-pointer transition-colors select-none ${
+                  className={`relative rounded-2xl border cursor-pointer transition-colors select-none ${
                     isActive
                       ? "border-primary bg-primary/20"
                       : "border-default bg-content2 hover:border-foreground/50"

@@ -47,7 +47,7 @@ function ManageAccountCard({
   return (
     <div
       onClick={onClick}
-      className="select-none flex justify-between items-center border border-default bg-background rounded-xl p-2 transition-colors cursor-pointer hover:border-primary/50"
+      className="select-none flex justify-between items-center border border-default bg-background rounded-2xl p-2 transition-colors cursor-pointer hover:border-primary/50"
     >
       <div>
         <p>{label}</p>

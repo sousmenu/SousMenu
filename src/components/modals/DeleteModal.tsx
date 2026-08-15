@@ -32,10 +32,10 @@ export default function DeleteModal({
         </p>
       </div>
       <div className="flex justify-end gap-2">
-        <Button variant="light" onPress={onClose} isDisabled={isLoading}>
+        <Button variant="light" onPress={onClose} isDisabled={isLoading} radius="lg">
           Annulla
         </Button>
-        <Button color="danger" onPress={onConfirm} isLoading={isLoading}>
+        <Button color="danger" onPress={onConfirm} isLoading={isLoading} radius="lg">
           Elimina
         </Button>
       </div>

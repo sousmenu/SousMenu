@@ -29,8 +29,13 @@ export default function RestaurantsView({ restaurants }: RestaurantsViewProps) {
     <>
       <div className="flex justify-between gap-2">
         <Searchbar handleSearch={handleSearch} placeholder="Cerca ristoranti" />
-        <Button onPress={onOpen} isIconOnly color="primary">
-          <Plus />
+        <Button
+          onPress={onOpen}
+          startContent={<Plus size={16} />}
+          color="primary"
+          radius="lg"
+        >
+          Crea
         </Button>
       </div>
       <RestaurantsGrid restaurants={filteredRestaurants} />

@@ -38,10 +38,11 @@ export default function CategoriesTab({
         <Button
           as={Link}
           href={`${pathname}/create?type=${type}`}
-          isIconOnly
+          startContent={<Plus size={16} />}
           color="primary"
+          radius="lg"
         >
-          <Plus />
+          Crea
         </Button>
       </div>
       <CategoriesTable

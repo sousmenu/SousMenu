@@ -88,7 +88,7 @@ export function MenuForm({
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col bg-background rounded-xl border border-default"
+      className="flex flex-col bg-background rounded-2xl border border-default"
     >
       <div className="p-4 border-b border-default">
         <Input
@@ -123,6 +123,7 @@ export function MenuForm({
           className="w-full md:w-min self-end"
           isLoading={isPending}
           isDisabled={isPending}
+          radius="lg"
         >
           {isEditMode ? "Modifica menu" : "Crea menu"}
         </Button>

@@ -54,7 +54,7 @@ export default function LoginForm() {
         isInvalid={!!errors.email}
         classNames={{
           base: "w-full",
-          inputWrapper: "bg-content2 border border-default rounded-xl",
+          inputWrapper: "bg-content2 border border-default rounded-2xl",
         }}
       />
       <PasswordInput
@@ -66,7 +66,7 @@ export default function LoginForm() {
         isInvalid={!!errors.password}
         classNames={{
           base: "w-full",
-          inputWrapper: "bg-content2 border border-default rounded-xl",
+          inputWrapper: "bg-content2 border border-default rounded-2xl",
         }}
       />
       <Button
@@ -75,6 +75,7 @@ export default function LoginForm() {
         isDisabled={isPending}
         isLoading={isPending}
         className="w-full mt-2"
+        radius="lg"
       >
         Accedi
       </Button>

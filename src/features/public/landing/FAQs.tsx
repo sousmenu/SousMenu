@@ -81,7 +81,7 @@ function FAQ({ question }: FAQProps) {
   return (
     <div
       onClick={() => setIsOpen((prevState) => !prevState)}
-      className="cursor-pointer bg-content2/80 border border-default p-6 rounded-xl w-full md:w-5/7 flex flex-col z-30 transition-all duration-300"
+      className="cursor-pointer bg-content2/80 border border-default p-6 rounded-2xl w-full md:w-5/7 flex flex-col z-30 transition-all duration-300"
       key={question.question}
     >
       <div className="flex justify-between gap-4 items-center">

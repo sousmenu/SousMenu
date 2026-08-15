@@ -27,7 +27,7 @@ export default function MenuItem({
   return (
     <div
       key={menu._id}
-      className="bg-background rounded-xl border border-default p-4 pl-3 flex justify-between items-center"
+      className="bg-background rounded-2xl border border-default p-4 pl-3 flex justify-between items-center"
     >
       <div className="flex gap-2 items-center">
         <div

@@ -15,6 +15,7 @@ export default function MoreActions({ children }: MoreActionsProps) {
           size="sm"
           className="bg-content2 border border-default"
           isIconOnly
+          radius="lg"
         >
           <EllipsisVertical size={18} className="text-default-600" />
         </Button>

@@ -85,6 +85,7 @@ export function UpdatePasswordForm({ onClose }: UpdatePasswordFormProps) {
         className="w-full md:w-min self-end"
         isDisabled={!isValid || isLoading}
         isLoading={isLoading}
+        radius="lg"
       >
         Modifica password
       </Button>

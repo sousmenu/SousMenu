@@ -42,16 +42,18 @@ export default function MenusView({
             color="primary"
             variant="bordered"
             isIconOnly
+            radius="lg"
           >
             <QrCode />
           </Button>
           <Button
             as={Link}
             href={`${pathname}/create`}
-            isIconOnly
+            startContent={<Plus size={16} />}
             color="primary"
+            radius="lg"
           >
-            <Plus />
+            Crea
           </Button>
         </div>
       </div>

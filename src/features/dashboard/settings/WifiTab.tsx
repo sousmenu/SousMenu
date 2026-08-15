@@ -60,7 +60,7 @@ export default function WifiTab({ restaurant }: WifiTabProps) {
   return (
     <form
       onSubmit={handleSubmit(onSubmit)}
-      className="flex flex-col gap-4 bg-background p-4 rounded-xl border border-default"
+      className="flex flex-col gap-4 bg-background p-4 rounded-2xl border border-default"
     >
       <Controller
         control={control}
@@ -84,7 +84,7 @@ export default function WifiTab({ restaurant }: WifiTabProps) {
                 "bg-content2",
                 "border",
                 "border-default",
-                "rounded-xl",
+                "rounded-2xl",
               ],
               base: ["w-full", "lg:w-96"],
             }}
@@ -112,7 +112,7 @@ export default function WifiTab({ restaurant }: WifiTabProps) {
             isInvalid={invalid}
             validationBehavior="aria"
             classNames={{
-              inputWrapper: "bg-content2 border border-default rounded-xl",
+              inputWrapper: "bg-content2 border border-default rounded-2xl",
               base: "w-full lg:w-96",
             }}
             labelPlacement="outside-top"

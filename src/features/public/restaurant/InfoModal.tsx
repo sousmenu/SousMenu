@@ -59,7 +59,7 @@ function InfoRow({
   return (
     <button
       onClick={onClick}
-      className="w-full cursor-pointer flex items-center justify-between p-2 rounded-xl transition-colors hover:bg-default-100 active:scale-[0.98] text-left"
+      className="w-full cursor-pointer flex items-center justify-between p-2 rounded-2xl transition-colors hover:bg-default-100 active:scale-[0.98] text-left"
     >
       <div className="flex items-center gap-3">
         <div className="text-primary">{icon}</div>

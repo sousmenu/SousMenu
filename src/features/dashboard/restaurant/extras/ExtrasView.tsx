@@ -41,10 +41,11 @@ export default function ExtrasView({
         <Button
           as={Link}
           href={`${pathname}/create`}
-          isIconOnly
+          startContent={<Plus size={16} />}
           color="primary"
+          radius="lg"
         >
-          <Plus />
+          Crea
         </Button>
       </div>
       <ExtrasTable

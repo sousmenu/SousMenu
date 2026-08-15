@@ -77,8 +77,8 @@ export function PricesField({
                       </div>
                     }
                     classNames={{
-                      inputWrapper: `border border-default rounded-none rounded-tl-xl ${
-                        index === 0 && "rounded-tr-xl"
+                      inputWrapper: `border border-default rounded-none rounded-tl-2xl ${
+                        index === 0 && "rounded-tr-2xl"
                       } shadow-none`,
                       base: "w-full",
                     }}
@@ -99,8 +99,8 @@ export function PricesField({
                     placeholder="Inserisci una nota"
                     classNames={{
                       base: "w-full",
-                      inputWrapper: `border border-default border-t-0 rounded-none rounded-bl-xl ${
-                        index === 0 && "rounded-br-xl"
+                      inputWrapper: `border border-default border-t-0 rounded-none rounded-bl-2xl ${
+                        index === 0 && "rounded-br-2xl"
                       } shadow-none`,
                     }}
                   />
@@ -110,7 +110,7 @@ export function PricesField({
             {index > 0 && (
               <div
                 onClick={() => remove(index)}
-                className="flex items-center px-4 bg-content2 rounded-r-xl border border-default border-l-0 cursor-pointer hover:bg-content/80 transition-colors"
+                className="flex items-center px-4 bg-content2 rounded-r-2xl border border-default border-l-0 cursor-pointer hover:bg-content/80 transition-colors"
               >
                 <Trash2 size={16} />
               </div>

@@ -28,7 +28,7 @@ export function AllergensSelector({
             <div
               key={key}
               onClick={() => handleToggle(key as AllergenKey)}
-              className={`rounded-xl border cursor-pointer transition-colors ${
+              className={`rounded-2xl border cursor-pointer transition-colors ${
                 isActive
                   ? "border-primary bg-primary/20"
                   : "border-default bg-content2"
