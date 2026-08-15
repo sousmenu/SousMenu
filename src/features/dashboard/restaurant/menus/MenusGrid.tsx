@@ -7,7 +7,7 @@ import {
   arrayMove,
 } from "@dnd-kit/sortable";
 import { Menu } from "@/types/models";
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { deleteMenu, reorderMenus } from "@/actions/menus";
 import { createMenusMap } from "@/utils/helpers";
 import SortableMenu from "./SortableMenu";
@@ -48,7 +48,13 @@ export default function MenusGrid({ menus, restaurantId }: MenusGridProps) {
     });
   }
 
+  const isFirstRender = useRef(true);
   useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+
     const timeout = setTimeout(() => {
       reorderMenus(restaurantId, menuOrder);
     }, 500);
