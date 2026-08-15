@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { InputProps } from "@heroui/input";
+import { Input, InputProps } from "@heroui/input";
 import { Eye, EyeClosed } from "lucide-react";
-import Input from "../forms/Input";
 
 export default function PasswordInput(props: InputProps) {
   const [isVisible, setIsVisible] = useState(false);
@@ -14,6 +13,17 @@ export default function PasswordInput(props: InputProps) {
     <Input
       {...props}
       type={isVisible ? "text" : "password"}
+      validationBehavior="aria"
+      labelPlacement="outside-top"
+      classNames={{
+        inputWrapper: [
+          "bg-content2",
+          "border",
+          "border-default",
+          "rounded-2xl",
+        ],
+        base: ["w-full"],
+      }}
       endContent={
         <button
           type="button"
