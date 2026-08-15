@@ -45,12 +45,12 @@ export default function Footer() {
               </a>
             </li>
             <li>
-              <a
-                href="#"
+              <Link
+                href="mailto:sousmenu@gmail.com"
                 className="hover:text-primary transition-colors hover:underline"
               >
                 Contatti
-              </a>
+              </Link>
             </li>
           </ul>
         </div>
