@@ -44,7 +44,7 @@ export default function MobileHeader({ username, email }: MobileHeaderProps) {
         size="full"
         hideCloseButton
         classNames={{
-          base: "w-[90%] max-w-sm",
+          base: "w-[80%] max-w-sm",
         }}
       >
         <DrawerContent>
