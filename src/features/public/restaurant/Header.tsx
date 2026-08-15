@@ -47,7 +47,7 @@ export default function Header({ restaurant }: HeaderProps) {
       >
         <Image
           alt="Logo"
-          src="/logo.png"
+          src="/logo.svg"
           fill
           className="object-contain p-1.5"
         />
