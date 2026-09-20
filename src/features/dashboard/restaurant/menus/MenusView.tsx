@@ -8,6 +8,7 @@ import { useState } from "react";
 import { Menu } from "@/types/models";
 import { usePathname } from "next/navigation";
 import MenusGrid from "./MenusGrid";
+import EmptyState from "@/components/common/EmptyState";
 
 interface MenusViewProps {
   menus: Menu[];
@@ -57,7 +58,11 @@ export default function MenusView({
           </Button>
         </div>
       </div>
-      <MenusGrid menus={filteredMenus} restaurantId={restaurantId} />
+      {filteredMenus.length > 0 ? (
+        <MenusGrid menus={filteredMenus} restaurantId={restaurantId} />
+      ) : (
+        <EmptyState description="Nessun menu trovato" />
+      )}
     </>
   );
 }
