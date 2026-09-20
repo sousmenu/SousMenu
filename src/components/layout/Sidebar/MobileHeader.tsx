@@ -61,7 +61,6 @@ export default function MobileHeader({ username, email }: MobileHeaderProps) {
             <SidebarContent
               username={username}
               email={email}
-              onNavigate={onClose}
             />
           </DrawerBody>
         </DrawerContent>

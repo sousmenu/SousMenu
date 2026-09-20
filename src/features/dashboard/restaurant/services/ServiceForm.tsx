@@ -145,16 +145,26 @@ export function ServiceForm({
         errorMessage={errors.description?.message}
       />
       <PricesField control={control} errors={errors} />
-      <Button
-        type="submit"
-        color="primary"
-        className="w-full md:w-min self-end"
-        isLoading={isPending}
-        isDisabled={isPending}
-        radius="lg"
-      >
-        {isEditMode ? "Modifica servizio" : "Crea servizio"}
-      </Button>
+      <div className="flex gap-2 items-center justify-end">
+        <Button
+          onPress={() => router.back()}
+          color="default"
+          radius="lg"
+          variant="ghost"
+          className="justify-start text-foreground/80"
+        >
+          Annulla
+        </Button>
+        <Button
+          type="submit"
+          color="primary"
+          isLoading={isPending}
+          isDisabled={isPending}
+          radius="lg"
+        >
+          {isEditMode ? "Modifica servizio" : "Crea servizio"}
+        </Button>
+      </div>
     </form>
   );
 }

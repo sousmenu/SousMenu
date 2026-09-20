@@ -13,6 +13,8 @@ import Textarea from "@/components/forms/Textarea";
 import z from "zod";
 import { PricesField } from "@/components/forms/PricesField";
 import Input from "@/components/forms/Input";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 
 export const DishSchema = z.object({
   name: z.string().min(1, "Il nome è obbligatorio"),
@@ -156,16 +158,26 @@ export function DishForm({
           <AllergensSelector value={field.value} onChange={field.onChange} />
         )}
       />
-      <Button
-        type="submit"
-        color="primary"
-        className="w-full md:w-min self-end"
-        isLoading={isPending}
-        isDisabled={isPending}
-        radius="lg"
-      >
-        {isEditMode ? "Modifica piatto" : "Crea piatto"}
-      </Button>
+      <div className="flex gap-2 items-center justify-end">
+        <Button
+          onPress={() => router.back()}
+          color="default"
+          radius="lg"
+          variant="ghost"
+          className="justify-start text-foreground/80"
+        >
+          Annulla
+        </Button>
+        <Button
+          type="submit"
+          color="primary"
+          isLoading={isPending}
+          isDisabled={isPending}
+          radius="lg"
+        >
+          {isEditMode ? "Modifica piatto" : "Crea piatto"}
+        </Button>
+      </div>
     </form>
   );
 }

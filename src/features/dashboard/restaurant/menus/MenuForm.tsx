@@ -116,11 +116,19 @@ export function MenuForm({
           />
         )}
       />
-      <div className="p-4 flex justify-end">
+      <div className="p-4 flex gap-2 items-center justify-end">
+        <Button
+          onPress={() => router.back()}
+          color="default"
+          radius="lg"
+          variant="ghost"
+          className="justify-start text-foreground/80"
+        >
+          Annulla
+        </Button>
         <Button
           type="submit"
           color="primary"
-          className="w-full md:w-min self-end"
           isLoading={isPending}
           isDisabled={isPending}
           radius="lg"

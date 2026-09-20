@@ -9,13 +9,11 @@ import { useParams, usePathname } from "next/navigation";
 interface SidebarContentProps {
   username: string;
   email: string;
-  onNavigate?: () => void;
 }
 
 export default function SidebarContent({
   username,
   email,
-  onNavigate,
 }: SidebarContentProps) {
   const pathname = usePathname();
   const params = useParams();
@@ -39,7 +37,6 @@ export default function SidebarContent({
                   <Link
                     key={item.path}
                     href={href}
-                    onClick={onNavigate}
                     className={`
                       flex items-center gap-3 rounded-2xl px-3 py-2 text-sm transition-colors font-semibold
                       ${
@@ -63,7 +60,6 @@ export default function SidebarContent({
         <Button
           as={Link}
           href="/dashboard/restaurants"
-          onPress={onNavigate}
           startContent={<ArrowLeft size={16} />}
           color="default"
           radius="lg"
@@ -74,7 +70,6 @@ export default function SidebarContent({
         </Button>
         <Link
           href="/dashboard/restaurants/account"
-          onClick={onNavigate}
           className="flex border-t border-default items-center gap-3 px-4 py-4 hover:bg-content2 transition-colors"
         >
           <Avatar

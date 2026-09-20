@@ -121,16 +121,26 @@ export function CategoryForm({
         isInvalid={!!errors.description}
         errorMessage={errors.description?.message}
       />
-      <Button
-        type="submit"
-        color="primary"
-        className="w-full md:w-min self-end"
-        isLoading={isPending}
-        isDisabled={isPending}
-        radius="lg"
-      >
-        {isEditMode ? "Modifica categoria" : "Crea categoria"}
-      </Button>
+      <div className="flex gap-2 items-center justify-end">
+        <Button
+          onPress={() => router.back()}
+          color="default"
+          radius="lg"
+          variant="ghost"
+          className="justify-start text-foreground/80"
+        >
+          Annulla
+        </Button>
+        <Button
+          type="submit"
+          color="primary"
+          isLoading={isPending}
+          isDisabled={isPending}
+          radius="lg"
+        >
+          {isEditMode ? "Modifica categoria" : "Crea categoria"}
+        </Button>
+      </div>
     </form>
   );
 }
